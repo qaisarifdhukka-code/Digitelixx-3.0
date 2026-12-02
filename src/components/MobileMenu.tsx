@@ -21,7 +21,7 @@ function normalizePath(path: string): string {
 export default function MobileMenu({ currentPath = '/' }: MobileMenuProps) {
   const [open, setOpen] = useState(false);
   const [view, setView] = useState<DrawerView>('root');
-  const [openTabId, setOpenTabId] = useState<string | null>(SERVICES_MEGA_TABS[0].id);
+  const [openTabId, setOpenTabId] = useState<string | null>(null);
 
   const burgerRef = useRef<HTMLButtonElement>(null);
   const drawerRef = useRef<HTMLDivElement>(null);
@@ -34,6 +34,7 @@ export default function MobileMenu({ currentPath = '/' }: MobileMenuProps) {
 
     if (open) {
       setView('root');
+      setOpenTabId(null);
       window.requestAnimationFrame(() => {
         const firstInteractive = drawerRef.current?.querySelector<HTMLElement>(
           'button:not([disabled]), a[href]',
@@ -152,7 +153,7 @@ export default function MobileMenu({ currentPath = '/' }: MobileMenuProps) {
                   className={`m-link m-link-trigger${servicesActive ? ' is-current' : ''}`}
                   onClick={() => {
                     setView('services');
-                    setOpenTabId(SERVICES_MEGA_TABS[0].id);
+                    setOpenTabId(null);
                   }}
                 >
                   <span className="m-num">02</span>
