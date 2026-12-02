@@ -143,8 +143,9 @@ export default function StatementReveal() {
       }
 
       const svcOverlap = parseFloat(window.getComputedStyle(servicesSec).marginTop) < -10;
+      const pinH = stage.querySelector<HTMLElement>('.statement-pin')?.offsetHeight || vh;
       const curtain =
-        reduce || !svcOverlap ? 0 : Math.min(1, Math.max(0, (vh - svcRect.top) / vh));
+        reduce || !svcOverlap ? 0 : Math.min(1, Math.max(0, (pinH - svcRect.top) / pinH));
       if (Math.abs(curtain - lastCurtain) >= 0.004 || lastCurtain === -1) {
         lastCurtain = curtain;
         stage.style.setProperty('--curtain', curtain.toFixed(3));

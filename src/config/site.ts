@@ -50,6 +50,9 @@ export const SITE = {
     'Digitelixx is a Mumbai technology development company building websites, custom business software, mobile applications, ecommerce platforms, SaaS, and APIs.',
   url: import.meta.env.PUBLIC_SITE_URL || 'https://digitelixx.com',
   email: 'hello@digitelixx.com',
+  bookingEndpoint: import.meta.env.PUBLIC_BOOKING_ENDPOINT || '/api/book-call',
+  web3formsKey: import.meta.env.PUBLIC_WEB3FORMS_KEY || '',
+  whatsappNumber: import.meta.env.PUBLIC_WHATSAPP_NUMBER || '',
   location: {
     city: 'Mumbai',
     locality: 'Malad West, Mumbai',

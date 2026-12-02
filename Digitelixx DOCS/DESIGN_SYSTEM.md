@@ -92,11 +92,13 @@
 
 ---
 
-## 4. Anti-AI-Slop & No-Box Editorial Rules for New Sections (`Clients`, `Testimonials`, `FAQ`)
+## 4. Anti-AI-Slop & Strict Zero-Box Policy (Entire Website)
 
-Every new section added to Digitelixx **must look authored by the same studio** that built `digitelixx-home.html`:
+**GLOBAL ZERO-BOX MANDATE:** Digitelixx uses **0 card boxes** across the entire website — both the Homepage and every inner/service/contact page. Never wrap forms, quotes, checklists, FAQs, pricing, or grid sections in white or grey container boxes, borders, or drop-shadow cards.
 
-1. **No Box Components (Strict):** Never wrap content items in generic rounded white/grey boxes or drop-shadow cards (`rounded-xl`, `box-shadow`, boxed borders). Like the `01–04` columns in `digitelixx-home.html`, showcase multi-item content on the **open canvas separated only by `1px solid rgba(23, 24, 28, 0.12)` vertical/horizontal hairlines**.
+Every section, page, and form added to Digitelixx **must look authored by the same studio** that built `digitelixx-home.html`:
+
+1. **Zero Box Components (Strict — Forms, Cards, Panels & Badges Included):** Never wrap content items, contact/booking forms, or lists in white/grey rectangular boxes (`background: #fff; border: 1px solid ...`), rounded containers (`rounded-xl`), or drop-shadow panels (`box-shadow`). All forms sit **directly on the open pastel-mesh or flat canvas** using bottom-border underline inputs only (including `input[type="tel"]` and transparent `-webkit-autofill` overrides), and multi-item content uses **only open `1px solid rgba(23, 24, 28, 0.12)` horizontal/vertical hairlines**. Only interactive UI overlays that float over page text (e.g., dropdowns, modal dialogs, and Case Study device mockups) may carry a surface/shadow.
 2. **Same-Line Baseline Alignment:** In multi-column rows (`Clients`, `Testimonials`), align index numbers/tags, headings/quotes, and footers across a single horizontal row using CSS Grid (`grid-template-rows` / flex column alignment) so every column stays visually crisp and balanced.
 3. **No Star Ratings or Avatar Circles:** Testimonials must NOT contain 5-star yellow SVGs, stock circular headshots, or floating quotation-mark badges. Rely on `300`-weight `Inter Tight` typography, `→` lead arrows, sharp minimal pastel accents (`clip-path` parallelogram or `2px` color bar), and clean attribution baselines.
 4. **Consistent `sec-head` Anatomy:** Every major section opens with a `300`-weight `Inter Tight` `<h2>` on the left and either a `10.5px` uppercase tracked `.label` or `.head-aside` on the right.

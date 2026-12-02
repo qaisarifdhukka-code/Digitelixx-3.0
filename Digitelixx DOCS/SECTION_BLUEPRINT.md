@@ -96,6 +96,7 @@
       2. Editorial quote (`<blockquote>` in `Inter Tight 300`, `clamp(19px, 1.6vw, 24px)`, `line-height: 1.38`, `letter-spacing: -0.02em`) with `→` lead arrow.
       3. Bottom attribution line (`margin-top: auto; padding-top: 24px; border-top: 1px solid var(--line)`) aligned cleanly along the bottom baseline across all columns.
     - **Strictly Forbidden:** Boxed cards, star ratings, circular stock avatars, floating quote icon circles, or `border-radius > 2px`.
+  - **Mobile Slider (`<= 1080px`):** Converts `.t-grid` on mobile/tablet only into a touch scroll-snap horizontal slider (`scroll-snap-type: x mandatory`, `100%` slide width inside `.wrap` hairlines, no boxed cards) paired with `.t-nav` segmented progress bars (`01 / 03`) and crisp `←` / `→` hairline arrow buttons. Desktop remains a static `3`-column hairline grid.
 
 ---
 

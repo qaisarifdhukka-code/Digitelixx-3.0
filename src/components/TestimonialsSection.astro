@@ -1,5 +1,7 @@
 ---
 import { TESTIMONIALS } from '../data/home';
+
+const totalFormatted = String(TESTIMONIALS.length).padStart(2, '0');
 ---
 
 <section class="sec sec-tint" id="testimonials">
@@ -9,7 +11,7 @@ import { TESTIMONIALS } from '../data/home';
       <span class="label">Client feedback</span>
     </div>
 
-    <ol class="t-grid">
+    <ol class="t-grid" id="testimonialsTrack">
       {TESTIMONIALS.map((item, idx) => (
         <li class="t-item reveal" style={`--dl:${(idx * 0.1).toFixed(1)}s`}>
           <span class="t-shape" style={`--c:${item.accentColor}`} aria-hidden="true"></span>
@@ -25,5 +27,116 @@ import { TESTIMONIALS } from '../data/home';
         </li>
       ))}
     </ol>
+
+    <div class="t-nav" id="testimonialsNav" aria-label="Testimonials slider controls">
+      <div class="t-dots-wrap">
+        <div class="t-dots" role="tablist" aria-label="Choose a testimonial">
+          {TESTIMONIALS.map((item, idx) => (
+            <button
+              type="button"
+              role="tab"
+              class={`t-dot${idx === 0 ? ' is-active' : ''}`}
+              style={`--dot-c:${item.accentColor}`}
+              data-slide={idx}
+              aria-label={`Show testimonial ${idx + 1} from ${item.author}`}
+              aria-selected={idx === 0}
+            />
+          ))}
+        </div>
+        <span class="t-counter" id="testimonialsCount" aria-live="polite">
+          01 / {totalFormatted}
+        </span>
+      </div>
+
+      <div class="t-arrows">
+        <button
+          type="button"
+          class="t-arrow-btn"
+          id="tPrevBtn"
+          aria-label="Previous testimonial"
+          disabled
+        >
+          ←
+        </button>
+        <button
+          type="button"
+          class="t-arrow-btn"
+          id="tNextBtn"
+          aria-label="Next testimonial"
+        >
+          →
+        </button>
+      </div>
+    </div>
   </div>
 </section>
+
+<script>
+  const track = document.getElementById('testimonialsTrack');
+  const countEl = document.getElementById('testimonialsCount');
+  const prevBtn = document.getElementById('tPrevBtn') as HTMLButtonElement | null;
+  const nextBtn = document.getElementById('tNextBtn') as HTMLButtonElement | null;
+  const dotBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('#testimonialsNav .t-dot'));
+
+  if (track && dotBtns.length > 0) {
+    const total = dotBtns.length;
+    const totalText = String(total).padStart(2, '0');
+    const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let activeIdx = 0;
+    let raf = 0;
+
+    const syncUI = (index: number) => {
+      activeIdx = Math.max(0, Math.min(total - 1, index));
+      dotBtns.forEach((btn, idx) => {
+        const isCurrent = idx === activeIdx;
+        btn.classList.toggle('is-active', isCurrent);
+        btn.setAttribute('aria-selected', String(isCurrent));
+      });
+      if (countEl) {
+        countEl.textContent = `${String(activeIdx + 1).padStart(2, '0')} / ${totalText}`;
+      }
+      if (prevBtn) prevBtn.disabled = activeIdx === 0;
+      if (nextBtn) nextBtn.disabled = activeIdx === total - 1;
+    };
+
+    const goToSlide = (index: number) => {
+      const clamped = Math.max(0, Math.min(total - 1, index));
+      const width = track.clientWidth;
+      if (!width) return;
+      track.scrollTo({
+        left: clamped * width,
+        behavior: reduceMotion() ? 'auto' : 'smooth',
+      });
+      syncUI(clamped);
+    };
+
+    dotBtns.forEach((btn, idx) => {
+      btn.addEventListener('click', () => goToSlide(idx));
+    });
+
+    prevBtn?.addEventListener('click', () => goToSlide(activeIdx - 1));
+    nextBtn?.addEventListener('click', () => goToSlide(activeIdx + 1));
+
+    track.addEventListener(
+      'scroll',
+      () => {
+        if (raf) return;
+        raf = window.requestAnimationFrame(() => {
+          raf = 0;
+          const width = track.clientWidth;
+          if (!width) return;
+          const nextIdx = Math.round(track.scrollLeft / width);
+          if (nextIdx !== activeIdx) syncUI(nextIdx);
+        });
+      },
+      { passive: true },
+    );
+
+    window.addEventListener('resize', () => {
+      const width = track.clientWidth;
+      if (width && window.innerWidth <= 1080) {
+        track.scrollTo({ left: activeIdx * width, behavior: 'auto' });
+      }
+    });
+  }
+</script>

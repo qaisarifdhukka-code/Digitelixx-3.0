@@ -1,0 +1,129 @@
+---
+import { Clock, Mail, MapPin, Phone } from '@lucide/astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DiscoveryCallPlanner from '../../components/DiscoveryCallPlanner';
+import { SITE } from '../../config/site';
+
+const phoneDisplay = SITE.whatsappNumber ? `+${SITE.whatsappNumber.replace(/[^0-9]/g, '')}` : '+91 00000 00000';
+const phoneHref = SITE.whatsappNumber ? `tel:+${SITE.whatsappNumber.replace(/[^0-9]/g, '')}` : undefined;
+
+const contactPanes = [
+  { x: '-4%', y: '6%', w: '22%', h: '70%', k: 10, a: '14%', t: 'rgba(255,184,120,.4)', d: '-2s' },
+  { x: '46%', y: '-6%', w: '20%', h: '60%', k: 20, a: '12%', t: 'rgba(255,255,255,.1)', d: '-4s' },
+  { x: '70%', y: '30%', w: '20%', h: '70%', k: 14, a: '16%', t: 'rgba(168,150,255,.4)', d: '-6s' },
+  { x: '88%', y: '-4%', w: '18%', h: '56%', k: 24, a: '12%', t: 'rgba(140,205,255,.4)', d: '-1s' },
+];
+---
+
+<BaseLayout
+  title="Contact Us & Book a Discovery Call — Digitelixx"
+  description="Schedule a 30-minute technical discovery call or send your software, website, or mobile app project brief to Digitelixx."
+  canonicalPath="/company/contact-us/"
+>
+  <section class="contact-page">
+    <div class="glass" aria-hidden="true">
+      {contactPanes.map((pane) => (
+        <span
+          class="pane"
+          style={`--x:${pane.x};--y:${pane.y};--w:${pane.w};--h:${pane.h};--k:${pane.k};--a:${pane.a}`}
+        >
+          <i style={`--t:${pane.t};--d:${pane.d}`} />
+        </span>
+      ))}
+    </div>
+    <div class="wrap">
+      <nav class="shell-crumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/company/">Company</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Contact Us</span>
+      </nav>
+
+      <div class="contact-page-grid">
+        <div class="contact-page-info">
+          <span class="label">Discovery &amp; Scoping</span>
+          <h1>Let&apos;s scope and ship the product cleanly.</h1>
+          <p class="contact-page-sub">
+            Talk with Digitelixx about your web platform, internal software, mobile application, ecommerce storefront, or
+            API integrations — engineered for Indian and international teams.
+          </p>
+
+          <ul class="contact-info-list">
+            <li class="contact-info-row">
+              <span class="contact-info-icon" style="--ic-bg: var(--c-yellow)" aria-hidden="true">
+                <Mail size={19} stroke-width={1.75} />
+              </span>
+              <div class="contact-info-body">
+                <span>Email</span>
+                <div class="contact-email-line">
+                  <a class="contact-info-link" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+                  <button type="button" class="copy-pill" id="copyEmailBtn" data-email={SITE.email}>
+                    Copy
+                  </button>
+                </div>
+              </div>
+            </li>
+
+            <li class="contact-info-row">
+              <span class="contact-info-icon" style="--ic-bg: var(--c-sky)" aria-hidden="true">
+                <Phone size={19} stroke-width={1.75} />
+              </span>
+              <div class="contact-info-body">
+                <span>Phone</span>
+                {phoneHref ? (
+                  <a class="contact-info-link" href={phoneHref}>{phoneDisplay}</a>
+                ) : (
+                  <span class="contact-info-text">{phoneDisplay}</span>
+                )}
+              </div>
+            </li>
+
+            <li class="contact-info-row">
+              <span class="contact-info-icon" style="--ic-bg: var(--c-peri)" aria-hidden="true">
+                <MapPin size={19} stroke-width={1.75} />
+              </span>
+              <div class="contact-info-body">
+                <span>Studio</span>
+                <p>{SITE.location.city}, {SITE.location.region}, {SITE.location.country}</p>
+              </div>
+            </li>
+
+            <li class="contact-info-row">
+              <span class="contact-info-icon" style="--ic-bg: var(--c-mint)" aria-hidden="true">
+                <Clock size={19} stroke-width={1.75} />
+              </span>
+              <div class="contact-info-body">
+                <span>Hours</span>
+                <p>Mon–Sat, 10:00–19:00 IST</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="contact-page-form">
+          <DiscoveryCallPlanner client:load />
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const copyBtn = document.getElementById('copyEmailBtn');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', async () => {
+      const email = copyBtn.getAttribute('data-email');
+      if (!email) return;
+      try {
+        await navigator.clipboard.writeText(email);
+        copyBtn.textContent = 'Copied ✓';
+        window.setTimeout(() => {
+          copyBtn.textContent = 'Copy';
+        }, 1800);
+      } catch {
+        window.location.href = `mailto:${email}`;
+      }
+    });
+  }
+</script>
