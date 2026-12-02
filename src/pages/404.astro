@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config/site';
+---
+
+<BaseLayout
+  title={`Page Not Found | ${SITE.name}`}
+  description="The page you requested could not be found."
+  canonicalPath="/404"
+  noindex={true}
+>
+  <section class="sec" style="padding-top: clamp(160px, 24vh, 240px); background: var(--bg);">
+    <div class="wrap" style="display: grid; gap: 22px; justify-items: start;">
+      <span class="label" style="padding-top: 0;">404 · Not found</span>
+      <h1>This page doesn't exist.</h1>
+      <p style="max-width: 44ch; color: var(--muted);">
+        The link may be outdated or moved. Head back to the Digitelixx home page or send us a direct note.
+      </p>
+      <div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px;">
+        <a class="btn btn-dark" href="/">
+          Back to home <span class="arr" aria-hidden="true">→</span>
+        </a>
+        <a class="btn btn-sm" style="border: 1px solid var(--line);" href="/#contact">
+          Get in touch
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

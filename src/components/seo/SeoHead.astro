@@ -1,0 +1,86 @@
+---
+import { SITE } from '../../config/site';
+import { FAQS } from '../../data/home';
+
+export interface Props {
+  title?: string;
+  description?: string;
+  canonicalPath?: string;
+  noindex?: boolean;
+  includeFaqSchema?: boolean;
+}
+
+const {
+  title = SITE.title,
+  description = SITE.description,
+  canonicalPath = '/',
+  noindex = false,
+  includeFaqSchema = false,
+} = Astro.props;
+
+const canonicalUrl = new URL(canonicalPath, SITE.url).toString();
+
+const schemaGraph: Record<string, unknown>[] = [
+  {
+    '@type': 'Organization',
+    name: SITE.name,
+    url: SITE.url,
+    email: SITE.email,
+    slogan: SITE.tagline,
+    description:
+      'Website development, custom software development, mobile application development and UI/UX engineering company based in Malad, Mumbai, India.',
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: SITE.location.locality,
+      addressRegion: SITE.location.region,
+      addressCountry: SITE.location.countryCode,
+    },
+  },
+  {
+    '@type': 'WebSite',
+    name: SITE.name,
+    url: SITE.url,
+  },
+];
+
+if (includeFaqSchema) {
+  schemaGraph.push({
+    '@type': 'FAQPage',
+    mainEntity: FAQS.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.answer,
+      },
+    })),
+  });
+}
+
+const jsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': schemaGraph,
+});
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<script is:inline>
+  document.documentElement.classList.add('js');
+</script>
+<title>{title}</title>
+<meta name="description" content={description} />
+{noindex ? <meta name="robots" content="noindex, nofollow" /> : <link rel="canonical" href={canonicalUrl} />}
+<meta name="theme-color" content="#EEF0F4" />
+<meta name="color-scheme" content="light" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={SITE.name} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonicalUrl} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<link rel="icon" type="image/png" href="/favicon.png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<script is:inline type="application/ld+json" set:html={jsonLd} />

@@ -1,0 +1,32 @@
+{
+  "name": "digitelixx-web",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/react": "latest",
+    "@astrojs/sitemap": "latest",
+    "@fontsource/inter": "latest",
+    "@fontsource/inter-tight": "latest",
+    "@fontsource/poppins": "latest",
+    "@lucide/astro": "^1.85.0",
+    "@tailwindcss/vite": "latest",
+    "astro": "latest",
+    "lucide-react": "^1.85.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tailwindcss": "latest"
+  },
+  "devDependencies": {
+    "@astrojs/check": "latest",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "latest"
+  }
+}

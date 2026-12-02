@@ -1,0 +1,131 @@
+---
+import { getChildPages, getPageBySlug, hrefForSlug, SITEMAP_PAGES, type SitemapPage } from '../data/sitemap';
+
+export interface Props {
+  page: SitemapPage;
+}
+
+const { page } = Astro.props;
+
+const parent = page.parentSlug ? getPageBySlug(page.parentSlug) : undefined;
+const children = getChildPages(page.slug);
+const siblings = page.parentSlug
+  ? getChildPages(page.parentSlug).filter((item) => item.slug !== page.slug)
+  : [];
+
+const sectionHubSlugMap: Record<SitemapPage['section'], string> = {
+  Services: 'services',
+  Solutions: 'solutions',
+  Industries: 'industries',
+  'Our Work': 'our-work',
+  'Global Development': 'global-development',
+  Technologies: 'technologies',
+  Resources: 'resources',
+  Company: 'company',
+};
+
+const topSections = SITEMAP_PAGES.filter((item) => !item.parentSlug && item.isHub);
+const currentSectionHubSlug = sectionHubSlugMap[page.section];
+---
+
+<section class="shell-hero" data-accent={page.accent}>
+  <div class="wrap">
+    <nav class="shell-crumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      {parent && (
+        <>
+          <span aria-hidden="true">/</span>
+          <a href={hrefForSlug(parent.slug)}>{parent.title}</a>
+        </>
+      )}
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{page.title}</span>
+    </nav>
+
+    <div class="shell-meta">
+      <span class="shell-pill shell-pill--accent">{page.section}</span>
+      <span class="shell-pill">{page.phase}</span>
+      <code class="shell-slug">{hrefForSlug(page.slug)}</code>
+    </div>
+
+    <h1>{page.title}</h1>
+    <p class="shell-intent">{page.intentNote}</p>
+  </div>
+</section>
+
+<section class="sec shell-body">
+  <div class="wrap">
+    {children.length > 0 && (
+      <div class="shell-block">
+        <div class="shell-block-head">
+          <h2>Pages in {page.title}</h2>
+          <span class="label">{children.length} route{children.length === 1 ? '' : 's'}</span>
+        </div>
+
+        <ul class="shell-grid">
+          {children.map((child, idx) => (
+            <li>
+              <a class="shell-card" href={hrefForSlug(child.slug)}>
+                <span class="shell-card-top">
+                  <span class="shell-card-num">{String(idx + 1).padStart(2, '0')}</span>
+                  <span class="shell-card-phase">{child.phase}</span>
+                </span>
+                <strong>
+                  <span class="ar" aria-hidden="true">→</span> {child.title}
+                </strong>
+                <span class="shell-card-url">{hrefForSlug(child.slug)}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
+
+    <div class="shell-notice">
+      <div class="shell-notice-copy">
+        <span class="label">Structural Scaffold</span>
+        <p>
+          This route is wired to the finalized Digitelixx SEO site architecture. Full copy, UI sections, and keyword
+          content will be designed in the upcoming content phase.
+        </p>
+      </div>
+      <div class="shell-notice-actions">
+        {parent && (
+          <a class="btn btn-outline-dark btn-sm" href={hrefForSlug(parent.slug)}>
+            ← Back to {parent.title}
+          </a>
+        )}
+        <a class="btn btn-dark btn-sm" href="/">Back to Home</a>
+      </div>
+    </div>
+
+    {siblings.length > 0 && (
+      <div class="shell-siblings">
+        <span class="label">Related in {parent?.title ?? page.section}</span>
+        <ul class="shell-pills-list">
+          {siblings.map((item) => (
+            <li>
+              <a href={hrefForSlug(item.slug)}>{item.title}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
+
+    <div class="shell-sitemap-index">
+      <span class="label">Primary Architecture Hubs</span>
+      <ul class="shell-pills-list">
+        {topSections.map((hub) => (
+          <li>
+            <a
+              class={hub.slug === currentSectionHubSlug ? 'is-current' : ''}
+              href={hrefForSlug(hub.slug)}
+            >
+              {hub.title}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroSection from '../components/HeroSection.astro';
+import ServicesSection from '../components/ServicesSection.astro';
+import CaseStudiesSection from '../components/CaseStudiesSection.astro';
+import TestimonialsSection from '../components/TestimonialsSection.astro';
+import FaqSection from '../components/FaqSection.astro';
+import ContactSection from '../components/ContactSection.astro';
+---
+
+<BaseLayout canonicalPath="/" includeFaqSchema={true}>
+  <HeroSection />
+  <ServicesSection />
+  <CaseStudiesSection />
+  <TestimonialsSection />
+  <FaqSection />
+  <ContactSection />
+</BaseLayout>

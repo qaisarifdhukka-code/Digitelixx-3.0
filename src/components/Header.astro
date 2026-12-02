@@ -1,0 +1,90 @@
+---
+import { Image } from 'astro:assets';
+import logoDark from '../assets/images/digitelixx-logo.png';
+import logoWhite from '../assets/images/digitelixx-logo-white.png';
+import { PRIMARY_NAV_AFTER_SERVICES, PRIMARY_NAV_BEFORE_SERVICES, SITE } from '../config/site';
+import ServicesDropdown from './ServicesDropdown';
+import MobileMenu from './MobileMenu';
+---
+
+<header class="site-header" id="siteHeader">
+  <div class="wrap nav">
+    <a class="brand" href="/" aria-label={`${SITE.name}, home`}>
+      <Image
+        class="brand-logo brand-logo--dark"
+        src={logoDark}
+        alt={`${SITE.name} — ${SITE.tagline}`}
+        width={250}
+        height={50}
+        loading="eager"
+        decoding="async"
+      />
+      <Image
+        class="brand-logo brand-logo--light"
+        src={logoWhite}
+        alt={`${SITE.name} — ${SITE.tagline}`}
+        width={250}
+        height={50}
+        loading="eager"
+        decoding="async"
+      />
+    </a>
+
+    <nav class="primary" aria-label="Primary">
+      {PRIMARY_NAV_BEFORE_SERVICES.map((link) => (
+        <a href={link.href}>{link.label}</a>
+      ))}
+      <ServicesDropdown client:load />
+      {PRIMARY_NAV_AFTER_SERVICES.map((link) => (
+        <a href={link.href}>{link.label}</a>
+      ))}
+    </nav>
+
+    <a class="btn btn-dark btn-sm" href="/company/contact-us/">Let's Talk</a>
+    <MobileMenu client:media="(max-width: 1080px)" />
+  </div>
+</header>
+
+<script>
+  const header = document.getElementById('siteHeader');
+  if (header) {
+    let mobileOpen = false;
+    let megaOpen = false;
+    let lastY = window.scrollY;
+
+    window.addEventListener('dx:mobile-menu-state', (e) => {
+      mobileOpen = Boolean((e as CustomEvent<{ open: boolean }>).detail?.open);
+      header.classList.toggle('is-mobile-open', mobileOpen);
+      if (mobileOpen) header.classList.remove('is-hidden');
+    });
+
+    window.addEventListener('dx:mega-menu-state', (e) => {
+      megaOpen = Boolean((e as CustomEvent<{ open: boolean }>).detail?.open);
+      header.classList.toggle('has-mega-open', megaOpen);
+      if (megaOpen) header.classList.remove('is-hidden');
+    });
+
+    const updateHeader = () => {
+      const y = window.scrollY;
+      header.classList.toggle('is-stuck', y > 30);
+      const svcOpen = megaOpen || (document.getElementById('svcMenu')?.classList.contains('open') ?? false);
+      const keepVisible =
+        y <= 200 ||
+        svcOpen ||
+        mobileOpen ||
+        (document.activeElement instanceof Node && header.contains(document.activeElement));
+
+      if (keepVisible) {
+        header.classList.remove('is-hidden');
+      } else if (y > lastY + 6) {
+        header.classList.add('is-hidden');
+      } else if (y < lastY - 4) {
+        header.classList.remove('is-hidden');
+      }
+      lastY = y;
+    };
+
+    updateHeader();
+    window.addEventListener('scroll', updateHeader, { passive: true });
+  }
+</script>

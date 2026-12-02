@@ -1,0 +1,46 @@
+---
+import { SITE } from '../config/site';
+import ContactForm from './ContactForm';
+
+const contactPanes = [
+  { x: '-4%', y: '6%', w: '22%', h: '70%', k: 10, a: '14%', t: 'rgba(255,184,120,.4)', d: '-2s' },
+  { x: '46%', y: '-6%', w: '20%', h: '60%', k: 20, a: '12%', t: 'rgba(255,255,255,.1)', d: '-4s' },
+  { x: '70%', y: '30%', w: '20%', h: '70%', k: 14, a: '16%', t: 'rgba(168,150,255,.4)', d: '-6s' },
+  { x: '88%', y: '-4%', w: '18%', h: '56%', k: 24, a: '12%', t: 'rgba(140,205,255,.4)', d: '-1s' },
+];
+---
+
+<section class="contact" id="contact">
+  <div class="glass" aria-hidden="true">
+    {contactPanes.map((pane) => (
+      <span
+        class="pane"
+        style={`--x:${pane.x};--y:${pane.y};--w:${pane.w};--h:${pane.h};--k:${pane.k};--a:${pane.a}`}
+      >
+        <i style={`--t:${pane.t};--d:${pane.d}`} />
+      </span>
+    ))}
+  </div>
+
+  <div class="wrap contact-grid">
+    <div class="contact-copy reveal">
+      <h2>Have an idea? Let's build the product.</h2>
+      <p class="sub">
+        Share your scope and target timeline. Our engineering lead replies within one business day with technical
+        questions and a clear next step.
+      </p>
+      <div class="contact-meta">
+        <div>
+          <span>Direct email</span>
+          <a class="mail" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+        </div>
+        <div>
+          <span>Studio</span>
+          <p>{SITE.location.locality}</p>
+        </div>
+      </div>
+    </div>
+
+    <ContactForm client:visible />
+  </div>
+</section>

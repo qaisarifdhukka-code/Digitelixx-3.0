@@ -1,0 +1,99 @@
+---
+import { Image } from 'astro:assets';
+import logoWhite from '../assets/images/digitelixx-logo-white.png';
+import { SERVICE_MENU_LINKS, SITE } from '../config/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="f-top">
+      <div class="f-studio">
+        <p class="f-name">{SITE.name}</p>
+        <address>
+          {SITE.location.locality}
+          <br />
+          {SITE.location.region}, {SITE.location.country}
+        </address>
+        <a class="f-mail" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+        <p class="f-note">{SITE.footerSummary}</p>
+      </div>
+
+      <div class="f-cols">
+        <div>
+          <h4>Services</h4>
+          <ul>
+            <li><a href="/services/">All Services</a></li>
+            {SERVICE_MENU_LINKS.map((item) => (
+              <li>
+                <a href={item.href}>{item.title}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h4>Solutions &amp; Sectors</h4>
+          <ul>
+            <li><a href="/solutions/">Solutions Overview</a></li>
+            <li><a href="/industries/">Industries We Serve</a></li>
+            <li><a href="/technologies/">Technologies</a></li>
+          </ul>
+          <p class="f-sub">Our Work</p>
+          <ul>
+            <li><a href="/our-work/">Portfolio &amp; Case Studies</a></li>
+            <li><a href="/our-work/cashmitra/">CashMitra</a></li>
+            <li><a href="/our-work/anand-enterprise/">Anand Enterprise</a></li>
+            <li><a href="/our-work/magic-group/">Magic Group</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Global &amp; Resources</h4>
+          <ul>
+            <li><a href="/global-development/">Global Development</a></li>
+            <li><a href="/global-development/hire-developers-in-india/">Hire Developers in India</a></li>
+            <li><a href="/resources/">Resources &amp; Guides</a></li>
+            <li><a href="/resources/website-development-cost-guides/">Development Cost Guides</a></li>
+          </ul>
+          <p class="f-sub">Company</p>
+          <ul>
+            <li><a href="/company/about-us/">About Us</a></li>
+            <li><a href="/company/our-process/">Our Process</a></li>
+            <li><a href="/resources/faqs/">FAQs</a></li>
+            <li><a href="/company/contact-us/">Contact Us</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="f-mid">
+      <a class="f-brand-big" href="/" aria-label={`${SITE.name}, back to home`}>
+        <Image
+          class="f-brand-logo"
+          src={logoWhite}
+          alt={`${SITE.name} — ${SITE.tagline}`}
+          width={781}
+          height={156}
+          loading="lazy"
+          decoding="async"
+        />
+      </a>
+
+      <div class="f-cta-col">
+        <a class="f-cta" href="/company/contact-us/">
+          <span class="ar" aria-hidden="true">→</span> Let&apos;s Talk
+        </a>
+        <div class="f-meta-links">
+          <a href="/our-work/">Selected projects</a>
+          <a href="/global-development/">India &amp; global delivery</a>
+          <a href="/resources/">Guides &amp; FAQs</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="f-bottom">
+      <span>© {year} {SITE.name}. All rights reserved.</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </div>
+</footer>

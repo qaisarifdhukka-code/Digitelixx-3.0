@@ -1,0 +1,99 @@
+---
+import { MapPin } from '@lucide/astro';
+import { SITE } from '../config/site';
+import { CLIENTS } from '../data/home';
+import StatementReveal from './StatementReveal';
+
+const logoClassMap = {
+  default: 'lg',
+  serif: 'lg lg-serif',
+  mono: 'lg lg-mono',
+  wide: 'lg lg-wide',
+  pop: 'lg lg-pop',
+} as const;
+
+const glassPanes = [
+  { x: '-5%', y: '16%', w: '21%', h: '60%', k: 10, a: '16%', t: 'rgba(255,184,120,.45)', d: '-1s' },
+  { x: '11%', y: '4%', w: '19%', h: '72%', k: 22, a: '12%', t: 'rgba(255,255,255,.1)', d: '-3s' },
+  { x: '27%', y: '22%', w: '17%', h: '56%', k: 14, a: '18%', t: 'rgba(176,160,255,.4)', d: '-5s' },
+  { x: '42%', y: '0%', w: '21%', h: '78%', k: 30, a: '10%', t: 'rgba(255,255,255,.12)', d: '-2s' },
+  { x: '59%', y: '14%', w: '19%', h: '62%', k: 16, a: '15%', t: 'rgba(140,205,255,.42)', d: '-6s' },
+  { x: '74%', y: '0%', w: '22%', h: '70%', k: 26, a: '12%', t: 'rgba(168,150,255,.4)', d: '-4s' },
+  { x: '91%', y: '20%', w: '16%', h: '54%', k: 12, a: '16%', t: 'rgba(255,255,255,.1)', d: '-7s' },
+];
+---
+
+<section class="hero" id="top">
+  <div class="glass" id="glass" aria-hidden="true">
+    {glassPanes.map((pane) => (
+      <span
+        class="pane"
+        style={`--x:${pane.x};--y:${pane.y};--w:${pane.w};--h:${pane.h};--k:${pane.k};--a:${pane.a}`}
+      >
+        <i style={`--t:${pane.t};--d:${pane.d}`} />
+      </span>
+    ))}
+  </div>
+
+  <div class="wrap hero-inner">
+    <h1 class="rise" style="--i:0">Build digital products that click and deliver on time</h1>
+    <div class="hero-sub rise" style="--i:2">
+      <p>
+        Websites, custom software and mobile applications from a Mumbai engineering team that ships clean,
+        maintainable code.
+      </p>
+      <span class="lead-arr" aria-hidden="true">→</span>
+      <p>One accountable team from architecture and UI/UX to production launch.</p>
+      <div class="hero-meta">
+        <strong>
+          <MapPin size={13} stroke-width={2} aria-hidden="true" />
+          {SITE.location.city}, {SITE.location.country}
+        </strong>
+        {SITE.heroMetaSubtitle}
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap strip" id="clients" aria-labelledby="clientsHeading">
+    <p class="eyebrow" id="clientsHeading">Clients who build with us</p>
+    <ul class="logos reveal">
+      {CLIENTS.map((client) => (
+        <li>
+          <span class={logoClassMap[client.variant]}>{client.name}</span>
+        </li>
+      ))}
+      <li>
+        <a class="client-next" href="#contact">
+          Your project next <span class="ar" aria-hidden="true">→</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+
+  <StatementReveal client:idle />
+</section>
+
+<script>
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const glass = document.getElementById('glass');
+  if (!reduce && glass && window.matchMedia('(pointer: fine)').matches) {
+    let raf = 0;
+    let mx = 0;
+    let my = 0;
+    window.addEventListener(
+      'pointermove',
+      (e) => {
+        mx = (e.clientX / window.innerWidth - 0.5) * 2;
+        my = (e.clientY / window.innerHeight - 0.5) * 2;
+        if (!raf) {
+          raf = window.requestAnimationFrame(() => {
+            glass.style.setProperty('--px', mx.toFixed(3));
+            glass.style.setProperty('--py', my.toFixed(3));
+            raf = 0;
+          });
+        }
+      },
+      { passive: true },
+    );
+  }
+</script>

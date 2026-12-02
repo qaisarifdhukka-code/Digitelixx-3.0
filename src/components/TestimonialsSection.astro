@@ -1,0 +1,29 @@
+---
+import { TESTIMONIALS } from '../data/home';
+---
+
+<section class="sec sec-tint" id="testimonials">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>Trusted by teams who ship</h2>
+      <span class="label">Client feedback</span>
+    </div>
+
+    <ol class="t-grid">
+      {TESTIMONIALS.map((item, idx) => (
+        <li class="t-item reveal" style={`--dl:${(idx * 0.1).toFixed(1)}s`}>
+          <span class="t-shape" style={`--c:${item.accentColor}`} aria-hidden="true"></span>
+          <span class="t-meta">{item.meta}</span>
+          <blockquote class="t-quote">
+            <span class="ar" aria-hidden="true">→</span>
+            {item.quote}
+          </blockquote>
+          <footer class="t-author">
+            <strong>{item.author}</strong>
+            <span>{item.role}</span>
+          </footer>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
