@@ -3,7 +3,56 @@ export interface NavLink {
   href: string;
 }
 
-export type MegaAccent = 'yellow' | 'sky' | 'peri' | 'mint';
+export type MegaAccent = 'yellow' | 'sky' | 'peri' | 'mint' | 'pink';
+
+export type NavSectionId = 'services' | 'solutions' | 'industries' | 'work' | 'company';
+export type NavDropdownId = 'services' | 'solutions' | 'industries' | 'work' | 'company';
+
+export interface MegaPanelSpotlight {
+  headline: string;
+  linkLabel: string;
+  href: string;
+  tag: string;
+  metric: string;
+  caption: string;
+}
+
+export interface MegaPanelHighlight {
+  title: string;
+  badge: string;
+  subtitle: string;
+  href: string;
+}
+
+export interface MegaMenuCapability {
+  title: string;
+  description: string;
+  href: string;
+  meta?: string;
+  badge?: string;
+}
+
+export interface NavDropdownGroup {
+  eyebrow: string;
+  accent: MegaAccent;
+  items: MegaMenuCapability[];
+}
+
+export interface NavDropdownSection {
+  id: Exclude<NavDropdownId, 'services'>;
+  label: string;
+  href: string;
+  eyebrow: string;
+  accent: MegaAccent;
+  introHeadline: string;
+  introBody: string;
+  introCtaLabel: string;
+  items: MegaMenuCapability[];
+  groups?: NavDropdownGroup[];
+  secondaryLinks?: NavLink[];
+  highlight: MegaPanelHighlight;
+  spotlight: MegaPanelSpotlight;
+}
 
 export interface ServiceDropdownLink {
   title: string;
@@ -11,12 +60,6 @@ export interface ServiceDropdownLink {
   description: string;
   href: string;
   serviceIndex: number;
-}
-
-export interface MegaMenuCapability {
-  title: string;
-  description: string;
-  href: string;
 }
 
 export interface MegaMenuTab {
@@ -385,3 +428,284 @@ export const SERVICES_MEGA_TABS: MegaMenuTab[] = [
     },
   },
 ];
+
+export const NAV_DROPDOWN_SECTIONS: NavDropdownSection[] = [
+  {
+    id: 'solutions',
+    label: 'Solutions',
+    href: '/solutions/',
+    eyebrow: 'BUSINESS PLATFORMS & SYSTEMS',
+    accent: 'sky',
+    introHeadline: 'Platforms built around how teams work.',
+    introBody: 'Replace brittle spreadsheets or scale commerce from a clean engineering foundation.',
+    introCtaLabel: 'Explore all solutions',
+    items: [
+      {
+        title: 'Ecommerce Platforms',
+        meta: 'STOREFRONTS · CHECKOUT',
+        description: 'Custom storefronts, structured catalogs, and conversion-focused checkout.',
+        href: '/solutions/ecommerce-platforms/',
+      },
+      {
+        title: 'Multi-Vendor Marketplaces',
+        meta: 'MARKETPLACE · PAYOUTS',
+        description: 'Vendor dashboards, commission logic, split payouts, and moderation.',
+        href: '/solutions/multi-vendor-marketplace-solutions/',
+      },
+      {
+        title: 'CRM & ERP Solutions',
+        meta: 'PIPELINES · OPERATIONS',
+        description: 'Unified lead tracking, inventory control, purchasing, and billing systems.',
+        href: '/solutions/crm-solutions/',
+      },
+      {
+        title: 'Business Management & Portals',
+        meta: 'INTERNAL TOOLS · PORTALS',
+        description: 'Tailored internal dashboards and self-service client portals.',
+        href: '/solutions/business-management-systems/',
+      },
+    ],
+    highlight: {
+      title: 'Explore All Solutions',
+      badge: 'SOLUTIONS HUB',
+      subtitle: 'Ecommerce, marketplaces, CRM, ERP, internal tools & portals.',
+      href: '/solutions/',
+    },
+    spotlight: {
+      headline: 'Systems shaped around how your team actually operates.',
+      linkLabel: 'Explore technology capabilities',
+      href: '/technologies/',
+      tag: 'BUSINESS ARCHITECTURE',
+      metric: '7 Solution Suites',
+      caption: 'Ecommerce, marketplaces, CRM, ERP, internal tools & portals.',
+    },
+  },
+  {
+    id: 'industries',
+    label: 'Industries',
+    href: '/industries/',
+    eyebrow: 'SECTOR ENGINEERING',
+    accent: 'mint',
+    introHeadline: 'Industries we know by heart.',
+    introBody: 'Deep domain understanding to guide architecture, workflows, and growth decisions.',
+    introCtaLabel: 'Explore all 6 industries',
+    items: [
+      {
+        title: 'Retail & Ecommerce',
+        badge: 'CORE',
+        description: 'Omnichannel D2C storefronts, stock sync, and custom order pipelines.',
+        href: '/industries/retail-ecommerce/',
+      },
+      {
+        title: 'Real Estate',
+        description: 'Property portals, project showcases, and structured broker workflows.',
+        href: '/industries/real-estate/',
+      },
+      {
+        title: 'Logistics',
+        badge: 'CORE',
+        description: 'Fleet dashboards, shipment tracking, and operational dispatch software.',
+        href: '/industries/logistics/',
+      },
+    ],
+    highlight: {
+      title: 'Explore All Industries',
+      badge: '6 SECTORS',
+      subtitle: 'Healthcare, education, manufacturing, real estate, retail & logistics.',
+      href: '/industries/',
+    },
+    spotlight: {
+      headline: 'Domain-aware engineering across core sectors.',
+      linkLabel: 'See all 6 verticals',
+      href: '/industries/',
+      tag: 'VERTICAL DELIVERY',
+      metric: 'Real-World Builds',
+      caption: 'Tailored around compliance, daily operations, and customer workflows.',
+    },
+  },
+  {
+    id: 'work',
+    label: 'Our Work',
+    href: '/our-work/',
+    eyebrow: 'SHIPPED SYSTEMS & CASE STUDIES',
+    accent: 'yellow',
+    introHeadline: 'Proof through shipped products.',
+    introBody: 'Explore production websites, business systems, technical case studies, and build stories.',
+    introCtaLabel: 'Explore Our Work',
+    items: [
+      {
+        title: 'Portfolio',
+        meta: 'SHIPPED GALLERY',
+        description: 'Complete showcase of websites, business systems, and mobile apps shipped by Digitelixx.',
+        href: '/our-work/portfolio/',
+      },
+      {
+        title: 'Case Studies',
+        meta: 'ARCHITECTURE & OUTCOMES',
+        description: 'Detailed technical breakdowns of system design, delivery, and measurable results.',
+        href: '/our-work/case-studies/',
+      },
+      {
+        title: 'Project Stories',
+        meta: 'DELIVERY STORIES',
+        description: 'Client collaboration stories documenting requirements, iterations, and launches.',
+        href: '/our-work/project-stories/',
+      },
+    ],
+    highlight: {
+      title: 'Explore Our Work Hub',
+      badge: 'ALL WORK',
+      subtitle: 'Browse our portfolio gallery, architectural case studies, and delivery stories.',
+      href: '/our-work/',
+    },
+    spotlight: {
+      headline: 'Proof through shipped products, not slide decks.',
+      linkLabel: 'Start scoping your project',
+      href: '/company/contact-us/',
+      tag: 'CLIENT OUTCOMES',
+      metric: 'India & Global',
+      caption: 'Production websites, custom software, apps & commerce systems.',
+    },
+  },
+  {
+    id: 'company',
+    label: 'Company',
+    href: '/company/',
+    eyebrow: 'DIGITELIXX STUDIO · MUMBAI & GLOBAL',
+    accent: 'peri',
+    introHeadline: 'Built for long-term product partnerships.',
+    introBody: 'Mumbai-based senior engineers, direct communication, and 100% source code ownership.',
+    introCtaLabel: 'About Digitelixx',
+    items: [
+      {
+        title: 'About Us',
+        description: 'Our philosophy, studio culture, and Mumbai roots.',
+        href: '/company/about-us/',
+      },
+      {
+        title: 'Our Approach',
+        description: 'Architecture-first execution with zero vendor lock-in.',
+        href: '/company/our-approach/',
+      },
+      {
+        title: 'Our Process',
+        description: 'Discovery, wireframes, weekly sprint delivery & QA.',
+        href: '/company/our-process/',
+      },
+      {
+        title: 'Contact Us',
+        badge: 'BOOK A CALL',
+        description: 'Schedule a 30-min discovery call or send your brief.',
+        href: '/company/contact-us/',
+      },
+      {
+        title: 'Global Development',
+        description: 'Dedicated India engineering & international project delivery.',
+        href: '/global-development/',
+      },
+      {
+        title: 'Technologies',
+        description: 'Frontend, backend, mobile, cloud & integration stack.',
+        href: '/technologies/',
+      },
+      {
+        title: 'Resources & FAQs',
+        description: 'Cost guides, technical comparisons & engineering insights.',
+        href: '/resources/',
+      },
+    ],
+    groups: [
+      {
+        eyebrow: 'COMPANY',
+        accent: 'peri',
+        items: [
+          {
+            title: 'About Us',
+            description: 'Our engineering studio culture in Mumbai.',
+            href: '/company/about-us/',
+          },
+          {
+            title: 'Contact Us',
+            badge: 'BOOK A CALL',
+            description: 'Book a 30-min discovery call or send a brief.',
+            href: '/company/contact-us/',
+          },
+          {
+            title: 'Our Approach',
+            description: 'Clean architecture and direct engineer access.',
+            href: '/company/our-approach/',
+          },
+          {
+            title: 'Our Process',
+            description: 'Discovery, wireframes, weekly sprints & QA.',
+            href: '/company/our-process/',
+          },
+        ],
+      },
+      {
+        eyebrow: 'GLOBAL & RESOURCES',
+        accent: 'yellow',
+        items: [
+          {
+            title: 'Global Development',
+            description: 'Offshore teams & international project delivery.',
+            href: '/global-development/',
+          },
+          {
+            title: 'Technologies',
+            description: 'Web, software, mobile, cloud & API capabilities.',
+            href: '/technologies/',
+          },
+          {
+            title: 'Resources & Guides',
+            description: 'Cost frameworks & software engineering insights.',
+            href: '/resources/',
+          },
+          {
+            title: 'FAQs',
+            description: 'Answers on timelines, pricing & code ownership.',
+            href: '/resources/faqs/',
+          },
+        ],
+      },
+    ],
+    highlight: {
+      title: 'Explore Company Hub',
+      badge: 'ABOUT STUDIO',
+      subtitle: 'Meet Digitelixx — engineering precision from Malad West, Mumbai.',
+      href: '/company/',
+    },
+    spotlight: {
+      headline: 'Built in Mumbai for ambitious domestic & global teams.',
+      linkLabel: 'Explore offshore delivery',
+      href: '/global-development/',
+      tag: 'ENGINEERING STUDIO',
+      metric: '100% Ownership',
+      caption: 'Clean source code, transparent milestones, direct collaboration.',
+    },
+  },
+];
+
+export function isNavSectionActive(currentPath: string, section: 'home' | NavSectionId): boolean {
+  const path = currentPath.endsWith('/') || currentPath === '/' ? currentPath : `${currentPath}/`;
+  if (section === 'home') return path === '/';
+  if (section === 'services') {
+    return (
+      path.startsWith('/services/') ||
+      path.startsWith('/website-development/') ||
+      path.startsWith('/software-development/') ||
+      path.startsWith('/application-development/') ||
+      path.startsWith('/ecommerce-development/') ||
+      path.startsWith('/saas-development/') ||
+      path.startsWith('/api-development/')
+    );
+  }
+  if (section === 'solutions') return path.startsWith('/solutions/') || path.startsWith('/technologies/');
+  if (section === 'industries') return path.startsWith('/industries/');
+  if (section === 'work') return path.startsWith('/our-work/');
+  if (section === 'company') {
+    if (path === '/company/contact-us/') return false;
+    return path.startsWith('/company/') || path.startsWith('/global-development/') || path.startsWith('/resources/');
+  }
+  return false;
+}

@@ -2,9 +2,12 @@
 import { Image } from 'astro:assets';
 import logoDark from '../assets/images/digitelixx-logo.png';
 import logoWhite from '../assets/images/digitelixx-logo-white.png';
-import { PRIMARY_NAV_AFTER_SERVICES, PRIMARY_NAV_BEFORE_SERVICES, SITE } from '../config/site';
-import ServicesDropdown from './ServicesDropdown';
+import { SITE } from '../config/site';
+import HeaderNavMenus from './HeaderNavMenus';
 import MobileMenu from './MobileMenu';
+
+const currentPath = Astro.url.pathname;
+const isContactPage = currentPath === '/company/contact-us' || currentPath === '/company/contact-us/';
 ---
 
 <header class="site-header" id="siteHeader">
@@ -31,17 +34,17 @@ import MobileMenu from './MobileMenu';
     </a>
 
     <nav class="primary" aria-label="Primary">
-      {PRIMARY_NAV_BEFORE_SERVICES.map((link) => (
-        <a href={link.href}>{link.label}</a>
-      ))}
-      <ServicesDropdown client:load />
-      {PRIMARY_NAV_AFTER_SERVICES.map((link) => (
-        <a href={link.href}>{link.label}</a>
-      ))}
+      <HeaderNavMenus client:load currentPath={currentPath} />
     </nav>
 
-    <a class="btn btn-dark btn-sm" href="/company/contact-us/">Let's Talk</a>
-    <MobileMenu client:media="(max-width: 1080px)" />
+    <a
+      class={`btn btn-dark btn-sm${isContactPage ? ' is-current' : ''}`}
+      href="/company/contact-us/"
+      aria-current={isContactPage ? 'page' : undefined}
+    >
+      Let's Talk
+    </a>
+    <MobileMenu client:media="(max-width: 1080px)" currentPath={currentPath} />
   </div>
 </header>
 

@@ -1,20 +1,32 @@
 import { useEffect, useRef, useState } from 'react';
 import {
-  PRIMARY_NAV_AFTER_SERVICES,
-  PRIMARY_NAV_BEFORE_SERVICES,
+  isNavSectionActive,
+  NAV_DROPDOWN_SECTIONS,
   SERVICES_MEGA_TABS,
   SITE,
+  type NavDropdownId,
 } from '../config/site';
 
-type DrawerView = 'root' | 'services';
+type DrawerView = 'root' | NavDropdownId;
 
-export default function MobileMenu() {
+interface MobileMenuProps {
+  currentPath?: string;
+}
+
+function normalizePath(path: string): string {
+  if (!path || path === '/') return '/';
+  return path.endsWith('/') ? path : `${path}/`;
+}
+
+export default function MobileMenu({ currentPath = '/' }: MobileMenuProps) {
   const [open, setOpen] = useState(false);
   const [view, setView] = useState<DrawerView>('root');
   const [openTabId, setOpenTabId] = useState<string | null>(SERVICES_MEGA_TABS[0].id);
 
   const burgerRef = useRef<HTMLButtonElement>(null);
   const drawerRef = useRef<HTMLDivElement>(null);
+
+  const normalizedCurrent = normalizePath(currentPath);
 
   useEffect(() => {
     document.body.classList.toggle('menu-open', open);
@@ -45,7 +57,7 @@ export default function MobileMenu() {
     const onKeyDown = (e: KeyboardEvent) => {
       if (!open) return;
       if (e.key === 'Escape') {
-        if (view === 'services') {
+        if (view !== 'root') {
           setView('root');
           return;
         }
@@ -84,6 +96,19 @@ export default function MobileMenu() {
 
   const closeMenu = () => setOpen(false);
 
+  const activeSection =
+    view !== 'root' && view !== 'services'
+      ? NAV_DROPDOWN_SECTIONS.find((sec) => sec.id === view) ?? null
+      : null;
+
+  const homeActive = isNavSectionActive(normalizedCurrent, 'home');
+  const servicesActive = isNavSectionActive(normalizedCurrent, 'services');
+  const solutionsActive = isNavSectionActive(normalizedCurrent, 'solutions');
+  const industriesActive = isNavSectionActive(normalizedCurrent, 'industries');
+  const workActive = isNavSectionActive(normalizedCurrent, 'work');
+  const companyActive = isNavSectionActive(normalizedCurrent, 'company');
+  const isContactPage = normalizedCurrent === '/company/contact-us/';
+
   return (
     <>
       <button
@@ -112,21 +137,19 @@ export default function MobileMenu() {
           {view === 'root' ? (
             <div className="m-view m-view-root" key="root">
               <div className="m-list">
-                {PRIMARY_NAV_BEFORE_SERVICES.map((link, idx) => (
-                  <a
-                    key={link.href}
-                    className="m-link"
-                    href={link.href}
-                    onClick={closeMenu}
-                  >
-                    <span className="m-num">0{idx + 1}</span>
-                    <span className="m-label">{link.label}</span>
-                  </a>
-                ))}
+                <a
+                  className={`m-link${homeActive ? ' is-current' : ''}`}
+                  href="/"
+                  aria-current={homeActive ? 'page' : undefined}
+                  onClick={closeMenu}
+                >
+                  <span className="m-num">01</span>
+                  <span className="m-label">Home</span>
+                </a>
 
                 <button
                   type="button"
-                  className="m-link m-link-trigger"
+                  className={`m-link m-link-trigger${servicesActive ? ' is-current' : ''}`}
                   onClick={() => {
                     setView('services');
                     setOpenTabId(SERVICES_MEGA_TABS[0].id);
@@ -137,17 +160,45 @@ export default function MobileMenu() {
                   <span className="m-chev" aria-hidden="true">→</span>
                 </button>
 
-                {PRIMARY_NAV_AFTER_SERVICES.map((link, idx) => (
-                  <a
-                    key={link.href}
-                    className="m-link"
-                    href={link.href}
-                    onClick={closeMenu}
-                  >
-                    <span className="m-num">0{idx + 3}</span>
-                    <span className="m-label">{link.label}</span>
-                  </a>
-                ))}
+                <button
+                  type="button"
+                  className={`m-link m-link-trigger${solutionsActive ? ' is-current' : ''}`}
+                  onClick={() => setView('solutions')}
+                >
+                  <span className="m-num">03</span>
+                  <span className="m-label">Solutions</span>
+                  <span className="m-chev" aria-hidden="true">→</span>
+                </button>
+
+                <button
+                  type="button"
+                  className={`m-link m-link-trigger${industriesActive ? ' is-current' : ''}`}
+                  onClick={() => setView('industries')}
+                >
+                  <span className="m-num">04</span>
+                  <span className="m-label">Industries</span>
+                  <span className="m-chev" aria-hidden="true">→</span>
+                </button>
+
+                <button
+                  type="button"
+                  className={`m-link m-link-trigger${workActive ? ' is-current' : ''}`}
+                  onClick={() => setView('work')}
+                >
+                  <span className="m-num">05</span>
+                  <span className="m-label">Our Work</span>
+                  <span className="m-chev" aria-hidden="true">→</span>
+                </button>
+
+                <button
+                  type="button"
+                  className={`m-link m-link-trigger${companyActive ? ' is-current' : ''}`}
+                  onClick={() => setView('company')}
+                >
+                  <span className="m-num">06</span>
+                  <span className="m-label">Company</span>
+                  <span className="m-chev" aria-hidden="true">→</span>
+                </button>
               </div>
 
               <div className="m-studio-wrap">
@@ -164,7 +215,7 @@ export default function MobileMenu() {
                 </div>
               </div>
             </div>
-          ) : (
+          ) : view === 'services' ? (
             <div className="m-view m-view-services" key="services">
               <div className="m-subhead">
                 <button
@@ -214,20 +265,24 @@ export default function MobileMenu() {
                           </div>
 
                           <div className="m-caps">
-                            {tab.capabilities.map((cap) => (
-                              <a
-                                key={cap.href}
-                                className="m-cap"
-                                href={cap.href}
-                                onClick={closeMenu}
-                              >
-                                <span className="m-cap-title">
-                                  <span className="arr" aria-hidden="true">→</span>
-                                  {cap.title}
-                                </span>
-                                <span className="m-cap-desc">{cap.description}</span>
-                              </a>
-                            ))}
+                            {tab.capabilities.map((cap) => {
+                              const capCurrent = normalizedCurrent === normalizePath(cap.href);
+                              return (
+                                <a
+                                  key={cap.href}
+                                  className={`m-cap${capCurrent ? ' is-current' : ''}`}
+                                  href={cap.href}
+                                  aria-current={capCurrent ? 'page' : undefined}
+                                  onClick={closeMenu}
+                                >
+                                  <span className="m-cap-title">
+                                    <span className="arr" aria-hidden="true">→</span>
+                                    {cap.title}
+                                  </span>
+                                  <span className="m-cap-desc">{cap.description}</span>
+                                </a>
+                              );
+                            })}
                           </div>
 
                           <a
@@ -248,11 +303,115 @@ export default function MobileMenu() {
                 })}
               </div>
             </div>
-          )}
+          ) : activeSection ? (
+            <div
+              className="m-view m-view-services m-view-section"
+              data-accent={activeSection.accent}
+              key={activeSection.id}
+            >
+              <div className="m-subhead">
+                <button
+                  type="button"
+                  className="m-back"
+                  onClick={() => setView('root')}
+                >
+                  <span aria-hidden="true">←</span>
+                  <span>Menu</span>
+                </button>
+                <a className="m-kicker" href={activeSection.href} onClick={closeMenu}>
+                  All {activeSection.label} →
+                </a>
+              </div>
+
+              <div className="m-section-body">
+                {activeSection.groups && activeSection.groups.length > 0 ? (
+                  <div className="m-groups">
+                    {activeSection.groups.map((group) => (
+                      <div key={group.eyebrow} className="m-group">
+                        <div className="m-eyebrow">
+                          <span className={`mega-dot mega-accent-${group.accent}`} aria-hidden="true" />
+                          <span>{group.eyebrow}</span>
+                        </div>
+                        <div className="m-caps m-caps--section">
+                          {group.items.map((item) => {
+                            const itemCurrent = normalizedCurrent === normalizePath(item.href);
+                            return (
+                              <a
+                                key={item.href}
+                                className={`m-cap${itemCurrent ? ' is-current' : ''}`}
+                                href={item.href}
+                                aria-current={itemCurrent ? 'page' : undefined}
+                                onClick={closeMenu}
+                              >
+                                <span className="m-cap-title">
+                                  <span className="arr" aria-hidden="true">→</span>
+                                  {item.title}
+                                  {item.badge && <span className="mega-inline-tag">{item.badge}</span>}
+                                </span>
+                                <span className="m-cap-desc">{item.description}</span>
+                              </a>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <>
+                    <div className="m-eyebrow">
+                      <span className={`mega-dot mega-accent-${activeSection.accent}`} aria-hidden="true" />
+                      <span>{activeSection.eyebrow}</span>
+                    </div>
+
+                    <div className="m-caps m-caps--section">
+                      {activeSection.items.map((item, idx) => {
+                        const itemCurrent = normalizedCurrent === normalizePath(item.href);
+                        return (
+                          <a
+                            key={item.href}
+                            className={`m-cap${itemCurrent ? ' is-current' : ''}`}
+                            href={item.href}
+                            aria-current={itemCurrent ? 'page' : undefined}
+                            onClick={closeMenu}
+                          >
+                            <span className="m-cap-title">
+                              <span className="arr" aria-hidden="true">
+                                {activeSection.id === 'industries' || activeSection.id === 'work' ? `0${idx + 1}` : '→'}
+                              </span>
+                              {item.title}
+                              {item.badge && <span className="mega-inline-tag">{item.badge}</span>}
+                            </span>
+                            <span className="m-cap-desc">{item.description}</span>
+                          </a>
+                        );
+                      })}
+                    </div>
+                  </>
+                )}
+
+                <a
+                  className={`m-highlight mega-accent-${activeSection.accent}`}
+                  href={activeSection.highlight.href}
+                  onClick={closeMenu}
+                >
+                  <span className="m-hl-top">
+                    <strong>→ {activeSection.highlight.title}</strong>
+                    <span className="mega-hl-badge">{activeSection.highlight.badge}</span>
+                  </span>
+                  <span className="m-hl-sub">{activeSection.highlight.subtitle}</span>
+                </a>
+              </div>
+            </div>
+          ) : null}
         </div>
 
         <div className="m-foot">
-          <a className="btn m-cta" href="/company/contact-us/" onClick={closeMenu}>
+          <a
+            className={`btn m-cta${isContactPage ? ' is-current' : ''}`}
+            href="/company/contact-us/"
+            aria-current={isContactPage ? 'page' : undefined}
+            onClick={closeMenu}
+          >
             Let&apos;s Talk
             <span className="arr" aria-hidden="true">→</span>
           </a>
