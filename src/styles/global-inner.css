@@ -583,8 +583,8 @@
   border-bottom: 1px solid var(--line);
 }
 
-.gi-close--canvas { background: var(--bg); }
-.gi-close--paper { background: var(--paper); }
+.gi-close--canvas { background: linear-gradient(108deg, #DDF2FF 0%, #EFE9FF 54%, #FFFFFF 100%); }
+.gi-close--paper { background: linear-gradient(108deg, #FFE2B5 0%, #EFE9FF 54%, #FFFFFF 100%); }
 .gi-close--warm { background: linear-gradient(104deg, #FFE2B5 0%, #FFEBCB 48%, #EEF0F4 100%); }
 
 .gi-close-grid {

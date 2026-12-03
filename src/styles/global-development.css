@@ -685,18 +685,8 @@
 .gd-close {
   position: relative;
   padding: clamp(34px, 4vw, 50px) 0;
-  background: var(--bg);
+  background: linear-gradient(108deg, #FFE2B5 0%, #EFE9FF 54%, #FFFFFF 100%);
   border-bottom: 1px solid var(--line);
-}
-
-.gd-close::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: min(42%, 440px);
-  height: 3px;
-  background: linear-gradient(90deg, var(--c-sky), var(--orange));
 }
 
 .gd-close-grid {
