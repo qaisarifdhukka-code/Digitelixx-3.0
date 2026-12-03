@@ -1,0 +1,204 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TechLogoSvg from '../../components/TechLogoSvg';
+import { FRONTEND_DATA, TECH_SIBLING_LINKS } from '../../data/techInnerPages';
+import '../../styles/global-inner.css';
+import '../../styles/tech-inner.css';
+
+const currentHref = '/technologies/frontend-technologies/';
+---
+
+<BaseLayout
+  title="Frontend Technologies — Astro, React & TypeScript | Digitelixx"
+  description="Fast, accessible web frontends engineered in Mumbai using Astro, React, and strict TypeScript — with Tailwind CSS, Next.js, and Vite."
+  canonicalPath={currentHref}
+>
+  <!-- 01. Compact Hero (Paper + BG 12 Dual-Pastel Corner Wedges) -->
+  <section class="gi-hero gi-hero--paper">
+    <div class="gi-hero-bg" aria-hidden="true">
+      <span class="gi-wedge-a" />
+      <span class="gi-wedge-b" />
+    </div>
+
+    <div class="wrap gi-hero-in">
+      <nav class="gi-crumb rise" style="--i:0" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/technologies/">Technologies</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Frontend Technologies</span>
+      </nav>
+
+      <div class="gi-hero-top">
+        <span class="label rise" style="--i:0">FRONTEND ENGINEERING · CORE STACK</span>
+        <h1 class="rise" style="--i:1">Fast interfaces built on Astro, React &amp; TypeScript.</h1>
+        <p class="gi-hero-sub rise" style="--i:2">
+          Static-first speed for web platforms paired with strict TypeScript for interactive portals.
+        </p>
+        <div class="gi-hero-actions rise" style="--i:2">
+          <a class="btn btn-dark" href="/company/contact-us/">
+            Discuss Frontend Scope <span class="arr" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="gi-hero-stats rise" style="--i:3">
+        <div class="gi-hero-stat">
+          <span>01 · CORE ENGINE</span>
+          <strong>Astro · React · TS</strong>
+        </div>
+        <div class="gi-hero-stat">
+          <span>02 · SPEED</span>
+          <strong>Minimal Client JS</strong>
+        </div>
+        <div class="gi-hero-stat">
+          <span>03 · LAYOUTS</span>
+          <strong>375px – 1440px QA</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02. Core Stack vs Supporting Tooling (Canvas) -->
+  <section class="gi-sec gi-sec--canvas">
+    <div class="wrap">
+      <div class="gi-head reveal">
+        <div>
+          <span class="label">CORE FRONTEND TECHNOLOGIES</span>
+          <h2>Our primary tools for web speed and UI precision.</h2>
+        </div>
+        <p>Astro, React, and TypeScript form our core frontend foundation across websites and web apps.</p>
+      </div>
+
+      <div class="ti-core-grid">
+        {FRONTEND_DATA.coreStack.map((item, idx) => (
+          <article class="ti-core-col reveal" style={`--dl:${(idx * 0.08).toFixed(2)}s`}>
+            <div class="ti-core-top">
+              <span class="ti-logo-tile" style={`background:${item.bg}`} aria-hidden="true">
+                <TechLogoSvg id={item.id} />
+              </span>
+              <span class="ti-core-role">{item.role}</span>
+            </div>
+            <div>
+              <h3>{item.name}</h3>
+              <p>{item.copy}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="ti-support-block reveal">
+        <span class="label">SUPPORTING FRAMEWORKS &amp; TOOLING</span>
+        <div class="ti-support-grid">
+          {FRONTEND_DATA.supportingStack.map((tool) => (
+            <div class="ti-support-item">
+              <span class="ti-logo-tile" style={`background:${tool.bg}`} aria-hidden="true">
+                <TechLogoSvg id={tool.id} />
+              </span>
+              <div class="ti-support-copy">
+                <strong>{tool.name}</strong>
+                <span>{tool.note}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03. Frontend Engineering Standards (Graphite #3B3E46) -->
+  <section class="gi-sec gi-sec--dark">
+    <div class="wrap">
+      <div class="gi-head reveal">
+        <div>
+          <span class="label">ENGINEERING STANDARDS</span>
+          <h2>Performance and clarity built into every screen.</h2>
+        </div>
+      </div>
+
+      <div class="gi-3col">
+        {FRONTEND_DATA.standards.map((st, idx) => (
+          <article class="gi-3col-item reveal" style={`--dl:${(idx * 0.08).toFixed(2)}s`}>
+            <span class="gi-3col-num" style={`color:${st.accent}`}>{st.num}</span>
+            <h3>{st.title}</h3>
+            <p>{st.copy}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 04. Static-First (Astro) vs Interactive App (React/Next.js) (Paper) -->
+  <section class="gi-sec gi-sec--paper">
+    <div class="wrap">
+      <div class="gi-head reveal">
+        <div>
+          <span class="label">ARCHITECTURE CHOICE</span>
+          <h2>Static-first Astro vs. full interactive apps.</h2>
+        </div>
+        <p>We match rendering strategy to real interactivity needs instead of shipping heavy SPAs everywhere.</p>
+      </div>
+
+      <div class="gi-table-scroll reveal">
+        <table class="gi-table">
+          <thead>
+            <tr>
+              <th>Factor</th>
+              <th class="is-accent">Astro + Islands</th>
+              <th>React / Next.js Web App</th>
+            </tr>
+          </thead>
+          <tbody>
+            {FRONTEND_DATA.comparisonRows.map((row) => (
+              <tr>
+                <td><strong>{row.factor}</strong></td>
+                <td class="is-strong">→ {row.astro}</td>
+                <td class="is-muted">{row.reactApp}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <nav class="gi-siblings gi-siblings--canvas" aria-label="Technology layers">
+    <div class="wrap gi-siblings-row">
+      <span class="label">TECH LAYERS</span>
+      <div class="gi-siblings-links">
+        {TECH_SIBLING_LINKS.map((link) => (
+          <a href={link.href} class={link.href === currentHref ? 'is-current' : undefined}>
+            {link.label}
+          </a>
+        ))}
+      </div>
+    </div>
+  </nav>
+
+  <section class="gi-close gi-close--paper">
+    <div class="wrap">
+      <div class="gi-close-grid reveal">
+        <div>
+          <span class="label">NEXT STEPS</span>
+          <h2>Planning a website or web portal rebuild?</h2>
+        </div>
+        <div class="gi-close-right">
+          <p>We will recommend the cleanest frontend architecture for your speed, SEO, and interactivity goals.</p>
+          <div class="gi-close-actions">
+            <a class="btn btn-dark" href="/company/contact-us/">
+              Book Technical Call <span class="arr" aria-hidden="true">→</span>
+            </a>
+            <a class="gi-close-link" href="/technologies/">
+              All Technologies <span class="arr" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { initCompanyScrollEffects } from '../../scripts/companyScroll';
+  initCompanyScrollEffects();
+</script>

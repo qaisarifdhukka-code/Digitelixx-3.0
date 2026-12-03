@@ -1,0 +1,178 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { DEV_GUIDES_DATA } from '../../data/resourcesInnerPages';
+import '../../styles/resources-inner.css';
+
+const d = DEV_GUIDES_DATA;
+---
+
+<BaseLayout
+  title="Development Guides & Engineering Handbooks | DIGITELIXX"
+  description="Practical development guides covering project scoping, UI architecture, milestone QA, and clean production launch checklists."
+  canonicalPath="/resources/development-guides/"
+>
+  <section class="ri-hero ri-hero--paper">
+    <div class="ri-hero-bg" aria-hidden="true">
+      <div class="ri-fold"></div>
+    </div>
+
+    <div class="wrap ri-hero-in">
+      <nav class="ri-crumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/resources/">Resources</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{d.crumb}</span>
+      </nav>
+
+      <div class="ri-hero-top">
+        <span class="label">{d.kicker}</span>
+        <h1>{d.title}</h1>
+        <p class="ri-hero-sub">{d.sub}</p>
+      </div>
+
+      <div class="ri-hero-stats">
+        {
+          d.stats.map((s) => (
+            <div class="ri-hero-stat">
+              <span>{s.label}</span>
+              <strong>{s.value}</strong>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 01. Featured Handbook -->
+  <section class="ri-sec ri-sec--canvas">
+    <div class="wrap">
+      <div class="ri-head reveal">
+        <div>
+          <span class="label">01 · FEATURED HANDBOOK</span>
+          <h2>Start with scope clarity before writing code.</h2>
+        </div>
+        <p>
+          How technical briefs, staged milestones, and explicit acceptance criteria protect both
+          timeline and budget.
+        </p>
+      </div>
+
+      <div class="ri-lead-split reveal">
+        <div class="ri-lead-main">
+          <div class="ri-lead-badge">
+            <span>{d.featured.badge}</span>
+            <span>·</span>
+            <span>{d.featured.readTime}</span>
+          </div>
+          <h3>{d.featured.title}</h3>
+          <p>{d.featured.summary}</p>
+        </div>
+
+        <div class="ri-lead-side">
+          <ul class="ri-bullet-list">
+            {d.featured.pillars.map((item) => <li>{item}</li>)}
+          </ul>
+          <div>
+            <a href={d.featured.ctaHref} class="btn btn-dark">
+              {d.featured.ctaLabel} <span class="arr" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02. Guide Library by Stage -->
+  <section class="ri-sec ri-sec--paper">
+    <div class="wrap">
+      <div class="ri-head reveal">
+        <div>
+          <span class="label">02 · STAGE-BY-STAGE GUIDES</span>
+          <h2>Four stages from technical brief to handover.</h2>
+        </div>
+        <p>Follow each phase in sequence or jump straight to the discipline you are planning.</p>
+      </div>
+
+      <div class="ri-rows reveal">
+        {
+          d.chapters.map((ch) => (
+            <article class="ri-row">
+              <span class="ri-row-num">{ch.num}</span>
+              <div>
+                <span class="ri-row-meta">{ch.stage}</span>
+                <h3>{ch.title}</h3>
+              </div>
+              <div>
+                <p>{ch.summary}</p>
+                <span class="ri-row-note">Key takeaway: {ch.takeaway}</span>
+              </div>
+              <a href={ch.linkHref} class="ri-row-link">
+                {ch.linkLabel} →
+              </a>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 03. Pre-Launch Engineering Checklist -->
+  <section class="ri-sec ri-sec--dark">
+    <div class="wrap">
+      <div class="ri-head reveal">
+        <div>
+          <span class="label">03 · LAUNCH VERIFICATION</span>
+          <h2>Six-point pre-launch engineering checklist.</h2>
+        </div>
+        <p>
+          Every website and software release we ship passes these technical checks prior to DNS
+          cutover.
+        </p>
+      </div>
+
+      <div class="ri-grid-3 reveal">
+        {
+          d.checklist.map((item) => (
+            <div class="ri-cell">
+              <span class="ri-cell-num">{item.num}</span>
+              <h3>{item.title}</h3>
+              <p>{item.detail}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Closing CTA -->
+  <section class="ri-close ri-close--pastel">
+    <div class="wrap">
+      <div class="ri-close-grid">
+        <div>
+          <span class="label">PLAN YOUR BUILD</span>
+          <h2>Ready to scope your next release?</h2>
+        </div>
+        <div class="ri-close-right">
+          <p>
+            Share your requirements with our engineering team and receive a structured milestone
+            breakdown.
+          </p>
+          <div class="ri-close-actions">
+            <a href="/company/contact-us/" class="btn btn-dark">
+              Start a Project <span class="arr" aria-hidden="true">→</span>
+            </a>
+            <a href="/resources/" class="ri-close-link">
+              All Resources <span class="arr" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { initCompanyScrollEffects } from '../../scripts/companyScroll';
+  initCompanyScrollEffects();
+</script>

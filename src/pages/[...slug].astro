@@ -6,11 +6,30 @@ import { hrefForSlug, SITEMAP_PAGES, type SitemapPage } from '../data/sitemap';
 
 export const getStaticPaths: GetStaticPaths = () => {
   const dedicatedPages = new Set([
+    'company',
     'company/contact-us',
     'company/about-us',
     'company/our-approach',
     'company/our-process',
+    'global-development',
+    'global-development/offshore-development',
+    'global-development/software-outsourcing',
+    'global-development/hire-developers-in-india',
+    'global-development/dedicated-development-team',
+    'global-development/international-project-delivery',
     'technologies',
+    'technologies/frontend-technologies',
+    'technologies/backend-technologies',
+    'technologies/mobile-technologies',
+    'technologies/databases',
+    'technologies/cloud-infrastructure',
+    'technologies/integrations',
+    'resources',
+    'resources/development-guides',
+    'resources/website-development-cost-guides',
+    'resources/software-development-insights',
+    'resources/app-development-guides',
+    'resources/technology-comparisons',
     'resources/faqs',
   ]);
   return SITEMAP_PAGES.filter((page) => !dedicatedPages.has(page.slug)).map((page) => ({

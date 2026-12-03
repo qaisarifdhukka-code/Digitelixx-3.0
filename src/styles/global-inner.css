@@ -1,0 +1,711 @@
+/* Shared 0-Box Swiss Editorial Architecture for /global-development/* inner pages */
+
+/* ---------- Base Compact Hero Shell + 5 Distinct Backdrop Variants ---------- */
+.gi-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(92px, 10.5vh, 118px) 0 clamp(30px, 3.6vw, 44px);
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+}
+
+.gi-hero--paper { background: var(--paper); }
+.gi-hero--canvas { background: var(--bg); }
+
+.gi-hero-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Variant 1: BG 12 Dual-Pastel Corner Wedges (Offshore Development) */
+.gi-wedge-a {
+  position: absolute;
+  right: 9%;
+  top: -36px;
+  bottom: -36px;
+  width: 18%;
+  clip-path: polygon(28% 0, 100% 0, 72% 100%, 0 100%);
+  background: rgba(255, 194, 102, 0.24);
+  transform: translate3d(0, calc(var(--ab-hero-shift, 0px) * 0.7), 0);
+  will-change: transform;
+}
+
+.gi-wedge-b {
+  position: absolute;
+  right: -2%;
+  top: -36px;
+  bottom: -36px;
+  width: 16%;
+  clip-path: polygon(28% 0, 100% 0, 72% 100%, 0 100%);
+  background: rgba(134, 210, 251, 0.24);
+  transform: translate3d(0, calc(var(--ab-hero-shift, 0px) * 1.1), 0);
+  will-change: transform;
+}
+
+/* Variant 2: BG 08 Masked Dot Matrix + Sky Edge Bar (Software Outsourcing) */
+.gi-dots-field {
+  position: absolute;
+  right: 0;
+  top: -36px;
+  bottom: -36px;
+  width: 50%;
+  background-image: radial-gradient(rgba(23, 24, 28, 0.16) 1.1px, transparent 1.1px);
+  background-size: 20px 20px;
+  -webkit-mask-image: linear-gradient(235deg, #000 18%, transparent 72%);
+  mask-image: linear-gradient(235deg, #000 18%, transparent 72%);
+  transform: translate3d(0, var(--ab-hero-shift, 0px), 0);
+  will-change: transform;
+}
+
+.gi-edge-bar {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 5px;
+  background: var(--c-sky);
+}
+
+.gi-edge-bar--mint { background: var(--c-mint); }
+
+/* Variant 3: BG 11 45° Fine Hatch (Hire Developers in India) */
+.gi-hatch-field {
+  position: absolute;
+  right: 0;
+  top: -42px;
+  bottom: -42px;
+  width: 42%;
+  clip-path: polygon(18% 0, 100% 0, 100% 100%, 0 100%);
+  background: repeating-linear-gradient(-45deg, rgba(23, 24, 28, 0.042) 0 1px, transparent 1px 12px);
+  transform: translate3d(0, var(--ab-hero-shift, 0px), 0);
+  will-change: transform;
+}
+
+/* Variant 4: BG 18 Perimeter Frame + Periwinkle Block (Dedicated Team) */
+.gi-frame-box {
+  position: absolute;
+  inset: clamp(16px, 2.2vw, 28px) clamp(18px, 3vw, 42px);
+  border: 1px solid rgba(23, 24, 28, 0.075);
+}
+
+.gi-peri-block {
+  position: absolute;
+  right: clamp(18px, 3vw, 42px);
+  top: -28px;
+  width: min(24%, 300px);
+  height: 66%;
+  clip-path: polygon(18% 0, 100% 0, 100% 100%, 0 84%);
+  background: linear-gradient(160deg, rgba(169, 167, 245, 0.28) 0%, rgba(134, 210, 251, 0.2) 100%);
+  transform: translate3d(0, var(--ab-hero-shift, 0px), 0);
+  will-change: transform;
+}
+
+/* Variant 5: BG 04 Soft Horizon Prism (International Project Delivery) */
+.gi-prism-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(46% 74% at 94% 10%, rgba(255, 194, 102, 0.22) 0%, transparent 72%),
+    radial-gradient(38% 68% at 72% 4%, rgba(158, 227, 199, 0.2) 0%, transparent 74%);
+}
+
+.gi-prism-shard {
+  position: absolute;
+  right: 5%;
+  top: -36px;
+  bottom: -36px;
+  width: 22%;
+  clip-path: polygon(24% 0, 100% 0, 76% 100%, 0 100%);
+  background: linear-gradient(180deg, rgba(255, 235, 203, 0.55) 0%, rgba(238, 240, 244, 0.16) 100%);
+  transform: translate3d(0, var(--ab-hero-shift, 0px), 0);
+  will-change: transform;
+}
+
+.gi-hero-in {
+  position: relative;
+  z-index: 1;
+}
+
+.gi-crumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: clamp(14px, 1.8vw, 22px);
+  font: 500 12px/1.2 var(--font-body);
+  color: var(--muted);
+}
+
+.gi-crumb a:hover { color: var(--ink); }
+.gi-crumb [aria-current="page"] { color: var(--ink); font-weight: 600; }
+
+.gi-hero-top {
+  display: grid;
+  gap: 13px;
+  max-width: min(860px, 100%);
+  padding-bottom: clamp(22px, 2.8vw, 32px);
+}
+
+.gi-hero-top .label { padding-top: 0; }
+
+.gi-hero-top h1 {
+  font-size: clamp(30px, 3.45vw, 49px);
+  line-height: 1.06;
+  letter-spacing: -0.04em;
+  max-width: 24ch;
+  color: var(--ink);
+}
+
+.gi-hero-sub {
+  max-width: 52ch;
+  font-size: clamp(14.5px, 1.15vw, 16px);
+  line-height: 1.52;
+  color: var(--ink-2);
+}
+
+.gi-hero-actions { padding-top: 4px; }
+
+.gi-hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+}
+
+.gi-hero-stat {
+  padding: clamp(16px, 1.8vw, 20px) clamp(16px, 2.2vw, 28px) 0 0;
+  display: grid;
+  gap: 4px;
+}
+
+.gi-hero-stat + .gi-hero-stat {
+  padding-left: clamp(16px, 2.2vw, 28px);
+  border-left: 1px solid var(--line);
+}
+
+.gi-hero-stat span {
+  font: 600 10px/1 var(--font-body);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.gi-hero-stat strong {
+  font: 300 clamp(19px, 1.9vw, 25px)/1.14 var(--font-head);
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+/* ---------- Shared Section Chromes ---------- */
+.gi-sec {
+  padding: clamp(56px, 6.8vw, 90px) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.gi-sec--paper { background: var(--paper); }
+.gi-sec--canvas { background: var(--bg); }
+.gi-sec--dark {
+  background: var(--surface-dark);
+  color: #fff;
+  border-bottom-color: rgba(255, 255, 255, 0.14);
+}
+
+.gi-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 36px;
+  margin-bottom: clamp(26px, 3.2vw, 42px);
+}
+
+.gi-head .label {
+  display: block;
+  padding-top: 0;
+  margin-bottom: 10px;
+}
+
+.gi-sec--dark .gi-head .label { color: rgba(255, 255, 255, 0.56); }
+
+.gi-head h2 {
+  font: 300 clamp(28px, 3.3vw, 46px)/1.06 var(--font-head);
+  letter-spacing: -0.035em;
+  color: var(--ink);
+  max-width: 22ch;
+}
+
+.gi-sec--dark .gi-head h2 { color: #fff; }
+
+.gi-head p {
+  max-width: 40ch;
+  font-size: 14.5px;
+  line-height: 1.56;
+  color: var(--muted);
+}
+
+.gi-sec--dark .gi-head p { color: rgba(255, 255, 255, 0.68); }
+
+/* ---------- Layout Pattern A: 3-Column Hairline Strip (Light or Dark) ---------- */
+.gi-3col {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+}
+
+.gi-sec--dark .gi-3col { border-top-color: rgba(255, 255, 255, 0.14); }
+
+.gi-3col-item {
+  padding: clamp(22px, 2.6vw, 32px) clamp(16px, 2.2vw, 28px) 4px 0;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+
+.gi-3col-item + .gi-3col-item {
+  padding-left: clamp(16px, 2.2vw, 28px);
+  border-left: 1px solid var(--line);
+}
+
+.gi-sec--dark .gi-3col-item + .gi-3col-item {
+  border-left-color: rgba(255, 255, 255, 0.14);
+}
+
+.gi-3col-num {
+  font: 600 10.5px/1 var(--font-body);
+  letter-spacing: 0.14em;
+}
+
+.gi-3col-item h3 {
+  font: 500 19px/1.22 var(--font-head);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.gi-sec--dark .gi-3col-item h3 { color: #fff; }
+
+.gi-3col-item p {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.gi-sec--dark .gi-3col-item p { color: rgba(255, 255, 255, 0.7); }
+
+/* ---------- Layout Pattern B: 2x2 Open Hairline Grid (Light or Dark) ---------- */
+.gi-2x2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--ink);
+}
+
+.gi-sec--dark .gi-2x2 { border-top-color: rgba(255, 255, 255, 0.18); }
+
+.gi-2x2-cell {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  gap: 12px;
+  padding: clamp(22px, 2.6vw, 32px) clamp(18px, 3vw, 38px) clamp(22px, 2.6vw, 32px) 0;
+  border-bottom: 1px solid var(--line);
+  align-content: start;
+}
+
+.gi-sec--dark .gi-2x2-cell { border-bottom-color: rgba(255, 255, 255, 0.14); }
+
+.gi-2x2-cell:nth-child(even) {
+  padding-left: clamp(18px, 3vw, 38px);
+  padding-right: 0;
+  border-left: 1px solid var(--line);
+}
+
+.gi-sec--dark .gi-2x2-cell:nth-child(even) {
+  border-left-color: rgba(255, 255, 255, 0.14);
+}
+
+.gi-2x2-num {
+  font: 600 11px/1.4 var(--font-body);
+  letter-spacing: 0.1em;
+}
+
+.gi-2x2-cell h3 {
+  font: 500 18px/1.24 var(--font-head);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.gi-sec--dark .gi-2x2-cell h3 { color: #fff; }
+
+.gi-2x2-cell p {
+  font-size: 14px;
+  line-height: 1.54;
+  color: var(--ink-2);
+  max-width: 44ch;
+}
+
+.gi-sec--dark .gi-2x2-cell p { color: rgba(255, 255, 255, 0.7); }
+
+/* ---------- Layout Pattern C: 2-Column Split List (Security / IP / Sync) ---------- */
+.gi-2split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--ink);
+}
+
+.gi-2split-col {
+  padding: clamp(24px, 3vw, 36px) clamp(18px, 3vw, 40px) 8px 0;
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+
+.gi-2split-col + .gi-2split-col {
+  padding-left: clamp(18px, 3vw, 40px);
+  padding-right: 0;
+  border-left: 1px solid var(--line);
+}
+
+.gi-2split-kicker {
+  font: 600 10.5px/1 var(--font-body);
+  letter-spacing: 0.14em;
+  color: var(--orange);
+}
+
+.gi-2split-col h3 {
+  font: 400 clamp(22px, 2vw, 27px)/1.18 var(--font-head);
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.gi-2split-list {
+  display: grid;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.gi-2split-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 1.52;
+  color: var(--ink-2);
+}
+
+.gi-2split-list .ar { color: var(--orange); flex: none; }
+
+/* ---------- Layout Pattern D: 0-Box Hairline Comparison Table ---------- */
+.gi-table-scroll { overflow-x: auto; }
+
+.gi-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-top: 1px solid var(--ink);
+  min-width: 580px;
+}
+
+.gi-table th,
+.gi-table td {
+  text-align: left;
+  padding: 18px 20px 18px 0;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+  font-size: 14px;
+  line-height: 1.52;
+}
+
+.gi-table th {
+  font: 600 10.5px/1.2 var(--font-body);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.gi-table th.is-accent { color: var(--orange); }
+.gi-table td strong { font-weight: 500; color: var(--ink); }
+.gi-table td.is-muted { color: var(--muted); }
+.gi-table td.is-strong { color: var(--ink); }
+
+/* ---------- Layout Pattern E: 4-Row Horizontal Directory (Roles) ---------- */
+.gi-rows {
+  border-top: 1px solid var(--ink);
+}
+
+.gi-row {
+  display: grid;
+  grid-template-columns: 70px minmax(200px, 0.45fr) minmax(0, 0.55fr);
+  gap: 12px clamp(18px, 3vw, 36px);
+  align-items: center;
+  padding: clamp(20px, 2.4vw, 28px) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.gi-row-idx {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font: 600 11px/1 var(--font-body);
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+.gi-row-title span {
+  display: block;
+  font: 600 9.5px/1 var(--font-body);
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  margin-bottom: 5px;
+}
+
+.gi-row-title h3 {
+  font: 500 18px/1.24 var(--font-head);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.gi-row p {
+  font-size: 14px;
+  line-height: 1.52;
+  color: var(--ink-2);
+}
+
+/* ---------- Layout Pattern F: 4-Step Connected Timeline (Onboarding / 4-Gate Governance) ---------- */
+.gi-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px clamp(18px, 2.4vw, 32px);
+  border-top: 1px solid var(--line);
+  padding-top: clamp(26px, 3vw, 36px);
+}
+
+.gi-sec--dark .gi-steps {
+  border-top-color: rgba(255, 255, 255, 0.14);
+}
+
+.gi-step {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+
+.gi-step-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.gi-step-node {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex: none;
+  font: 600 12px/1 var(--font-head);
+  color: var(--ink);
+  border: 1px solid rgba(23, 24, 28, 0.16);
+}
+
+.gi-step-line {
+  flex: 1 1 auto;
+  height: 1px;
+  background: var(--line);
+}
+
+.gi-sec--dark .gi-step-line {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.gi-step-kicker {
+  font: 600 10px/1 var(--font-body);
+  letter-spacing: 0.14em;
+}
+
+.gi-step h3 {
+  font: 500 18px/1.24 var(--font-head);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.gi-sec--dark .gi-step h3 { color: #fff; }
+
+.gi-step p {
+  font-size: 13.5px;
+  line-height: 1.54;
+  color: var(--ink-2);
+}
+
+.gi-sec--dark .gi-step p { color: rgba(255, 255, 255, 0.7); }
+
+/* ---------- Sibling Links Strip + Compact Closing CTA ---------- */
+.gi-siblings {
+  padding: clamp(24px, 3vw, 34px) 0;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+
+.gi-siblings--canvas { background: var(--bg); }
+
+.gi-siblings-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+
+.gi-siblings-row .label { padding-top: 0; }
+
+.gi-siblings-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+}
+
+.gi-siblings-links a {
+  font: 500 13px/1.2 var(--font-body);
+  color: var(--muted);
+  border-bottom: 1px solid transparent;
+  padding-bottom: 2px;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.gi-siblings-links a:hover,
+.gi-siblings-links a.is-current {
+  color: var(--ink);
+  border-bottom-color: var(--orange);
+}
+
+.gi-close {
+  padding: clamp(32px, 3.8vw, 50px) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.gi-close--canvas { background: var(--bg); }
+.gi-close--paper { background: var(--paper); }
+.gi-close--warm { background: linear-gradient(104deg, #FFE2B5 0%, #FFEBCB 48%, #EEF0F4 100%); }
+
+.gi-close-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(240px, 0.85fr);
+  gap: clamp(20px, 4vw, 56px);
+  align-items: center;
+}
+
+.gi-close .label {
+  display: block;
+  padding-top: 0;
+  margin-bottom: 8px;
+}
+
+.gi-close h2 {
+  font: 300 clamp(26px, 2.65vw, 38px)/1.08 var(--font-head);
+  letter-spacing: -0.035em;
+  color: var(--ink);
+  max-width: 24ch;
+}
+
+.gi-close-right {
+  display: grid;
+  gap: 14px;
+}
+
+.gi-close-right p {
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--ink-2);
+  max-width: 46ch;
+}
+
+.gi-close-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 24px;
+}
+
+.gi-close-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 500 12px/1.2 var(--font-body);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink);
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 4px;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.gi-close-link .arr { transition: transform 0.25s var(--ease); }
+.gi-close-link:hover { color: var(--orange); border-color: var(--orange); }
+.gi-close-link:hover .arr { transform: translateX(4px); }
+
+/* ---------- Responsive (<= 1080px / <= 720px) ---------- */
+@media (max-width: 1080px) {
+  .gi-3col,
+  .gi-2split,
+  .gi-close-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .gi-3col-item,
+  .gi-2split-col {
+    padding-right: 0;
+  }
+  .gi-3col-item + .gi-3col-item,
+  .gi-2split-col + .gi-2split-col {
+    padding-left: 0;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    padding-top: 22px;
+  }
+  .gi-sec--dark .gi-3col-item + .gi-3col-item {
+    border-top-color: rgba(255, 255, 255, 0.14);
+  }
+  .gi-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .gi-hero { padding-top: 86px; }
+  .gi-hero-stats,
+  .gi-2x2,
+  .gi-steps,
+  .gi-row {
+    grid-template-columns: 1fr;
+  }
+  .gi-hero-stat { padding: 14px 0; }
+  .gi-hero-stat + .gi-hero-stat {
+    padding-left: 0;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .gi-2x2-cell { padding: 20px 0; }
+  .gi-2x2-cell:nth-child(even) {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .gi-wedge-a { right: 16%; width: 28%; height: 44%; bottom: auto; top: 0; }
+  .gi-wedge-b { right: 0; width: 24%; height: 42%; bottom: auto; top: 0; }
+  .gi-dots-field,
+  .gi-hatch-field { width: 62%; height: 44%; bottom: auto; top: 0; }
+  .gi-frame-box { inset: 12px; }
+  .gi-peri-block,
+  .gi-prism-shard { width: 44%; height: 44%; top: 0; bottom: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gi-wedge-a,
+  .gi-wedge-b,
+  .gi-dots-field,
+  .gi-hatch-field,
+  .gi-peri-block,
+  .gi-prism-shard {
+    transform: none !important;
+    will-change: auto;
+  }
+}

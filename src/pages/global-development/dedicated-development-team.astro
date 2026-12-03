@@ -1,0 +1,182 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { DEDICATED_TEAM_DATA, GLOBAL_SIBLING_LINKS } from '../../data/globalInnerPages';
+import '../../styles/global-inner.css';
+
+const currentHref = '/global-development/dedicated-development-team/';
+---
+
+<BaseLayout
+  title="Dedicated Development Team in India | Digitelixx"
+  description="Scale evolving SaaS and custom software roadmaps with a dedicated Digitelixx engineering squad in Mumbai — distinct from fixed-scope outsourcing."
+  canonicalPath={currentHref}
+>
+  <!-- 01. Compact Hero (Canvas + BG 18 Perimeter Frame & Periwinkle Block) -->
+  <section class="gi-hero gi-hero--canvas">
+    <div class="gi-hero-bg" aria-hidden="true">
+      <span class="gi-frame-box" />
+      <span class="gi-peri-block" />
+    </div>
+
+    <div class="wrap gi-hero-in">
+      <nav class="gi-crumb rise" style="--i:0" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/global-development/">Global Development</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Dedicated Development Team</span>
+      </nav>
+
+      <div class="gi-hero-top">
+        <span class="label rise" style="--i:0">EMBEDDED PRODUCT SQUADS</span>
+        <h1 class="rise" style="--i:1">Dedicated squads built for evolving roadmaps.</h1>
+        <p class="gi-hero-sub rise" style="--i:2">
+          A cohesive Mumbai engineering unit shipping weekly sprints alongside your founders or product leads.
+        </p>
+        <div class="gi-hero-actions rise" style="--i:2">
+          <a class="btn btn-dark" href="/company/contact-us/">
+            Plan a Dedicated Squad <span class="arr" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="gi-hero-stats rise" style="--i:3">
+        <div class="gi-hero-stat">
+          <span>01 · STRUCTURE</span>
+          <strong>Lead + Engineers + QA</strong>
+        </div>
+        <div class="gi-hero-stat">
+          <span>02 · RHYTHM</span>
+          <strong>Weekly Sprint Demos</strong>
+        </div>
+        <div class="gi-hero-stat">
+          <span>03 · FLEXIBILITY</span>
+          <strong>Evolving Product Backlog</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02. Squad Structure (3-Col Strip on Paper) -->
+  <section class="gi-sec gi-sec--paper">
+    <div class="wrap">
+      <div class="gi-head reveal">
+        <div>
+          <span class="label">SQUAD COMPOSITION</span>
+          <h2>Balanced engineering roles working as one unit.</h2>
+        </div>
+        <p>Every dedicated squad pairs architectural oversight with full-stack build capacity and QA discipline.</p>
+      </div>
+
+      <div class="gi-3col">
+        {DEDICATED_TEAM_DATA.squadRoles.map((role, idx) => (
+          <article class="gi-3col-item reveal" style={`--dl:${(idx * 0.08).toFixed(2)}s`}>
+            <span class="gi-3col-num" style={`color:${role.accent}`}>{role.num}</span>
+            <h3>{role.title}</h3>
+            <p>{role.copy}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 03. Weekly Sprint Cadence (Graphite #3B3E46 2x2 Grid) -->
+  <section class="gi-sec gi-sec--dark">
+    <div class="wrap">
+      <div class="gi-head reveal">
+        <div>
+          <span class="label">SPRINT CADENCE</span>
+          <h2>Continuous iteration with full weekly visibility.</h2>
+        </div>
+        <p>Structured agile cycles keep priorities adaptable without losing engineering momentum.</p>
+      </div>
+
+      <div class="gi-2x2">
+        {DEDICATED_TEAM_DATA.cadencePoints.map((pt, idx) => (
+          <div class="gi-2x2-cell reveal" style={`--dl:${((idx % 2) * 0.08).toFixed(2)}s`}>
+            <span class="gi-2x2-num" style={`color:${pt.accent}`}>{pt.num}</span>
+            <div>
+              <h3>{pt.title}</h3>
+              <p>{pt.copy}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 04. Dedicated Team vs Fixed-Scope Outsourcing (0-Box Table on Canvas) -->
+  <section class="gi-sec gi-sec--canvas">
+    <div class="wrap">
+      <div class="gi-head reveal">
+        <div>
+          <span class="label">CHOOSING THE RIGHT MODEL</span>
+          <h2>Dedicated team vs. fixed-scope outsourcing.</h2>
+        </div>
+        <p>Dedicated teams support continuous product evolution; fixed-scope fits bounded deliverables.</p>
+      </div>
+
+      <div class="gi-table-scroll reveal">
+        <table class="gi-table">
+          <thead>
+            <tr>
+              <th>Comparison Area</th>
+              <th class="is-accent">Dedicated Development Team</th>
+              <th>Fixed-Scope Outsourcing</th>
+            </tr>
+          </thead>
+          <tbody>
+            {DEDICATED_TEAM_DATA.vsFixedRows.map((row) => (
+              <tr>
+                <td><strong>{row.aspect}</strong></td>
+                <td class="is-strong">→ {row.dedicated}</td>
+                <td class="is-muted">{row.fixed}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <nav class="gi-siblings" aria-label="Global development models">
+    <div class="wrap gi-siblings-row">
+      <span class="label">GLOBAL MODELS</span>
+      <div class="gi-siblings-links">
+        {GLOBAL_SIBLING_LINKS.map((link) => (
+          <a href={link.href} class={link.href === currentHref ? 'is-current' : undefined}>
+            {link.label}
+          </a>
+        ))}
+      </div>
+    </div>
+  </nav>
+
+  <!-- 05. Compact Closing CTA -->
+  <section class="gi-close gi-close--canvas">
+    <div class="wrap">
+      <div class="gi-close-grid reveal">
+        <div>
+          <span class="label">SCALE YOUR ROADMAP</span>
+          <h2>Ready to assemble a dedicated engineering squad?</h2>
+        </div>
+        <div class="gi-close-right">
+          <p>Let’s align on your product backlog, required skillsets, and monthly sprint cadence.</p>
+          <div class="gi-close-actions">
+            <a class="btn btn-dark" href="/company/contact-us/">
+              Book Discovery Call <span class="arr" aria-hidden="true">→</span>
+            </a>
+            <a class="gi-close-link" href="/global-development/software-outsourcing/">
+              See Fixed-Scope Outsourcing <span class="arr" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { initCompanyScrollEffects } from '../../scripts/companyScroll';
+  initCompanyScrollEffects();
+</script>

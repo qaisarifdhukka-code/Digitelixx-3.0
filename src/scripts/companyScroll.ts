@@ -6,7 +6,9 @@
 export function initCompanyScrollEffects(): void {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  const heroSec = document.querySelector<HTMLElement>('.ab-hero, .ap-hero, .pr-hero, .tc-hero, .fq-hero');
+  const heroSec = document.querySelector<HTMLElement>(
+    '.ab-hero, .ap-hero, .pr-hero, .tc-hero, .fq-hero, .co-hero, .gd-hero, .gi-hero, .rs-hero, .ri-hero',
+  );
   const philSec = document.querySelector<HTMLElement>('[data-parallax-facets]');
   const buildSec = document.querySelector<HTMLElement>('[data-sticky-section]');
   const buildRows = Array.from(document.querySelectorAll<HTMLElement>('[data-build-row]'));

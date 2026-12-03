@@ -1,0 +1,177 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { GLOBAL_SIBLING_LINKS, HIRE_INDIA_DATA } from '../../data/globalInnerPages';
+import '../../styles/global-inner.css';
+
+const currentHref = '/global-development/hire-developers-in-india/';
+---
+
+<BaseLayout
+  title="Hire Developers in India — Mumbai Engineering Talent | Digitelixx"
+  description="Work directly with senior frontend, backend, mobile, and UI/UX engineers in Mumbai, India with flexible onboarding and clean code ownership."
+  canonicalPath={currentHref}
+>
+  <!-- 01. Compact Hero (Paper + BG 11 45° Fine Hatch & Mint Edge Bar) -->
+  <section class="gi-hero gi-hero--paper">
+    <div class="gi-hero-bg" aria-hidden="true">
+      <span class="gi-hatch-field" />
+      <span class="gi-edge-bar gi-edge-bar--mint" />
+    </div>
+
+    <div class="wrap gi-hero-in">
+      <nav class="gi-crumb rise" style="--i:0" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/global-development/">Global Development</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Hire Developers in India</span>
+      </nav>
+
+      <div class="gi-hero-top">
+        <span class="label rise" style="--i:0">ENGINEERING TALENT · MUMBAI, INDIA</span>
+        <h1 class="rise" style="--i:1">Work directly with senior builders in Mumbai.</h1>
+        <p class="gi-hero-sub rise" style="--i:2">
+          Frontend, backend, mobile, and UI/UX specialists aligned to your stack and engineering standards.
+        </p>
+        <div class="gi-hero-actions rise" style="--i:2">
+          <a class="btn btn-dark" href="/company/contact-us/">
+            Discuss Role Requirements <span class="arr" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="gi-hero-stats rise" style="--i:3">
+        <div class="gi-hero-stat">
+          <span>01 · DISCIPLINES</span>
+          <strong>Web · APIs · Mobile · UI</strong>
+        </div>
+        <div class="gi-hero-stat">
+          <span>02 · ONBOARDING</span>
+          <strong>Flexible Role-Based Ramp-Up</strong>
+        </div>
+        <div class="gi-hero-stat">
+          <span>03 · COLLABORATION</span>
+          <strong>Direct Repo &amp; Chat Access</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02. Engineering Roles Available (4-Row Horizontal Directory on Canvas) -->
+  <section class="gi-sec gi-sec--canvas">
+    <div class="wrap">
+      <div class="gi-head reveal">
+        <div>
+          <span class="label">AVAILABLE ROLES</span>
+          <h2>Engineering capabilities you can add.</h2>
+        </div>
+        <p>Focused specialists who collaborate directly inside your existing product and engineering workflow.</p>
+      </div>
+
+      <div class="gi-rows">
+        {HIRE_INDIA_DATA.roles.map((role, idx) => (
+          <div class="gi-row reveal" style={`--dl:${(idx * 0.06).toFixed(2)}s`}>
+            <span class="gi-row-idx">
+              <span class={`mega-dot mega-accent-${role.accent}`} aria-hidden="true" />
+              <span>{role.num}</span>
+            </span>
+            <div class="gi-row-title">
+              <span>{role.kicker}</span>
+              <h3>{role.title}</h3>
+            </div>
+            <p>{role.copy}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 03. Flexible Onboarding Timeline (4-Step Connected Flow on Paper) -->
+  <section class="gi-sec gi-sec--paper">
+    <div class="wrap">
+      <div class="gi-head reveal">
+        <div>
+          <span class="label">ONBOARDING PROCESS</span>
+          <h2>Structured onboarding matched to your scope.</h2>
+        </div>
+        <p>Timeline scales naturally around role specificity, security setup, and your internal engineering schedule.</p>
+      </div>
+
+      <div class="gi-steps">
+        {HIRE_INDIA_DATA.onboardingSteps.map((step, idx) => (
+          <div class="gi-step reveal" style={`--dl:${(idx * 0.08).toFixed(2)}s`}>
+            <div class="gi-step-top">
+              <span class="gi-step-node" style={`background:${step.bg}`}>{step.num}</span>
+              <span class="gi-step-line" aria-hidden="true" />
+            </div>
+            <h3>{step.title}</h3>
+            <p>{step.copy}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 04. Daily Workflow & Sync (Graphite #3B3E46 3-Col Strip) -->
+  <section class="gi-sec gi-sec--dark">
+    <div class="wrap">
+      <div class="gi-head reveal">
+        <div>
+          <span class="label">DAILY WORKFLOW</span>
+          <h2>How Mumbai engineers collaborate with your team.</h2>
+        </div>
+      </div>
+
+      <div class="gi-3col">
+        {HIRE_INDIA_DATA.workflowCols.map((col, idx) => (
+          <article class="gi-3col-item reveal" style={`--dl:${(idx * 0.08).toFixed(2)}s`}>
+            <span class="gi-3col-num" style={`color:${col.accent}`}>{col.num}</span>
+            <h3>{col.title}</h3>
+            <p>{col.copy}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <nav class="gi-siblings" aria-label="Global development models">
+    <div class="wrap gi-siblings-row">
+      <span class="label">GLOBAL MODELS</span>
+      <div class="gi-siblings-links">
+        {GLOBAL_SIBLING_LINKS.map((link) => (
+          <a href={link.href} class={link.href === currentHref ? 'is-current' : undefined}>
+            {link.label}
+          </a>
+        ))}
+      </div>
+    </div>
+  </nav>
+
+  <!-- 05. Compact Closing CTA -->
+  <section class="gi-close gi-close--warm">
+    <div class="wrap">
+      <div class="gi-close-grid reveal">
+        <div>
+          <span class="label">BUILD YOUR TEAM</span>
+          <h2>Need frontend, backend, or mobile capacity?</h2>
+        </div>
+        <div class="gi-close-right">
+          <p>Tell us the stack and engineering experience level you need — we will align the right builders.</p>
+          <div class="gi-close-actions">
+            <a class="btn btn-dark" href="/company/contact-us/">
+              Book Discovery Call <span class="arr" aria-hidden="true">→</span>
+            </a>
+            <a class="gi-close-link" href="/technologies/">
+              View Tech Stack <span class="arr" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { initCompanyScrollEffects } from '../../scripts/companyScroll';
+  initCompanyScrollEffects();
+</script>

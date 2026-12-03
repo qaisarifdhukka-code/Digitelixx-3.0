@@ -1,0 +1,258 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { GlobalFaqAccordion, TimezoneOverlapStrip } from '../../components/GlobalCollabInteractive';
+import {
+  CLIENT_SEGMENTS,
+  COLLAB_PILLARS,
+  ENGAGEMENT_MODELS,
+  GLOBAL_SERVICES,
+  WHY_INDIA_POINTS,
+} from '../../data/globalDevelopment';
+import '../../styles/global-development.css';
+---
+
+<BaseLayout
+  title="Global & Offshore Software Development India | Digitelixx"
+  description="Partner with Digitelixx from Mumbai, India for offshore software development, dedicated teams, and cross-border product delivery across UAE, UK, Europe, and North America."
+  canonicalPath="/global-development/"
+>
+  <!-- 01. Compact Hero (#EEF0F4 Canvas + BG 02 Sweeping Diagonal Light Beams) -->
+  <section class="gd-hero">
+    <div class="gd-hero-bg" aria-hidden="true">
+      <span class="gd-beam gd-beam-1" />
+      <span class="gd-beam gd-beam-2" />
+      <span class="gd-beam gd-beam-3" />
+    </div>
+
+    <div class="wrap gd-hero-in">
+      <nav class="gd-crumb rise" style="--i:0" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Global Development</span>
+      </nav>
+
+      <div class="gd-hero-top">
+        <span class="label rise" style="--i:0">GLOBAL TECHNOLOGY PARTNERSHIPS · INDIA TO WORLDWIDE</span>
+        <h1 class="rise" style="--i:1">Technology development without borders.</h1>
+        <p class="gd-hero-sub rise" style="--i:2">
+          Direct Mumbai engineering partnerships for international founders, businesses, and product teams.
+        </p>
+        <div class="gd-hero-actions rise" style="--i:2">
+          <a class="btn btn-dark" href="/company/contact-us/">
+            Book a Global Scoping Call <span class="arr" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="gd-hero-stats rise" style="--i:3" aria-label="Global delivery highlights">
+        <div class="gd-hero-stat">
+          <span>01 · TIMEZONES</span>
+          <strong>IST · GST · GMT / EST Overlap</strong>
+        </div>
+        <div class="gd-hero-stat">
+          <span>02 · COLLABORATION</span>
+          <strong>Direct Senior Engineers</strong>
+        </div>
+        <div class="gd-hero-stat">
+          <span>03 · IP &amp; CODE</span>
+          <strong>100% Client Ownership</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02. Why India + Who We Work With (#FFFFFF Paper · Uncluttered 2x2 + 4-Col Strip) -->
+  <section class="gd-sec gd-sec--paper" id="why-india">
+    <div class="wrap">
+      <div class="gd-head reveal">
+        <div>
+          <span class="label">INDIA-BASED ENGINEERING PARTNER</span>
+          <h2>Why global teams build with Digitelixx in Mumbai.</h2>
+        </div>
+        <p>
+          Senior execution paired with direct communication, timezone overlap, and clean IP protection.
+        </p>
+      </div>
+
+      <div class="gd-why-grid">
+        {WHY_INDIA_POINTS.map((point, idx) => (
+          <div class="gd-why-cell reveal" style={`--dl:${((idx % 2) * 0.08).toFixed(2)}s`}>
+            <span class="gd-why-num" style={`color:${point.accent}`}>{point.num}</span>
+            <div>
+              <h3>{point.title}</h3>
+              <p>{point.copy}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div class="gd-who-block reveal">
+        <span class="label">WHO WE WORK WITH</span>
+        <div class="gd-who-strip">
+          {CLIENT_SEGMENTS.map((seg) => (
+            <div class="gd-who-cell">
+              <span>{seg.num}</span>
+              <h3>{seg.title}</h3>
+              <p>{seg.copy}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03. Global Development Services (#3B3E46 Graphite · Non-Sticky 2x2 Grid) -->
+  <section class="gd-dark-sec" id="global-services">
+    <div class="gd-dark-bg" aria-hidden="true">
+      <span class="gd-dark-rule gd-dark-rule-1" />
+      <span class="gd-dark-rule gd-dark-rule-2" />
+    </div>
+
+    <div class="wrap gd-dark-in">
+      <div class="gd-head reveal">
+        <div>
+          <span class="label">GLOBAL DELIVERY MODELS</span>
+          <h2>Our global development services.</h2>
+        </div>
+        <p>
+          Flexible cross-border engineering partnerships structured around how international teams ship software.
+        </p>
+      </div>
+
+      <div class="gd-svc-grid">
+        {GLOBAL_SERVICES.map((svc, idx) => (
+          <a
+            class="gd-svc-cell reveal"
+            href={svc.href}
+            style={`--dl:${((idx % 2) * 0.08).toFixed(2)}s`}
+          >
+            <div>
+              <div class="gd-svc-top">
+                <span class="gd-svc-kicker">{svc.kicker}</span>
+                <span class="gd-svc-num" style={`color:${svc.accent}`}>{svc.num}</span>
+              </div>
+              <h3 style="margin-top:12px;">{svc.title}</h3>
+              <p>{svc.copy}</p>
+            </div>
+
+            <span class="gd-svc-go">
+              Explore model <span class="arr" aria-hidden="true">→</span>
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 04. Cross-Border Collaboration + Timezone Overlap Strip (#EEF0F4 Canvas) -->
+  <section class="gd-sec gd-sec--canvas" id="collaboration">
+    <div class="wrap">
+      <div class="gd-head reveal">
+        <div>
+          <span class="label">ACROSS BORDERS</span>
+          <h2>How we collaborate across timezones.</h2>
+        </div>
+        <p>
+          Predictable overlap windows, structured sprint tracking, and weekly staging demos keep remote builds aligned.
+        </p>
+      </div>
+
+      <TimezoneOverlapStrip client:idle />
+
+      <div class="gd-collab-grid">
+        {COLLAB_PILLARS.map((item, idx) => (
+          <article class="gd-collab-col reveal" style={`--dl:${(idx * 0.07).toFixed(2)}s`}>
+            <span>{item.num}</span>
+            <h3>{item.title}</h3>
+            <p>{item.copy}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 05. Global Engagement Models + Cross-Border FAQs (#FFFFFF Paper) -->
+  <section class="gd-sec gd-sec--paper" id="engagement-models">
+    <div class="wrap">
+      <div class="gd-head reveal">
+        <div>
+          <span class="label">ENGAGEMENT MODELS</span>
+          <h2>Structured ways to work together.</h2>
+        </div>
+        <p>
+          Choose the commercial structure that fits your roadmap clarity and release cadence.
+        </p>
+      </div>
+
+      <div class="gd-eng-grid">
+        {ENGAGEMENT_MODELS.map((model, idx) => (
+          <article class="gd-eng-col reveal" style={`--dl:${(idx * 0.08).toFixed(2)}s`}>
+            <div>
+              <div class="gd-eng-top">
+                <span class={`mega-dot mega-accent-${model.accent}`} aria-hidden="true" />
+                <span>{model.num} · {model.kicker}</span>
+              </div>
+              <h3>{model.title}</h3>
+              <p class="gd-eng-fit">{model.bestFor}</p>
+              <ul class="gd-eng-points">
+                {model.points.map((pt) => (
+                  <li>→ {pt}</li>
+                ))}
+              </ul>
+            </div>
+
+            <a class="gd-eng-cta" href={model.href}>
+              {model.ctaLabel} <span aria-hidden="true">→</span>
+            </a>
+          </article>
+        ))}
+      </div>
+
+      <div class="gd-tech-strip reveal">
+        <p>
+          <strong>Technology Capabilities:</strong> Frontend, backend, mobile, databases, cloud DevOps, and third-party APIs.
+        </p>
+        <a href="/technologies/">Explore Full Tech Stack →</a>
+      </div>
+
+      <div class="gd-faq-wrap reveal">
+        <div class="gd-faq-head">
+          <h3>Global Partnership FAQs</h3>
+          <a class="gd-eng-cta" href="/resources/faqs/">View all FAQs →</a>
+        </div>
+        <GlobalFaqAccordion client:visible />
+      </div>
+    </div>
+  </section>
+
+  <!-- 06. Compact Closing CTA (#EEF0F4 Canvas + BG 14 Sky/Orange Signal Rule) -->
+  <section class="gd-close">
+    <div class="wrap">
+      <div class="gd-close-grid reveal">
+        <div>
+          <span class="label">GLOBAL DELIVERY</span>
+          <h2>Let&apos;s build across borders.</h2>
+        </div>
+
+        <div class="gd-close-right">
+          <p>
+            Share your project scope and timezone — our Mumbai engineering lead will propose a practical team structure and timeline.
+          </p>
+          <div class="gd-close-actions">
+            <a class="btn btn-dark" href="/company/contact-us/">
+              Book Discovery Call <span class="arr" aria-hidden="true">→</span>
+            </a>
+            <a class="gd-close-link" href="/global-development/hire-developers-in-india/">
+              Hire Developers in India <span class="arr" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { initCompanyScrollEffects } from '../../scripts/companyScroll';
+  initCompanyScrollEffects();
+</script>

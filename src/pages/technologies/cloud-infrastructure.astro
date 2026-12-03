@@ -1,0 +1,195 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TechLogoSvg from '../../components/TechLogoSvg';
+import { CLOUD_DATA, TECH_SIBLING_LINKS } from '../../data/techInnerPages';
+import '../../styles/global-inner.css';
+import '../../styles/tech-inner.css';
+
+const currentHref = '/technologies/cloud-infrastructure/';
+---
+
+<BaseLayout
+  title="Cloud & Infrastructure — Cloudflare, GitHub Actions & Docker | Digitelixx"
+  description="Edge-first hosting and automated CI/CD built around Cloudflare Pages & Workers, GitHub Actions, and Docker with 100% client account ownership."
+  canonicalPath={currentHref}
+>
+  <!-- 01. Compact Hero (Paper + BG 04 Soft Horizon Prism) -->
+  <section class="gi-hero gi-hero--paper">
+    <div class="gi-hero-bg" aria-hidden="true">
+      <span class="gi-prism-bg" />
+      <span class="gi-prism-shard" />
+    </div>
+
+    <div class="wrap gi-hero-in">
+      <nav class="gi-crumb rise" style="--i:0" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/technologies/">Technologies</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Cloud &amp; Infrastructure</span>
+      </nav>
+
+      <div class="gi-hero-top">
+        <span class="label rise" style="--i:0">CLOUD &amp; CI/CD INFRASTRUCTURE</span>
+        <h1 class="rise" style="--i:1">Edge hosting and clean CI/CD you own outright.</h1>
+        <p class="gi-hero-sub rise" style="--i:2">
+          Built around Cloudflare Pages &amp; Workers, GitHub Actions, and portable Docker containers.
+        </p>
+        <div class="gi-hero-actions rise" style="--i:2">
+          <a class="btn btn-dark" href="/company/contact-us/">
+            Discuss Deployment Setup <span class="arr" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="gi-hero-stats rise" style="--i:3">
+        <div class="gi-hero-stat">
+          <span>01 · EDGE &amp; CI</span>
+          <strong>Cloudflare · GitHub · Docker</strong>
+        </div>
+        <div class="gi-hero-stat">
+          <span>02 · RELEASES</span>
+          <strong>Automated Staging Previews</strong>
+        </div>
+        <div class="gi-hero-stat">
+          <span>03 · BILLING</span>
+          <strong>100% Client Accounts</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02. Core Infrastructure Stack (Canvas) -->
+  <section class="gi-sec gi-sec--canvas">
+    <div class="wrap">
+      <div class="gi-head reveal">
+        <div>
+          <span class="label">CORE INFRASTRUCTURE</span>
+          <h2>Lean edge hosting paired with automated CI/CD.</h2>
+        </div>
+        <p>Predictable deployments without bloated DevOps overhead.</p>
+      </div>
+
+      <div class="ti-core-grid">
+        {CLOUD_DATA.coreStack.map((item, idx) => (
+          <article class="ti-core-col reveal" style={`--dl:${(idx * 0.08).toFixed(2)}s`}>
+            <div class="ti-core-top">
+              <span class="ti-logo-tile" style={`background:${item.bg}`} aria-hidden="true">
+                <TechLogoSvg id={item.id} />
+              </span>
+              <span class="ti-core-role">{item.role}</span>
+            </div>
+            <div>
+              <h3>{item.name}</h3>
+              <p>{item.copy}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="ti-support-block reveal">
+        <span class="label">EDGE STORAGE &amp; ACCOUNT HANDOVER</span>
+        <div class="ti-support-grid ti-support-grid--2">
+          {CLOUD_DATA.additionalHosting.map((tool) => (
+            <div class="ti-support-item">
+              <span class="ti-logo-tile" style={`background:${tool.bg}`} aria-hidden="true">
+                <TechLogoSvg id={tool.id} />
+              </span>
+              <div class="ti-support-copy">
+                <strong>{tool.name}</strong>
+                <span>{tool.note}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03. 4-Step Deployment Pipeline (Paper) -->
+  <section class="gi-sec gi-sec--paper">
+    <div class="wrap">
+      <div class="gi-head reveal">
+        <div>
+          <span class="label">DEPLOYMENT PIPELINE</span>
+          <h2>From code commit to verified live cutover.</h2>
+        </div>
+      </div>
+
+      <div class="gi-steps">
+        {CLOUD_DATA.pipelineSteps.map((step, idx) => (
+          <div class="gi-step reveal" style={`--dl:${(idx * 0.08).toFixed(2)}s`}>
+            <div class="gi-step-top">
+              <span class="gi-step-node" style={`background:${step.bg}`}>{step.num}</span>
+              <span class="gi-step-line" aria-hidden="true" />
+            </div>
+            <h3>{step.title}</h3>
+            <p>{step.copy}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 04. Edge Caching & Ownership (Graphite #3B3E46) -->
+  <section class="gi-sec gi-sec--dark">
+    <div class="wrap">
+      <div class="gi-head reveal">
+        <div>
+          <span class="label">INFRASTRUCTURE PRINCIPLES</span>
+          <h2>Fast edge delivery with zero vendor lock-in.</h2>
+        </div>
+      </div>
+
+      <div class="gi-3col">
+        {CLOUD_DATA.ownershipPoints.map((pt, idx) => (
+          <article class="gi-3col-item reveal" style={`--dl:${(idx * 0.08).toFixed(2)}s`}>
+            <span class="gi-3col-num" style={`color:${pt.accent}`}>{pt.num}</span>
+            <h3>{pt.title}</h3>
+            <p>{pt.copy}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <nav class="gi-siblings" aria-label="Technology layers">
+    <div class="wrap gi-siblings-row">
+      <span class="label">TECH LAYERS</span>
+      <div class="gi-siblings-links">
+        {TECH_SIBLING_LINKS.map((link) => (
+          <a href={link.href} class={link.href === currentHref ? 'is-current' : undefined}>
+            {link.label}
+          </a>
+        ))}
+      </div>
+    </div>
+  </nav>
+
+  <section class="gi-close gi-close--canvas">
+    <div class="wrap">
+      <div class="gi-close-grid reveal">
+        <div>
+          <span class="label">NEXT STEPS</span>
+          <h2>Ready to deploy on fast, client-owned infrastructure?</h2>
+        </div>
+        <div class="gi-close-right">
+          <p>We configure clean CI/CD, DNS, and edge caching directly under your company accounts.</p>
+          <div class="gi-close-actions">
+            <a class="btn btn-dark" href="/company/contact-us/">
+              Book Technical Call <span class="arr" aria-hidden="true">→</span>
+            </a>
+            <a class="gi-close-link" href="/technologies/integrations/">
+              Explore Integrations <span class="arr" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { initCompanyScrollEffects } from '../../scripts/companyScroll';
+  initCompanyScrollEffects();
+</script>

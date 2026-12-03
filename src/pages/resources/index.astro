@@ -1,0 +1,238 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { LatestInsightsGrid, ResourceFaqList } from '../../components/ResourcesInteractive';
+import {
+  RESOURCE_CATEGORIES,
+  FEATURED_GUIDES,
+  EXPLORE_BY_TOPIC,
+} from '../../data/resources';
+import '../../styles/resources.css';
+
+const leadGuide = FEATURED_GUIDES[0];
+const sideGuides = FEATURED_GUIDES.slice(1);
+---
+
+<BaseLayout
+  title="Resources, Guides & Technical Insights | DIGITELIXX"
+  description="Explore DIGITELIXX development guides, website cost breakdowns, software architecture insights, mobile app planning handbooks, and technology comparisons."
+  canonicalPath="/resources/"
+>
+  <!-- 01. Compact Editorial Hero (Paper #FFFFFF + BG 17 Paper Fold Seam) -->
+  <section class="rs-hero">
+    <div class="rs-hero-bg" aria-hidden="true">
+      <div class="rs-fold-right"></div>
+      <div class="rs-fold-seam"></div>
+    </div>
+
+    <div class="wrap rs-hero-in">
+      <nav class="rs-crumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Resources</span>
+      </nav>
+
+      <div class="rs-hero-top">
+        <span class="label">KNOWLEDGE HUB · RESOURCES</span>
+        <h1>Knowledge that moves technology forward.</h1>
+        <p class="rs-hero-sub">
+          Practical engineering guides, transparent cost breakdowns, and technology comparisons
+          written by the DIGITELIXX team.
+        </p>
+        <div class="rs-hero-actions">
+          <a href="#explore-resources" class="btn btn-dark">
+            Explore Resources <span class="arr" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="rs-hero-stats">
+        <div class="rs-hero-stat">
+          <span>Resource Libraries</span>
+          <strong>6 Core Collections</strong>
+        </div>
+        <div class="rs-hero-stat">
+          <span>Primary Focus</span>
+          <strong>Web · Software · Apps</strong>
+        </div>
+        <div class="rs-hero-stat">
+          <span>Editorial Standard</span>
+          <strong>Zero Fluff · Engineer-Written</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02. Explore Resources (3x2 Open Hairline Category Grid on Canvas) -->
+  <section id="explore-resources" class="rs-sec rs-sec--canvas">
+    <div class="wrap">
+      <div class="rs-head reveal">
+        <div>
+          <span class="label">01 · EXPLORE RESOURCES</span>
+          <h2>Six libraries for planning, budgeting, and architecture.</h2>
+        </div>
+        <p>
+          Browse by decision stage — from early website cost estimation to production software
+          modernization and stack selection.
+        </p>
+      </div>
+
+      <div class="rs-cat-grid">
+        {
+          RESOURCE_CATEGORIES.map((cat) => (
+            <a href={cat.href} class="rs-cat-cell reveal">
+              <div>
+                <div class="rs-cat-top">
+                  <span class="rs-cat-kicker">
+                    <span class={`dot dot--${cat.accent}`} aria-hidden="true" />
+                    {cat.kicker}
+                  </span>
+                  <span class="rs-cat-num">{cat.num}</span>
+                </div>
+                <h3 style="margin-top: 16px;">{cat.title}</h3>
+                <p>{cat.copy}</p>
+              </div>
+
+              <span class="rs-cat-go">
+                Browse Section <span class="arr" aria-hidden="true">→</span>
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 03. Featured Guides (Editorial Lead + 2 Stacked Features on Paper) -->
+  <section class="rs-sec rs-sec--paper">
+    <div class="wrap">
+      <div class="rs-head reveal">
+        <div>
+          <span class="label">02 · FEATURED GUIDES</span>
+          <h2>Essential reading before you scope your next build.</h2>
+        </div>
+        <p>
+          Deep-dive handbooks covering budget drivers, custom workflow software, and modern web
+          architecture trade-offs.
+        </p>
+      </div>
+
+      <div class="rs-feat-grid reveal">
+        {
+          leadGuide && (
+            <a href={leadGuide.href} class="rs-feat-lead">
+              <div>
+                <div class="rs-feat-banner" style={`background: ${leadGuide.tint};`}>
+                  <span>{leadGuide.category}</span>
+                  <small>{leadGuide.readTime}</small>
+                </div>
+                <h3 style="margin-top: 26px;">{leadGuide.title}</h3>
+                <p>{leadGuide.summary}</p>
+              </div>
+
+              <span class="rs-feat-read">
+                Read Featured Guide <span class="arr" aria-hidden="true">→</span>
+              </span>
+            </a>
+          )
+        }
+
+        <div class="rs-feat-side">
+          {
+            sideGuides.map((guide) => (
+              <a href={guide.href} class="rs-feat-item">
+                <div class="rs-feat-meta">
+                  <span>{guide.category}</span>
+                  <span>{guide.readTime}</span>
+                </div>
+                <h3>
+                  <span class="ar" aria-hidden="true">→</span>
+                  {guide.title}
+                </h3>
+                <p>{guide.summary}</p>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04. Latest Insights + Explore by Topic (Canvas) -->
+  <section class="rs-sec rs-sec--canvas">
+    <div class="wrap">
+      <div class="rs-head reveal">
+        <div>
+          <span class="label">03 · LATEST INSIGHTS</span>
+          <h2>Recent engineering notes and planning briefs.</h2>
+        </div>
+        <p>
+          Filter by discipline or jump directly to the core service and technology sections below.
+        </p>
+      </div>
+
+      <LatestInsightsGrid client:idle />
+
+      <div class="rs-topics-bar reveal">
+        <span class="label">EXPLORE BY TOPIC</span>
+        <nav class="rs-topics-links" aria-label="Explore by topic">
+          {
+            EXPLORE_BY_TOPIC.map((topic) => (
+              <a href={topic.href}>{topic.label}</a>
+            ))
+          }
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05. Frequently Asked Questions (Paper) -->
+  <section class="rs-sec rs-sec--paper">
+    <div class="wrap">
+      <div class="rs-head reveal">
+        <div>
+          <span class="label">04 · FREQUENTLY ASKED QUESTIONS</span>
+          <h2>Common questions from founders and product teams.</h2>
+        </div>
+        <p>
+          Looking for the complete reference?{' '}
+          <a href="/resources/faqs/" style="color: var(--ink); border-bottom: 1px solid var(--ink);">
+            View all Engineering FAQs →
+          </a>
+        </p>
+      </div>
+
+      <ResourceFaqList client:visible />
+    </div>
+  </section>
+
+  <!-- 06. Closing CTA (BG 07 Pastel Horizon Gradient) -->
+  <section class="rs-close">
+    <div class="wrap">
+      <div class="rs-close-grid">
+        <div>
+          <span class="label">START A CONVERSATION</span>
+          <h2>Have a project in mind?</h2>
+        </div>
+        <div class="rs-close-right">
+          <p>
+            Turn research into a concrete technical plan. Share your scope with our Mumbai
+            engineering team for a practical architecture and timeline review.
+          </p>
+          <div class="rs-close-actions">
+            <a href="/company/contact-us/" class="btn btn-dark">
+              Start a Project <span class="arr" aria-hidden="true">→</span>
+            </a>
+            <a href="/resources/faqs/" class="rs-close-link">
+              Read All FAQs <span class="arr" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { initCompanyScrollEffects } from '../../scripts/companyScroll';
+  initCompanyScrollEffects();
+</script>

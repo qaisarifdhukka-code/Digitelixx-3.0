@@ -1,0 +1,194 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TechLogoSvg from '../../components/TechLogoSvg';
+import { INTEGRATIONS_DATA, TECH_SIBLING_LINKS } from '../../data/techInnerPages';
+import '../../styles/global-inner.css';
+import '../../styles/tech-inner.css';
+
+const currentHref = '/technologies/integrations/';
+---
+
+<BaseLayout
+  title="Third-Party Integrations & Payment APIs | Digitelixx"
+  description="Connect Razorpay, Stripe, Shopify, WooCommerce, Zoho/Tally/ERP systems, and WhatsApp/Email APIs with signature-verified webhooks."
+  canonicalPath={currentHref}
+>
+  <!-- 01. Compact Hero (Canvas + BG 02 Diagonal Light Beams) -->
+  <section class="gi-hero gi-hero--canvas">
+    <div class="gi-hero-bg" aria-hidden="true">
+      <span class="ti-beam ti-beam-1" />
+      <span class="ti-beam ti-beam-2" />
+    </div>
+
+    <div class="wrap gi-hero-in">
+      <nav class="gi-crumb rise" style="--i:0" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/technologies/">Technologies</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Integrations</span>
+      </nav>
+
+      <div class="gi-hero-top">
+        <span class="label rise" style="--i:0">PAYMENTS, COMMERCE &amp; ERP INTEGRATIONS</span>
+        <h1 class="rise" style="--i:1">Connect payments, commerce, and operations cleanly.</h1>
+        <p class="gi-hero-sub rise" style="--i:2">
+          Reliable webhook and REST API integrations tying Razorpay, Stripe, ERPs, and notifications together.
+        </p>
+        <div class="gi-hero-actions rise" style="--i:2">
+          <a class="btn btn-dark" href="/company/contact-us/">
+            Discuss Integration Scope <span class="arr" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="gi-hero-stats rise" style="--i:3">
+        <div class="gi-hero-stat">
+          <span>01 · PAYMENTS</span>
+          <strong>Razorpay &amp; Stripe</strong>
+        </div>
+        <div class="gi-hero-stat">
+          <span>02 · OPERATIONS</span>
+          <strong>Zoho · Tally · ERP Sync</strong>
+        </div>
+        <div class="gi-hero-stat">
+          <span>03 · RELIABILITY</span>
+          <strong>Verified Webhooks</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02. Core Payment/ERP Integrations vs Commerce & Messaging (Paper) -->
+  <section class="gi-sec gi-sec--paper">
+    <div class="wrap">
+      <div class="gi-head reveal">
+        <div>
+          <span class="label">DELIVERABLE INTEGRATIONS</span>
+          <h2>Payments, accounting sync, and commerce platforms.</h2>
+        </div>
+        <p>Focused integrations we engineer cleanly around your billing, inventory, and customer workflows.</p>
+      </div>
+
+      <div class="ti-core-grid">
+        {INTEGRATIONS_DATA.coreIntegrations.map((item, idx) => (
+          <article class="ti-core-col reveal" style={`--dl:${(idx * 0.08).toFixed(2)}s`}>
+            <div class="ti-core-top">
+              <span class="ti-logo-tile" style={`background:${item.bg}`} aria-hidden="true">
+                <TechLogoSvg id={item.id} />
+              </span>
+              <span class="ti-core-role">{item.role}</span>
+            </div>
+            <div>
+              <h3>{item.name}</h3>
+              <p>{item.copy}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="ti-support-block reveal">
+        <span class="label">COMMERCE &amp; MESSAGING PLATFORMS</span>
+        <div class="ti-support-grid">
+          {INTEGRATIONS_DATA.platformIntegrations.map((tool) => (
+            <div class="ti-support-item">
+              <span class="ti-logo-tile" style={`background:${tool.bg}`} aria-hidden="true">
+                <TechLogoSvg id={tool.id} />
+              </span>
+              <div class="ti-support-copy">
+                <strong>{tool.name}</strong>
+                <span>{tool.note}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03. Core Integration Workflows (2x2 Open Grid on Canvas) -->
+  <section class="gi-sec gi-sec--canvas">
+    <div class="wrap">
+      <div class="gi-head reveal">
+        <div>
+          <span class="label">INTEGRATION WORKFLOWS</span>
+          <h2>Eliminate manual copy-pasting between systems.</h2>
+        </div>
+      </div>
+
+      <div class="gi-2x2">
+        {INTEGRATIONS_DATA.workflows.map((wf, idx) => (
+          <div class="gi-2x2-cell reveal" style={`--dl:${((idx % 2) * 0.08).toFixed(2)}s`}>
+            <span class="gi-2x2-num" style={`color:${wf.accent}`}>{wf.num}</span>
+            <div>
+              <h3>{wf.title}</h3>
+              <p>{wf.copy}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 04. Webhook Reliability & Error Handling (Graphite #3B3E46) -->
+  <section class="gi-sec gi-sec--dark">
+    <div class="wrap">
+      <div class="gi-head reveal">
+        <div>
+          <span class="label">RELIABILITY DISCIPLINE</span>
+          <h2>Built to handle retries, duplicates, and timeouts safely.</h2>
+        </div>
+      </div>
+
+      <div class="gi-3col">
+        {INTEGRATIONS_DATA.reliabilityPoints.map((pt, idx) => (
+          <article class="gi-3col-item reveal" style={`--dl:${(idx * 0.08).toFixed(2)}s`}>
+            <span class="gi-3col-num" style={`color:${pt.accent}`}>{pt.num}</span>
+            <h3>{pt.title}</h3>
+            <p>{pt.copy}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <nav class="gi-siblings" aria-label="Technology layers">
+    <div class="wrap gi-siblings-row">
+      <span class="label">TECH LAYERS</span>
+      <div class="gi-siblings-links">
+        {TECH_SIBLING_LINKS.map((link) => (
+          <a href={link.href} class={link.href === currentHref ? 'is-current' : undefined}>
+            {link.label}
+          </a>
+        ))}
+      </div>
+    </div>
+  </nav>
+
+  <section class="gi-close gi-close--paper">
+    <div class="wrap">
+      <div class="gi-close-grid reveal">
+        <div>
+          <span class="label">NEXT STEPS</span>
+          <h2>Need to connect your website, ERP, or payment gateway?</h2>
+        </div>
+        <div class="gi-close-right">
+          <p>Share the tools you need synced — we will map a clean, fault-tolerant integration pipeline.</p>
+          <div class="gi-close-actions">
+            <a class="btn btn-dark" href="/company/contact-us/">
+              Book Technical Call <span class="arr" aria-hidden="true">→</span>
+            </a>
+            <a class="gi-close-link" href="/api-development/">
+              API Development Services <span class="arr" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { initCompanyScrollEffects } from '../../scripts/companyScroll';
+  initCompanyScrollEffects();
+</script>

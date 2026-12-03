@@ -1,0 +1,192 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TechLogoSvg from '../../components/TechLogoSvg';
+import { DATABASES_DATA, TECH_SIBLING_LINKS } from '../../data/techInnerPages';
+import '../../styles/global-inner.css';
+import '../../styles/tech-inner.css';
+
+const currentHref = '/technologies/databases/';
+---
+
+<BaseLayout
+  title="Databases & Storage — PostgreSQL, Prisma & Cloudflare R2 | Digitelixx"
+  description="Reliable relational data modeling and object storage built around PostgreSQL, Prisma ORM, and Cloudflare R2 — plus MySQL, MongoDB, and Redis when needed."
+  canonicalPath={currentHref}
+>
+  <!-- 01. Compact Hero (Canvas + BG 11 45° Fine Hatch & Mint Edge Bar) -->
+  <section class="gi-hero gi-hero--canvas">
+    <div class="gi-hero-bg" aria-hidden="true">
+      <span class="gi-hatch-field" />
+      <span class="gi-edge-bar gi-edge-bar--mint" />
+    </div>
+
+    <div class="wrap gi-hero-in">
+      <nav class="gi-crumb rise" style="--i:0" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/technologies/">Technologies</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Databases</span>
+      </nav>
+
+      <div class="gi-hero-top">
+        <span class="label rise" style="--i:0">DATA ARCHITECTURE &amp; STORAGE</span>
+        <h1 class="rise" style="--i:1">Structured data built on PostgreSQL, Prisma &amp; R2.</h1>
+        <p class="gi-hero-sub rise" style="--i:2">
+          Typed relational schemas and zero-egress object storage engineered for accuracy and fast queries.
+        </p>
+        <div class="gi-hero-actions rise" style="--i:2">
+          <a class="btn btn-dark" href="/company/contact-us/">
+            Discuss Data Architecture <span class="arr" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="gi-hero-stats rise" style="--i:3">
+        <div class="gi-hero-stat">
+          <span>01 · CORE DATA</span>
+          <strong>PostgreSQL · Prisma · R2</strong>
+        </div>
+        <div class="gi-hero-stat">
+          <span>02 · SAFETY</span>
+          <strong>Versioned Migrations</strong>
+        </div>
+        <div class="gi-hero-stat">
+          <span>03 · OWNERSHIP</span>
+          <strong>Client-Owned Instances</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02. Core Data Stack vs Additional Options (Paper) -->
+  <section class="gi-sec gi-sec--paper">
+    <div class="wrap">
+      <div class="gi-head reveal">
+        <div>
+          <span class="label">CORE DATA STACK</span>
+          <h2>PostgreSQL, Prisma ORM, and Cloudflare R2 at the center.</h2>
+        </div>
+        <p>Supported by MySQL, MongoDB, or Redis whenever legacy compatibility or caching calls for it.</p>
+      </div>
+
+      <div class="ti-core-grid">
+        {DATABASES_DATA.coreStack.map((item, idx) => (
+          <article class="ti-core-col reveal" style={`--dl:${(idx * 0.08).toFixed(2)}s`}>
+            <div class="ti-core-top">
+              <span class="ti-logo-tile" style={`background:${item.bg}`} aria-hidden="true">
+                <TechLogoSvg id={item.id} />
+              </span>
+              <span class="ti-core-role">{item.role}</span>
+            </div>
+            <div>
+              <h3>{item.name}</h3>
+              <p>{item.copy}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="ti-support-block reveal">
+        <span class="label">ADDITIONAL &amp; CACHING OPTIONS</span>
+        <div class="ti-support-grid">
+          {DATABASES_DATA.additionalStack.map((tool) => (
+            <div class="ti-support-item">
+              <span class="ti-logo-tile" style={`background:${tool.bg}`} aria-hidden="true">
+                <TechLogoSvg id={tool.id} />
+              </span>
+              <div class="ti-support-copy">
+                <strong>{tool.name}</strong>
+                <span>{tool.note}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03. Relational vs Document vs Cache Guide (Canvas 3-Col) -->
+  <section class="gi-sec gi-sec--canvas">
+    <div class="wrap">
+      <div class="gi-head reveal">
+        <div>
+          <span class="label">SELECTION GUIDE</span>
+          <h2>Matching storage models to real workloads.</h2>
+        </div>
+      </div>
+
+      <div class="gi-3col">
+        {DATABASES_DATA.selectionGuide.map((item, idx) => (
+          <article class="gi-3col-item reveal" style={`--dl:${(idx * 0.08).toFixed(2)}s`}>
+            <span class="gi-3col-num" style={`color:${item.accent}`}>{item.num}</span>
+            <h3>{item.title}</h3>
+            <p>{item.copy}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 04. Schema & Backup Hygiene (Graphite #3B3E46) -->
+  <section class="gi-sec gi-sec--dark">
+    <div class="wrap">
+      <div class="gi-head reveal">
+        <div>
+          <span class="label">DATABASE HYGIENE</span>
+          <h2>Clean schemas that hold up as records scale.</h2>
+        </div>
+      </div>
+
+      <div class="gi-3col">
+        {DATABASES_DATA.hygienePoints.map((pt, idx) => (
+          <article class="gi-3col-item reveal" style={`--dl:${(idx * 0.08).toFixed(2)}s`}>
+            <span class="gi-3col-num" style={`color:${pt.accent}`}>{pt.num}</span>
+            <h3>{pt.title}</h3>
+            <p>{pt.copy}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <nav class="gi-siblings" aria-label="Technology layers">
+    <div class="wrap gi-siblings-row">
+      <span class="label">TECH LAYERS</span>
+      <div class="gi-siblings-links">
+        {TECH_SIBLING_LINKS.map((link) => (
+          <a href={link.href} class={link.href === currentHref ? 'is-current' : undefined}>
+            {link.label}
+          </a>
+        ))}
+      </div>
+    </div>
+  </nav>
+
+  <section class="gi-close gi-close--canvas">
+    <div class="wrap">
+      <div class="gi-close-grid reveal">
+        <div>
+          <span class="label">NEXT STEPS</span>
+          <h2>Replacing fragile spreadsheets with a clean database?</h2>
+        </div>
+        <div class="gi-close-right">
+          <p>We design relational schemas and migration paths built for long-term clarity.</p>
+          <div class="gi-close-actions">
+            <a class="btn btn-dark" href="/company/contact-us/">
+              Book Technical Call <span class="arr" aria-hidden="true">→</span>
+            </a>
+            <a class="gi-close-link" href="/technologies/cloud-infrastructure/">
+              Explore Cloud &amp; Infra <span class="arr" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { initCompanyScrollEffects } from '../../scripts/companyScroll';
+  initCompanyScrollEffects();
+</script>

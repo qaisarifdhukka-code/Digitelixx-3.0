@@ -1,0 +1,153 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { TECH_COMPARISONS_DATA } from '../../data/resourcesInnerPages';
+import '../../styles/resources-inner.css';
+
+const d = TECH_COMPARISONS_DATA;
+---
+
+<BaseLayout
+  title="Technology Comparisons — Frameworks, Software & Databases | DIGITELIXX"
+  description="Objective engineering comparisons across Astro vs. Next.js, custom software vs. SaaS, and PostgreSQL vs. document databases."
+  canonicalPath="/resources/technology-comparisons/"
+>
+  <section class="ri-hero ri-hero--paper">
+    <div class="wrap ri-hero-in">
+      <nav class="ri-crumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/resources/">Resources</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{d.crumb}</span>
+      </nav>
+
+      <div class="ri-hero-top">
+        <span class="label">{d.kicker}</span>
+        <h1>{d.title}</h1>
+        <p class="ri-hero-sub">{d.sub}</p>
+      </div>
+
+      <div class="ri-hero-stats">
+        {
+          d.stats.map((s) => (
+            <div class="ri-hero-stat">
+              <span>{s.label}</span>
+              <strong>{s.value}</strong>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 01. Head-to-Head Comparisons -->
+  <section class="ri-sec ri-sec--canvas">
+    <div class="wrap">
+      <div class="ri-head reveal">
+        <div>
+          <span class="label">01 · HEAD-TO-HEAD TRADE-OFFS</span>
+          <h2>Three foundational stack decisions compared side by side.</h2>
+        </div>
+        <p>Every architecture choice carries trade-offs across speed, cost, and long-term control.</p>
+      </div>
+
+      <div class="ri-comp-stack">
+        {
+          d.matrices.map((m) => (
+            <article class="reveal">
+              <div class="ri-comp-head">
+                <div>
+                  <span class="label" style="padding-top: 0; margin-bottom: 6px;">
+                    {m.kicker}
+                  </span>
+                  <h3>{m.title}</h3>
+                </div>
+              </div>
+
+              <div class="ri-table-wrap">
+                <table class="ri-table">
+                  <thead>
+                    <tr>
+                      <th>Evaluation Area</th>
+                      <th>{m.leftLabel}</th>
+                      <th>{m.rightLabel}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {m.rows.map((row) => (
+                      <tr>
+                        <td>{row.topic}</td>
+                        <td>{row.left}</td>
+                        <td>{row.right}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+
+              <p class="ri-verdict">
+                <strong>Engineering Verdict:</strong> {m.verdict}
+              </p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 02. How We Recommend a Stack -->
+  <section class="ri-sec ri-sec--paper">
+    <div class="wrap">
+      <div class="ri-head reveal">
+        <div>
+          <span class="label">02 · SELECTION CRITERIA</span>
+          <h2>Four rules behind every stack we recommend.</h2>
+        </div>
+        <p>We optimize for maintainable codebases, fast UX, and predictable ownership costs.</p>
+      </div>
+
+      <div class="ri-grid-4 ri-grid-4--light reveal">
+        {
+          d.selectionRules.map((rule) => (
+            <div class="ri-cell">
+              <span class="ri-cell-num">{rule.num}</span>
+              <h3>{rule.title}</h3>
+              <p>{rule.detail}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Closing CTA -->
+  <section class="ri-close ri-close--pastel">
+    <div class="wrap">
+      <div class="ri-close-grid">
+        <div>
+          <span class="label">ARCHITECTURE ADVICE</span>
+          <h2>Need help choosing the right stack?</h2>
+        </div>
+        <div class="ri-close-right">
+          <p>
+            Browse our full technology capabilities or ask our engineers to review your product
+            requirements.
+          </p>
+          <div class="ri-close-actions">
+            <a href="/company/contact-us/" class="btn btn-dark">
+              Talk to an Engineer <span class="arr" aria-hidden="true">→</span>
+            </a>
+            <a href="/technologies/" class="ri-close-link">
+              View Our Tech Stack <span class="arr" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { initCompanyScrollEffects } from '../../scripts/companyScroll';
+  initCompanyScrollEffects();
+</script>

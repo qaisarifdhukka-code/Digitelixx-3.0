@@ -1,0 +1,172 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { GLOBAL_SIBLING_LINKS, INTERNATIONAL_DELIVERY_DATA } from '../../data/globalInnerPages';
+import '../../styles/global-inner.css';
+
+const currentHref = '/global-development/international-project-delivery/';
+---
+
+<BaseLayout
+  title="International Project Delivery | Digitelixx"
+  description="Predictable cross-border software delivery from Mumbai with four-gate release governance, scheduled overlap windows, and transparent milestone tracking."
+  canonicalPath={currentHref}
+>
+  <!-- 01. Compact Hero (Paper + BG 04 Soft Horizon Prism) -->
+  <section class="gi-hero gi-hero--paper">
+    <div class="gi-hero-bg" aria-hidden="true">
+      <span class="gi-prism-bg" />
+      <span class="gi-prism-shard" />
+    </div>
+
+    <div class="wrap gi-hero-in">
+      <nav class="gi-crumb rise" style="--i:0" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/global-development/">Global Development</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">International Project Delivery</span>
+      </nav>
+
+      <div class="gi-hero-top">
+        <span class="label rise" style="--i:0">CROSS-BORDER EXECUTION</span>
+        <h1 class="rise" style="--i:1">Predictable delivery across international teams.</h1>
+        <p class="gi-hero-sub rise" style="--i:2">
+          Four-gate release governance, clear documentation, and scheduled sync windows aligned per project.
+        </p>
+        <div class="gi-hero-actions rise" style="--i:2">
+          <a class="btn btn-dark" href="/company/contact-us/">
+            Discuss Project Delivery <span class="arr" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="gi-hero-stats rise" style="--i:3">
+        <div class="gi-hero-stat">
+          <span>01 · GOVERNANCE</span>
+          <strong>4-Gate Release Control</strong>
+        </div>
+        <div class="gi-hero-stat">
+          <span>02 · COORDINATION</span>
+          <strong>Scheduled Sync &amp; Async</strong>
+        </div>
+        <div class="gi-hero-stat">
+          <span>03 · HANDOVER</span>
+          <strong>Documented Cutover</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02. Cross-Border Delivery Pillars (3-Col Strip on Canvas) -->
+  <section class="gi-sec gi-sec--canvas">
+    <div class="wrap">
+      <div class="gi-head reveal">
+        <div>
+          <span class="label">DELIVERY FOUNDATIONS</span>
+          <h2>Clarity that keeps remote builds on schedule.</h2>
+        </div>
+        <p>Written specifications, transparent staging links, and disciplined milestone tracking.</p>
+      </div>
+
+      <div class="gi-3col">
+        {INTERNATIONAL_DELIVERY_DATA.pillars.map((pt, idx) => (
+          <article class="gi-3col-item reveal" style={`--dl:${(idx * 0.08).toFixed(2)}s`}>
+            <span class="gi-3col-num" style={`color:${pt.accent}`}>{pt.num}</span>
+            <h3>{pt.title}</h3>
+            <p>{pt.copy}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 03. 4-Gate Release Governance (Graphite #3B3E46 4-Step Connected Timeline) -->
+  <section class="gi-sec gi-sec--dark">
+    <div class="wrap">
+      <div class="gi-head reveal">
+        <div>
+          <span class="label">RELEASE GOVERNANCE</span>
+          <h2>Four quality gates from kickoff to production.</h2>
+        </div>
+        <p>Every milestone passes structured validation before moving to the next phase.</p>
+      </div>
+
+      <div class="gi-steps">
+        {INTERNATIONAL_DELIVERY_DATA.fourGates.map((gate, idx) => (
+          <div class="gi-step reveal" style={`--dl:${(idx * 0.08).toFixed(2)}s`}>
+            <div class="gi-step-top">
+              <span class="gi-step-node" style={`background:${gate.accent}`}>{String(idx + 1).padStart(2, '0')}</span>
+              <span class="gi-step-line" aria-hidden="true" />
+            </div>
+            <span class="gi-step-kicker" style={`color:${gate.accent}`}>{gate.num}</span>
+            <h3>{gate.title}</h3>
+            <p>{gate.copy}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 04. Coordination & Tracking Commitments (2-Col Split on Paper) -->
+  <section class="gi-sec gi-sec--paper">
+    <div class="wrap">
+      <div class="gi-head reveal">
+        <div>
+          <span class="label">REMOTE COLLABORATION</span>
+          <h2>Structured coordination tailored to your schedule.</h2>
+        </div>
+      </div>
+
+      <div class="gi-2split">
+        {INTERNATIONAL_DELIVERY_DATA.collabCommitments.map((item, idx) => (
+          <div class="gi-2split-col reveal" style={`--dl:${(idx * 0.1).toFixed(2)}s`}>
+            <span class="gi-2split-kicker">{item.kicker}</span>
+            <h3>{item.title}</h3>
+            <p style="font-size:14.5px;line-height:1.58;color:var(--ink-2);max-width:44ch;">{item.copy}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <nav class="gi-siblings gi-siblings--canvas" aria-label="Global development models">
+    <div class="wrap gi-siblings-row">
+      <span class="label">GLOBAL MODELS</span>
+      <div class="gi-siblings-links">
+        {GLOBAL_SIBLING_LINKS.map((link) => (
+          <a href={link.href} class={link.href === currentHref ? 'is-current' : undefined}>
+            {link.label}
+          </a>
+        ))}
+      </div>
+    </div>
+  </nav>
+
+  <!-- 05. Compact Closing CTA -->
+  <section class="gi-close gi-close--paper">
+    <div class="wrap">
+      <div class="gi-close-grid reveal">
+        <div>
+          <span class="label">PLAN YOUR LAUNCH</span>
+          <h2>Let&apos;s align your next cross-border build.</h2>
+        </div>
+        <div class="gi-close-right">
+          <p>Share your requirements and preferred collaboration hours to schedule a technical discovery call.</p>
+          <div class="gi-close-actions">
+            <a class="btn btn-dark" href="/company/contact-us/">
+              Book Discovery Call <span class="arr" aria-hidden="true">→</span>
+            </a>
+            <a class="gi-close-link" href="/company/our-process/">
+              See Full Process <span class="arr" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { initCompanyScrollEffects } from '../../scripts/companyScroll';
+  initCompanyScrollEffects();
+</script>

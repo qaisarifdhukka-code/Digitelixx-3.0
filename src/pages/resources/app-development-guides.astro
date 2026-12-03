@@ -1,0 +1,169 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { APP_GUIDES_DATA } from '../../data/resourcesInnerPages';
+import '../../styles/resources-inner.css';
+
+const d = APP_GUIDES_DATA;
+---
+
+<BaseLayout
+  title="App Development Guides — iOS, Android & Cross-Platform | DIGITELIXX"
+  description="Mobile app planning guides covering cross-platform strategy, offline sync, versioned APIs, and Apple App Store / Google Play readiness."
+  canonicalPath="/resources/app-development-guides/"
+>
+  <section class="ri-hero ri-hero--canvas">
+    <div class="ri-hero-bg" aria-hidden="true">
+      <div class="ri-mint-bar"></div>
+    </div>
+
+    <div class="wrap ri-hero-in">
+      <nav class="ri-crumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/resources/">Resources</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{d.crumb}</span>
+      </nav>
+
+      <div class="ri-hero-top">
+        <span class="label">{d.kicker}</span>
+        <h1>{d.title}</h1>
+        <p class="ri-hero-sub">{d.sub}</p>
+      </div>
+
+      <div class="ri-hero-stats">
+        {
+          d.stats.map((s) => (
+            <div class="ri-hero-stat">
+              <span>{s.label}</span>
+              <strong>{s.value}</strong>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 01. Mobile Planning Blueprint -->
+  <section class="ri-sec ri-sec--paper">
+    <div class="wrap">
+      <div class="ri-head reveal">
+        <div>
+          <span class="label">01 · MOBILE BLUEPRINT</span>
+          <h2>Four architectural decisions before mobile sprints begin.</h2>
+        </div>
+        <p>Plan offline behavior, API versioning, and store compliance upfront.</p>
+      </div>
+
+      <div class="ri-rows reveal">
+        {
+          d.steps.map((step) => (
+            <article class="ri-row">
+              <span class="ri-row-num">{step.num}</span>
+              <div>
+                <span class="ri-row-meta">{step.phase}</span>
+                <h3>{step.title}</h3>
+              </div>
+              <p>{step.copy}</p>
+              <a href="/application-development/" class="ri-row-link">
+                App Services →
+              </a>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 02. Cross-Platform vs. Native Trade-offs -->
+  <section class="ri-sec ri-sec--canvas">
+    <div class="wrap">
+      <div class="ri-head reveal">
+        <div>
+          <span class="label">02 · PLATFORM TRADE-OFFS</span>
+          <h2>Cross-platform React Native vs. separate native builds.</h2>
+        </div>
+        <p>Objective engineering criteria for choosing the right mobile foundation.</p>
+      </div>
+
+      <div class="ri-table-wrap reveal">
+        <table class="ri-table">
+          <thead>
+            <tr>
+              <th>Criterion</th>
+              <th>Cross-Platform (React Native)</th>
+              <th>Separate Native (Swift / Kotlin)</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              d.tradeoffs.map((row) => (
+                <tr>
+                  <td>{row.criterion}</td>
+                  <td>{row.crossPlatform}</td>
+                  <td>{row.native}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03. Release & Post-Launch Checklist -->
+  <section class="ri-sec ri-sec--paper">
+    <div class="wrap">
+      <div class="ri-head reveal">
+        <div>
+          <span class="label">03 · STORE RELEASE CHECKLIST</span>
+          <h2>Six checks before App Store and Google Play submission.</h2>
+        </div>
+        <p>Avoid review rejections and post-launch regressions with clean release hygiene.</p>
+      </div>
+
+      <div class="ri-grid-3 reveal">
+        {
+          d.releaseChecklist.map((item) => (
+            <div class="ri-cell">
+              <span class="ri-cell-num">{item.num}</span>
+              <h3>{item.title}</h3>
+              <p>{item.detail}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Closing CTA -->
+  <section class="ri-close ri-close--paper">
+    <div class="wrap">
+      <div class="ri-close-grid">
+        <div>
+          <span class="label">BUILD FOR MOBILE</span>
+          <h2>Planning an iOS or Android application?</h2>
+        </div>
+        <div class="ri-close-right">
+          <p>
+            Explore our mobile engineering capabilities or talk directly with our team about your
+            app architecture and release timeline.
+          </p>
+          <div class="ri-close-actions">
+            <a href="/company/contact-us/" class="btn btn-dark">
+              Start an App Project <span class="arr" aria-hidden="true">→</span>
+            </a>
+            <a href="/technologies/mobile-technologies/" class="ri-close-link">
+              Mobile Technologies <span class="arr" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { initCompanyScrollEffects } from '../../scripts/companyScroll';
+  initCompanyScrollEffects();
+</script>

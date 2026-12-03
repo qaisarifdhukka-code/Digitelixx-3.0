@@ -1,0 +1,180 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { COST_GUIDES_DATA } from '../../data/resourcesInnerPages';
+import '../../styles/resources-inner.css';
+
+const d = COST_GUIDES_DATA;
+---
+
+<BaseLayout
+  title="Website Development Cost Guides | DIGITELIXX"
+  description="Understand what drives website development cost, project timelines across tiers, and practical ways to keep your build scope lean."
+  canonicalPath="/resources/website-development-cost-guides/"
+>
+  <section class="ri-hero ri-hero--canvas">
+    <div class="ri-hero-bg" aria-hidden="true">
+      <div class="ri-beam"></div>
+    </div>
+
+    <div class="wrap ri-hero-in">
+      <nav class="ri-crumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/resources/">Resources</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{d.crumb}</span>
+      </nav>
+
+      <div class="ri-hero-top">
+        <span class="label">{d.kicker}</span>
+        <h1>{d.title}</h1>
+        <p class="ri-hero-sub">{d.sub}</p>
+      </div>
+
+      <div class="ri-hero-stats">
+        {
+          d.stats.map((s) => (
+            <div class="ri-hero-stat">
+              <span>{s.label}</span>
+              <strong>{s.value}</strong>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 01. Primary Cost Drivers -->
+  <section class="ri-sec ri-sec--paper">
+    <div class="wrap">
+      <div class="ri-head reveal">
+        <div>
+          <span class="label">01 · COST DRIVERS</span>
+          <h2>Five technical factors that shape your website budget.</h2>
+        </div>
+        <p>
+          Website pricing reflects engineering complexity, integration surface, and content volume —
+          not arbitrary page counts.
+        </p>
+      </div>
+
+      <div class="ri-rows reveal">
+        {
+          d.drivers.map((drv) => (
+            <article class="ri-row">
+              <span class="ri-row-num">{drv.num}</span>
+              <div>
+                <span class="ri-row-meta">{drv.impact}</span>
+                <h3>{drv.title}</h3>
+              </div>
+              <p>{drv.detail}</p>
+              <a href="/website-development/website-development-cost/" class="ri-row-link">
+                Cost Overview →
+              </a>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 02. Scope Tiers Comparison Table -->
+  <section class="ri-sec ri-sec--canvas">
+    <div class="wrap">
+      <div class="ri-head reveal">
+        <div>
+          <span class="label">02 · SCOPE COMPARISON</span>
+          <h2>How scope tiers compare across timelines and architecture.</h2>
+        </div>
+        <p>Use this matrix to identify which category matches your immediate business goals.</p>
+      </div>
+
+      <div class="ri-table-wrap reveal">
+        <table class="ri-table">
+          <thead>
+            <tr>
+              <th>Dimension</th>
+              <th>Business / Corporate Site</th>
+              <th>Custom Platform + CMS</th>
+              <th>Web Application / Portal</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              d.tierRows.map((row) => (
+                <tr>
+                  <td>{row.dimension}</td>
+                  <td>{row.corporate}</td>
+                  <td>{row.customPlatform}</td>
+                  <td>{row.webApp}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03. Budget Multipliers vs. Lean Practices -->
+  <section class="ri-sec ri-sec--paper">
+    <div class="wrap">
+      <div class="ri-head reveal">
+        <div>
+          <span class="label">03 · BUDGET DISCIPLINE</span>
+          <h2>What inflates budgets vs. how to stay lean.</h2>
+        </div>
+        <p>
+          Simple operational habits before kickoff keep delivery predictable and prevent mid-sprint
+          rework.
+        </p>
+      </div>
+
+      <div class="ri-split-2 reveal">
+        <div class="ri-split-col">
+          <h3>Common Budget Multipliers</h3>
+          <ul>
+            {d.multipliers.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+        <div class="ri-split-col">
+          <h3>How to Keep Scope Lean</h3>
+          <ul>
+            {d.leanPractices.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Closing CTA -->
+  <section class="ri-close ri-close--canvas">
+    <div class="wrap">
+      <div class="ri-close-grid">
+        <div>
+          <span class="label">REQUEST AN ESTIMATE</span>
+          <h2>Want a clear scope & timeline breakdown?</h2>
+        </div>
+        <div class="ri-close-right">
+          <p>
+            Send us your sitemap, reference examples, or goals — we will reply with a realistic
+            phase-by-phase engineering estimate.
+          </p>
+          <div class="ri-close-actions">
+            <a href="/company/contact-us/" class="btn btn-dark">
+              Discuss Your Scope <span class="arr" aria-hidden="true">→</span>
+            </a>
+            <a href="/website-development/website-development-cost/" class="ri-close-link">
+              Website Cost Service <span class="arr" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { initCompanyScrollEffects } from '../../scripts/companyScroll';
+  initCompanyScrollEffects();
+</script>

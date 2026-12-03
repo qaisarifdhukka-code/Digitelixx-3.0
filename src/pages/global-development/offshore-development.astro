@@ -1,0 +1,177 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { GLOBAL_SIBLING_LINKS, OFFSHORE_DATA } from '../../data/globalInnerPages';
+import '../../styles/global-inner.css';
+
+const currentHref = '/global-development/offshore-development/';
+---
+
+<BaseLayout
+  title="Offshore Development Company in Mumbai, India | Digitelixx"
+  description="Extend your engineering team with an offshore development partner in Mumbai focused on workflow integration, NDA security, and 100% IP ownership."
+  canonicalPath={currentHref}
+>
+  <!-- 01. Compact Hero (Paper + BG 12 Dual-Pastel Corner Wedges) -->
+  <section class="gi-hero gi-hero--paper">
+    <div class="gi-hero-bg" aria-hidden="true">
+      <span class="gi-wedge-a" />
+      <span class="gi-wedge-b" />
+    </div>
+
+    <div class="wrap gi-hero-in">
+      <nav class="gi-crumb rise" style="--i:0" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/global-development/">Global Development</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Offshore Development</span>
+      </nav>
+
+      <div class="gi-hero-top">
+        <span class="label rise" style="--i:0">OFFSHORE ENGINEERING · MUMBAI, INDIA</span>
+        <h1 class="rise" style="--i:1">Offshore engineering built to integrate cleanly.</h1>
+        <p class="gi-hero-sub rise" style="--i:2">
+          Dedicated Mumbai engineering capacity aligned to your repositories, security standards, and product roadmap.
+        </p>
+        <div class="gi-hero-actions rise" style="--i:2">
+          <a class="btn btn-dark" href="/company/contact-us/">
+            Discuss Offshore Setup <span class="arr" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="gi-hero-stats rise" style="--i:3">
+        <div class="gi-hero-stat">
+          <span>01 · INTEGRATION</span>
+          <strong>Your Git &amp; Tracker</strong>
+        </div>
+        <div class="gi-hero-stat">
+          <span>02 · CONFIDENTIALITY</span>
+          <strong>Mutual NDA &amp; Scoped Access</strong>
+        </div>
+        <div class="gi-hero-stat">
+          <span>03 · OWNERSHIP</span>
+          <strong>100% Client IP</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02. Why Build an Offshore Bench (3-Col Hairline Strip on Canvas) -->
+  <section class="gi-sec gi-sec--canvas">
+    <div class="wrap">
+      <div class="gi-head reveal">
+        <div>
+          <span class="label">OFFSHORE ADVANTAGE</span>
+          <h2>Extend engineering output without losing control.</h2>
+        </div>
+        <p>Built for product teams that want clean code ownership, direct engineer access, and security discipline.</p>
+      </div>
+
+      <div class="gi-3col">
+        {OFFSHORE_DATA.whyPoints.map((pt, idx) => (
+          <article class="gi-3col-item reveal" style={`--dl:${(idx * 0.08).toFixed(2)}s`}>
+            <span class="gi-3col-num" style={`color:${pt.accent}`}>{pt.num}</span>
+            <h3>{pt.title}</h3>
+            <p>{pt.copy}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 03. How the Offshore Pod Integrates (Graphite #3B3E46 2x2 Grid) -->
+  <section class="gi-sec gi-sec--dark">
+    <div class="wrap">
+      <div class="gi-head reveal">
+        <div>
+          <span class="label">WORKFLOW INTEGRATION</span>
+          <h2>How our offshore pod plugs into your team.</h2>
+        </div>
+        <p>No black-box handoffs — code, tickets, and staging previews stay inside your operational flow.</p>
+      </div>
+
+      <div class="gi-2x2">
+        {OFFSHORE_DATA.podSteps.map((step, idx) => (
+          <div class="gi-2x2-cell reveal" style={`--dl:${((idx % 2) * 0.08).toFixed(2)}s`}>
+            <span class="gi-2x2-num" style={`color:${step.accent}`}>{step.num}</span>
+            <div>
+              <h3>{step.title}</h3>
+              <p>{step.copy}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 04. Security, IP & Ownership (2-Col Split on Paper) -->
+  <section class="gi-sec gi-sec--paper">
+    <div class="wrap">
+      <div class="gi-head reveal">
+        <div>
+          <span class="label">SECURITY &amp; IP PROTECTION</span>
+          <h2>Built around strict confidentiality and code ownership.</h2>
+        </div>
+      </div>
+
+      <div class="gi-2split">
+        {OFFSHORE_DATA.securityCols.map((col, idx) => (
+          <div class="gi-2split-col reveal" style={`--dl:${(idx * 0.1).toFixed(2)}s`}>
+            <span class="gi-2split-kicker">{col.kicker}</span>
+            <h3>{col.title}</h3>
+            <ul class="gi-2split-list">
+              {col.points.map((p) => (
+                <li>
+                  <span class="ar" aria-hidden="true">→</span>
+                  <span>{p}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <nav class="gi-siblings gi-siblings--canvas" aria-label="Global development models">
+    <div class="wrap gi-siblings-row">
+      <span class="label">GLOBAL MODELS</span>
+      <div class="gi-siblings-links">
+        {GLOBAL_SIBLING_LINKS.map((link) => (
+          <a href={link.href} class={link.href === currentHref ? 'is-current' : undefined}>
+            {link.label}
+          </a>
+        ))}
+      </div>
+    </div>
+  </nav>
+
+  <!-- 05. Compact Closing CTA -->
+  <section class="gi-close gi-close--paper">
+    <div class="wrap">
+      <div class="gi-close-grid reveal">
+        <div>
+          <span class="label">NEXT STEPS</span>
+          <h2>Ready to set up your offshore engineering bench?</h2>
+        </div>
+        <div class="gi-close-right">
+          <p>Share your stack, security requirements, and roadmap goals to schedule a technical scoping call.</p>
+          <div class="gi-close-actions">
+            <a class="btn btn-dark" href="/company/contact-us/">
+              Book Discovery Call <span class="arr" aria-hidden="true">→</span>
+            </a>
+            <a class="gi-close-link" href="/global-development/">
+              Global Overview <span class="arr" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { initCompanyScrollEffects } from '../../scripts/companyScroll';
+  initCompanyScrollEffects();
+</script>

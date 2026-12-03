@@ -48,7 +48,7 @@ Every task falls into one of two scenarios, and **both scenarios share the same 
 Do **NOT** make these mistakes again on any future page:
 
 1. **Inner Page Hero = Compact, Clean Light Kit Backdrop, 2-Line Headline, Minimal Copy + Stats Only:**
-   - Inner heroes must **not** be tall full-screen heroes (`hero section needs small section`).
+   - Inner heroes must **not** be tall full-screen heroes (`hero section needs small section`) and must **never** feel clustered with text — keep only necessary, concise copy (1-line intro + crisp single-line stats without extra paragraphs).
    - Do **not** put bulky dark/heavy backgrounds or extra right-hand checklists/bullets inside the hero if crisp light/minimal styling works better — use clean UI Kit editorial backgrounds (like `BG 11` 45° fine hatch + orange vertical bar) with **eyebrow + 2-line max desktop `h1` + short intro + single primary CTA + bottom hairline stats strip**.
    - **2-Line `h1` Check:** Tune `font-size` (`clamp(29px, 3.45vw, 50px)`) and `max-width` (`~29ch`) so the desktop hero headline wraps cleanly into **2 lines**, not 3–4 lines.
 2. **Never Let Asymmetric Split Intro Columns Look "Broken":**

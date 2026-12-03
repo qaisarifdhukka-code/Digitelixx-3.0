@@ -1,0 +1,162 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SOFTWARE_INSIGHTS_DATA } from '../../data/resourcesInnerPages';
+import '../../styles/resources-inner.css';
+
+const d = SOFTWARE_INSIGHTS_DATA;
+---
+
+<BaseLayout
+  title="Software Development Insights & Architecture Notes | DIGITELIXX"
+  description="Engineering insights on replacing spreadsheets, modular CRM/ERP architecture, reliable API integrations, and build-vs-buy decisions."
+  canonicalPath="/resources/software-development-insights/"
+>
+  <section class="ri-hero ri-hero--paper">
+    <div class="ri-hero-bg" aria-hidden="true">
+      <div class="ri-fold"></div>
+    </div>
+
+    <div class="wrap ri-hero-in">
+      <nav class="ri-crumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/resources/">Resources</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{d.crumb}</span>
+      </nav>
+
+      <div class="ri-hero-top">
+        <span class="label">{d.kicker}</span>
+        <h1>{d.title}</h1>
+        <p class="ri-hero-sub">{d.sub}</p>
+      </div>
+
+      <div class="ri-hero-stats">
+        {
+          d.stats.map((s) => (
+            <div class="ri-hero-stat">
+              <span>{s.label}</span>
+              <strong>{s.value}</strong>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 01. Architecture & Modernization Notes -->
+  <section class="ri-sec ri-sec--canvas">
+    <div class="wrap">
+      <div class="ri-head reveal">
+        <div>
+          <span class="label">01 · ARCHITECTURE BRIEFS</span>
+          <h2>Practical notes from custom business software builds.</h2>
+        </div>
+        <p>
+          Lessons from turning manual operations into structured, permissioned web platforms.
+        </p>
+      </div>
+
+      <div class="ri-grid-3 reveal">
+        {
+          d.notes.map((note) => (
+            <article class="ri-cell">
+              <span class="ri-cell-num">
+                {note.num} · {note.tag}
+              </span>
+              <h3>{note.title}</h3>
+              <p>{note.body}</p>
+              <a href={note.href} class="ri-cell-link">
+                {note.linkLabel} <span class="arr" aria-hidden="true">→</span>
+              </a>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 02. Build vs. Buy Framework -->
+  <section class="ri-sec ri-sec--paper">
+    <div class="wrap">
+      <div class="ri-head reveal">
+        <div>
+          <span class="label">02 · BUILD VS. BUY</span>
+          <h2>When off-the-shelf SaaS wins vs. when custom software pays off.</h2>
+        </div>
+        <p>We advise against custom code when a standard SaaS tool already fits cleanly.</p>
+      </div>
+
+      <div class="ri-split-2 reveal">
+        <div class="ri-split-col">
+          <h3>When Off-the-Shelf SaaS Wins</h3>
+          <ul>
+            {d.saasWins.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+        <div class="ri-split-col">
+          <h3>When Custom Software Pays Off</h3>
+          <ul>
+            {d.customWins.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03. Reliability & Data Ownership -->
+  <section class="ri-sec ri-sec--dark">
+    <div class="wrap">
+      <div class="ri-head reveal">
+        <div>
+          <span class="label">03 · SYSTEM DISCIPLINE</span>
+          <h2>Four non-negotiables in every custom software build.</h2>
+        </div>
+        <p>Built for long-term operational reliability and clean internal handover.</p>
+      </div>
+
+      <div class="ri-grid-4 reveal">
+        {
+          d.pillars.map((p) => (
+            <div class="ri-cell">
+              <span class="ri-cell-num">{p.num}</span>
+              <h3>{p.title}</h3>
+              <p>{p.detail}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Closing CTA -->
+  <section class="ri-close ri-close--pastel">
+    <div class="wrap">
+      <div class="ri-close-grid">
+        <div>
+          <span class="label">MODERNIZE OPERATIONS</span>
+          <h2>Outgrowing spreadsheets or fragmented tools?</h2>
+        </div>
+        <div class="ri-close-right">
+          <p>
+            Walk our engineers through your current workflow and we will map a practical Phase 1
+            system architecture.
+          </p>
+          <div class="ri-close-actions">
+            <a href="/company/contact-us/" class="btn btn-dark">
+              Book Technical Review <span class="arr" aria-hidden="true">→</span>
+            </a>
+            <a href="/software-development/" class="ri-close-link">
+              Software Services <span class="arr" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { initCompanyScrollEffects } from '../../scripts/companyScroll';
+  initCompanyScrollEffects();
+</script>

@@ -1,0 +1,200 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TechLogoSvg from '../../components/TechLogoSvg';
+import { BACKEND_DATA, TECH_SIBLING_LINKS } from '../../data/techInnerPages';
+import '../../styles/global-inner.css';
+import '../../styles/tech-inner.css';
+
+const currentHref = '/technologies/backend-technologies/';
+---
+
+<BaseLayout
+  title="Backend Technologies & API Engineering | Digitelixx"
+  description="Reliable Node.js and Python backends, REST and GraphQL APIs, authentication, and webhooks engineered cleanly in Mumbai."
+  canonicalPath={currentHref}
+>
+  <!-- 01. Compact Hero (Canvas + BG 08 Masked Dot Matrix & Sky Edge Bar) -->
+  <section class="gi-hero gi-hero--canvas">
+    <div class="gi-hero-bg" aria-hidden="true">
+      <span class="gi-dots-field" />
+      <span class="gi-edge-bar" />
+    </div>
+
+    <div class="wrap gi-hero-in">
+      <nav class="gi-crumb rise" style="--i:0" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/technologies/">Technologies</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Backend Technologies</span>
+      </nav>
+
+      <div class="gi-hero-top">
+        <span class="label rise" style="--i:0">BACKEND &amp; API ENGINEERING</span>
+        <h1 class="rise" style="--i:1">Dependable business logic and secure APIs.</h1>
+        <p class="gi-hero-sub rise" style="--i:2">
+          Node.js and Python services powering structured REST/GraphQL APIs, auth, and webhook pipelines.
+        </p>
+        <div class="gi-hero-actions rise" style="--i:2">
+          <a class="btn btn-dark" href="/company/contact-us/">
+            Discuss Backend Architecture <span class="arr" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="gi-hero-stats rise" style="--i:3">
+        <div class="gi-hero-stat">
+          <span>01 · RUNTIMES</span>
+          <strong>Node.js &amp; Python</strong>
+        </div>
+        <div class="gi-hero-stat">
+          <span>02 · CAPABILITIES</span>
+          <strong>REST · GraphQL · Webhooks</strong>
+        </div>
+        <div class="gi-hero-stat">
+          <span>03 · ACCESS</span>
+          <strong>Role-Based Security</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02. Runtimes/Frameworks vs API Capabilities (Paper) -->
+  <section class="gi-sec gi-sec--paper">
+    <div class="wrap">
+      <div class="gi-head reveal">
+        <div>
+          <span class="label">BACKEND STACK &amp; CAPABILITIES</span>
+          <h2>Core runtimes paired with structured API capabilities.</h2>
+        </div>
+        <p>Clear separation between backend languages/frameworks and the API patterns we deliver on top of them.</p>
+      </div>
+
+      <div class="ti-dual-dir">
+        <div class="ti-dir-group reveal">
+          <span class="label">01 · RUNTIMES &amp; FRAMEWORKS</span>
+          <div class="ti-core-grid">
+            {BACKEND_DATA.runtimes.map((item) => (
+              <article class="ti-core-col">
+                <div class="ti-core-top">
+                  <span class="ti-logo-tile" style={`background:${item.bg}`} aria-hidden="true">
+                    <TechLogoSvg id={item.id} />
+                  </span>
+                  <span class="ti-core-role">{item.role}</span>
+                </div>
+                <div>
+                  <h3>{item.name}</h3>
+                  <p>{item.copy}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+
+        <div class="ti-dir-group reveal" style="--dl:0.08s">
+          <span class="label">02 · API &amp; INTEGRATION CAPABILITIES</span>
+          <div class="ti-core-grid">
+            {BACKEND_DATA.capabilities.map((cap) => (
+              <article class="ti-core-col">
+                <div class="ti-core-top">
+                  <span class="ti-logo-tile" style={`background:${cap.bg}`} aria-hidden="true">
+                    <TechLogoSvg id={cap.id} />
+                  </span>
+                  <span class="ti-core-role">{cap.role}</span>
+                </div>
+                <div>
+                  <h3>{cap.name}</h3>
+                  <p>{cap.copy}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03. API Security & Validation (Graphite #3B3E46) -->
+  <section class="gi-sec gi-sec--dark">
+    <div class="wrap">
+      <div class="gi-head reveal">
+        <div>
+          <span class="label">SECURITY &amp; RELIABILITY</span>
+          <h2>Clean validation and role control on every endpoint.</h2>
+        </div>
+      </div>
+
+      <div class="gi-3col">
+        {BACKEND_DATA.securityPoints.map((pt, idx) => (
+          <article class="gi-3col-item reveal" style={`--dl:${(idx * 0.08).toFixed(2)}s`}>
+            <span class="gi-3col-num" style={`color:${pt.accent}`}>{pt.num}</span>
+            <h3>{pt.title}</h3>
+            <p>{pt.copy}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 04. Modular Monolith vs Edge Workers (Canvas) -->
+  <section class="gi-sec gi-sec--canvas">
+    <div class="wrap">
+      <div class="gi-head reveal">
+        <div>
+          <span class="label">SYSTEM BOUNDARIES</span>
+          <h2>Right-sized backend structure without over-engineering.</h2>
+        </div>
+      </div>
+
+      <div class="gi-2split">
+        {BACKEND_DATA.architectureSplit.map((col, idx) => (
+          <div class="gi-2split-col reveal" style={`--dl:${(idx * 0.1).toFixed(2)}s`}>
+            <span class="gi-2split-kicker">{col.kicker}</span>
+            <h3>{col.title}</h3>
+            <p style="font-size:14.5px;line-height:1.58;color:var(--ink-2);max-width:44ch;">{col.copy}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <nav class="gi-siblings" aria-label="Technology layers">
+    <div class="wrap gi-siblings-row">
+      <span class="label">TECH LAYERS</span>
+      <div class="gi-siblings-links">
+        {TECH_SIBLING_LINKS.map((link) => (
+          <a href={link.href} class={link.href === currentHref ? 'is-current' : undefined}>
+            {link.label}
+          </a>
+        ))}
+      </div>
+    </div>
+  </nav>
+
+  <section class="gi-close gi-close--canvas">
+    <div class="wrap">
+      <div class="gi-close-grid reveal">
+        <div>
+          <span class="label">NEXT STEPS</span>
+          <h2>Need custom APIs or internal software logic?</h2>
+        </div>
+        <div class="gi-close-right">
+          <p>Let’s map your data boundaries, auth roles, and integration endpoints cleanly.</p>
+          <div class="gi-close-actions">
+            <a class="btn btn-dark" href="/company/contact-us/">
+              Book Technical Call <span class="arr" aria-hidden="true">→</span>
+            </a>
+            <a class="gi-close-link" href="/technologies/databases/">
+              Explore Databases <span class="arr" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { initCompanyScrollEffects } from '../../scripts/companyScroll';
+  initCompanyScrollEffects();
+</script>

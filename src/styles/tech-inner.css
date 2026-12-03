@@ -1,0 +1,194 @@
+/* Additive styles for /technologies/* inner pages — extends src/styles/global-inner.css */
+
+/* ---------- Hero Variant 6: BG 02 Diagonal Light Beams (Integrations) ---------- */
+.ti-beam {
+  position: absolute;
+  top: -42px;
+  bottom: -42px;
+  clip-path: polygon(28% 0, 100% 0, 72% 100%, 0 100%);
+  will-change: transform;
+}
+
+.ti-beam-1 {
+  right: 20%;
+  width: 22%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.14) 100%);
+  transform: translate3d(0, calc(var(--ab-hero-shift, 0px) * 0.65), 0);
+}
+
+.ti-beam-2 {
+  right: 6%;
+  width: 18%;
+  background: linear-gradient(180deg, rgba(233, 177, 246, 0.24) 0%, rgba(255, 255, 255, 0.1) 100%);
+  transform: translate3d(0, calc(var(--ab-hero-shift, 0px) * 1.1), 0);
+}
+
+/* ---------- Core Stack Cards (3-Col Hairline with Original SVG Logos) ---------- */
+.ti-core-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--ink);
+}
+
+.ti-core-col {
+  padding: clamp(24px, 2.8vw, 34px) clamp(18px, 2.4vw, 30px) clamp(24px, 2.8vw, 34px) 0;
+  border-bottom: 1px solid var(--line);
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+
+.ti-core-col + .ti-core-col {
+  padding-left: clamp(18px, 2.4vw, 30px);
+  border-left: 1px solid var(--line);
+}
+
+.ti-core-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ti-logo-tile {
+  width: 40px;
+  height: 40px;
+  border-radius: 2px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: var(--ink);
+  transition: transform 0.35s var(--ease);
+}
+
+.ti-logo-tile .tech-svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+.ti-core-col:hover .ti-logo-tile,
+.ti-support-item:hover .ti-logo-tile {
+  transform: translateY(-2px) scale(1.06);
+}
+
+.ti-core-role {
+  font: 600 10px/1.2 var(--font-body);
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--orange);
+}
+
+.ti-core-col h3 {
+  font: 500 clamp(19px, 1.75vw, 23px)/1.2 var(--font-head);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.ti-core-col p {
+  font-size: 14px;
+  line-height: 1.54;
+  color: var(--ink-2);
+}
+
+/* ---------- Supporting / Additional Stack Strip (Clearly Separated from Core) ---------- */
+.ti-support-block {
+  margin-top: clamp(36px, 4.5vw, 56px);
+  display: grid;
+  gap: 16px;
+}
+
+.ti-support-block .label { padding-top: 0; }
+
+.ti-support-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+}
+
+.ti-support-grid--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.ti-support-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 20px 18px 4px 0;
+}
+
+.ti-support-item + .ti-support-item {
+  padding-left: 18px;
+  border-left: 1px solid var(--line);
+}
+
+.ti-support-item .ti-logo-tile {
+  width: 34px;
+  height: 34px;
+}
+
+.ti-support-item .ti-logo-tile .tech-svg {
+  width: 17px;
+  height: 17px;
+}
+
+.ti-support-copy {
+  display: grid;
+  gap: 3px;
+}
+
+.ti-support-copy strong {
+  font: 500 15px/1.25 var(--font-head);
+  color: var(--ink);
+}
+
+.ti-support-copy span {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+/* ---------- Backend Dual Directory (Runtimes vs Capabilities) ---------- */
+.ti-dual-dir {
+  display: grid;
+  gap: clamp(38px, 5vw, 60px);
+}
+
+.ti-dir-group {
+  display: grid;
+  gap: 14px;
+}
+
+.ti-dir-group .label { padding-top: 0; }
+
+/* ---------- Responsive (<= 1080px / <= 720px) ---------- */
+@media (max-width: 1080px) {
+  .ti-core-grid,
+  .ti-support-grid,
+  .ti-support-grid--2 {
+    grid-template-columns: 1fr;
+  }
+  .ti-core-col,
+  .ti-support-item {
+    padding-right: 0;
+  }
+  .ti-core-col + .ti-core-col,
+  .ti-support-item + .ti-support-item {
+    padding-left: 0;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    padding-top: 20px;
+  }
+}
+
+@media (max-width: 720px) {
+  .ti-beam-1 { right: 24%; width: 32%; }
+  .ti-beam-2 { right: 0; width: 24%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ti-beam {
+    transform: none !important;
+    will-change: auto;
+  }
+}

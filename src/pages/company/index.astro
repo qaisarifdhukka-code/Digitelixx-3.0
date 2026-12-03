@@ -1,0 +1,230 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CompanyCoverageSwitcher from '../../components/CompanyCoverageSwitcher';
+import '../../styles/company-hub.css';
+
+const companyDirectory = [
+  {
+    num: '01',
+    accent: 'yellow',
+    kicker: 'STUDIO & CULTURE',
+    title: 'About Us',
+    desc: 'Who Digitelixx is, our engineering philosophy in Mumbai, and the capabilities we build.',
+    href: '/company/about-us/',
+  },
+  {
+    num: '02',
+    accent: 'sky',
+    kicker: 'ENGINEERING MINDSET',
+    title: 'Our Approach',
+    desc: 'Architecture-first execution, practical UI clarity, and zero vendor lock-in.',
+    href: '/company/our-approach/',
+  },
+  {
+    num: '03',
+    accent: 'peri',
+    kicker: 'DELIVERY LIFECYCLE',
+    title: 'Our Process',
+    desc: 'Six clear stages from discovery and wireframes to weekly sprints, QA, and launch.',
+    href: '/company/our-process/',
+  },
+  {
+    num: '04',
+    accent: 'mint',
+    kicker: 'BOOK A 30-MIN CALL',
+    title: 'Contact Us',
+    desc: 'Schedule a technical discovery call or send your software, web, or app brief.',
+    href: '/company/contact-us/',
+  },
+  {
+    num: '05',
+    accent: 'pink',
+    kicker: 'INDIA & INTERNATIONAL',
+    title: 'Global Development',
+    desc: 'Dedicated engineering squads and offshore delivery for UAE and international teams.',
+    href: '/global-development/',
+  },
+  {
+    num: '06',
+    accent: 'yellow',
+    kicker: 'JOIN THE STUDIO',
+    title: 'Careers',
+    desc: 'Engineering and UI/UX roles at Digitelixx when open hiring cycles are active.',
+    href: '/company/careers/',
+  },
+];
+
+const operatingPillars = [
+  {
+    num: '01',
+    accent: 'yellow',
+    title: 'Direct Engineer Access',
+    copy: 'Every scoping workshop, architecture review, and weekly demo happens directly with the senior engineers shipping your product.',
+  },
+  {
+    num: '02',
+    accent: 'sky',
+    title: 'Weekly Staging Cadence',
+    copy: 'Clickable staging builds ship every week so stakeholders validate workflows early without launch-week surprises.',
+  },
+  {
+    num: '03',
+    accent: 'mint',
+    title: '100% Source Ownership',
+    copy: 'Clean Git repositories, Figma systems, and cloud infrastructure stay directly under your company accounts.',
+  },
+];
+---
+
+<BaseLayout
+  title="Company — Digitelixx Technology Engineering Studio in Mumbai"
+  description="Meet Digitelixx: explore our Mumbai engineering studio, our approach, 6-stage delivery process, global collaboration, and how to start a project."
+  canonicalPath="/company/"
+>
+  <!-- 01. Compact Studio Hub Hero (BG 13 Terraced Paper Sheets) -->
+  <section class="co-hero">
+    <div class="co-hero-bg" aria-hidden="true">
+      <span class="co-sheet co-sheet-1" />
+      <span class="co-sheet co-sheet-2" />
+      <span class="co-sheet co-sheet-3" />
+    </div>
+
+    <div class="wrap co-hero-in">
+      <nav class="co-crumb rise" style="--i:0" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Company</span>
+      </nav>
+
+      <div class="co-hero-top">
+        <span class="label rise" style="--i:0">DIGITELIXX STUDIO · MUMBAI</span>
+        <h1 class="rise" style="--i:1">Senior engineering built for long-term partnerships.</h1>
+        <p class="co-hero-sub rise" style="--i:2">
+          Websites, custom software, and mobile apps shipped with 100% client ownership.
+        </p>
+        <div class="co-hero-actions rise" style="--i:2">
+          <a class="btn btn-dark" href="/company/contact-us/">
+            Book a Discovery Call <span class="arr" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="co-hero-stats rise" style="--i:3" aria-label="Studio overview">
+        <div class="co-hero-stat">
+          <span>01 · STUDIO BASE</span>
+          <strong>Malad West, Mumbai</strong>
+        </div>
+        <div class="co-hero-stat">
+          <span>02 · CORE DISCIPLINES</span>
+          <strong>6 Practices</strong>
+        </div>
+        <div class="co-hero-stat">
+          <span>03 · HANDOVER</span>
+          <strong>100% Ownership</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02. Company Directory Rows (#EEF0F4 Canvas) -->
+  <section class="co-dir-sec" id="company-directory">
+    <div class="wrap">
+      <div class="co-sec-head reveal">
+        <div>
+          <span class="label">EXPLORE COMPANY</span>
+          <h2>Everything inside Digitelixx.</h2>
+        </div>
+        <p>
+          Jump straight into our studio background, engineering principles, delivery lifecycle, or schedule a discovery call.
+        </p>
+      </div>
+
+      <div class="co-dir-list">
+        {companyDirectory.map((item, idx) => (
+          <a
+            class="co-dir-row reveal"
+            href={item.href}
+            style={`--dl:${(idx * 0.05).toFixed(2)}s`}
+          >
+            <span class="co-dir-idx">
+              <span class={`mega-dot mega-accent-${item.accent}`} aria-hidden="true" />
+              <span>{item.num}</span>
+            </span>
+
+            <div class="co-dir-title">
+              <span>{item.kicker}</span>
+              <strong>{item.title}</strong>
+            </div>
+
+            <p class="co-dir-desc">{item.desc}</p>
+
+            <span class="co-dir-go" aria-hidden="true">→</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 03. Studio Presence & Global Delivery Switcher (#FFFFFF Paper · Concept 11) -->
+  <section class="co-cov-sec" id="global-presence">
+    <div class="wrap">
+      <CompanyCoverageSwitcher client:idle />
+    </div>
+  </section>
+
+  <!-- 04. How We Operate (#3B3E46 Graphite · BG 09 3-Column Swiss Ledger) -->
+  <section class="co-op-sec" id="how-we-operate">
+    <div class="wrap">
+      <div class="co-op-head reveal">
+        <div>
+          <span class="label">HOW WE OPERATE</span>
+          <h2>Predictable delivery without agency layers.</h2>
+        </div>
+      </div>
+
+      <div class="co-op-grid">
+        {operatingPillars.map((pillar, idx) => (
+          <article class="co-op-col reveal" style={`--dl:${(idx * 0.08).toFixed(2)}s`}>
+            <div class="co-op-top">
+              <span class={`mega-dot mega-accent-${pillar.accent}`} aria-hidden="true" />
+              <span>STANDARD {pillar.num}</span>
+            </div>
+            <h3>{pillar.title}</h3>
+            <p>{pillar.copy}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 05. Compact Closing CTA (#EEF0F4 Canvas + 3px Pastel Signal Rule) -->
+  <section class="co-close">
+    <div class="wrap">
+      <div class="co-close-grid reveal">
+        <div>
+          <span class="label">START A CONVERSATION</span>
+          <h2>Want to meet the team or scope a build?</h2>
+        </div>
+
+        <div class="co-close-right">
+          <p>
+            Share your goals and timeline — we will walk through technical options and realistic next milestones together.
+          </p>
+          <div class="co-close-actions">
+            <a class="btn btn-dark" href="/company/contact-us/">
+              Book a Discovery Call <span class="arr" aria-hidden="true">→</span>
+            </a>
+            <a class="co-close-link" href="/our-work/">
+              Explore Our Work <span class="arr" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { initCompanyScrollEffects } from '../../scripts/companyScroll';
+  initCompanyScrollEffects();
+</script>

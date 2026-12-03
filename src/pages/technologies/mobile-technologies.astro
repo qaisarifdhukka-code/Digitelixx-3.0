@@ -1,0 +1,203 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TechLogoSvg from '../../components/TechLogoSvg';
+import { MOBILE_DATA, TECH_SIBLING_LINKS } from '../../data/techInnerPages';
+import '../../styles/global-inner.css';
+import '../../styles/tech-inner.css';
+
+const currentHref = '/technologies/mobile-technologies/';
+---
+
+<BaseLayout
+  title="Mobile App Technologies — React Native & Cross-Platform | Digitelixx"
+  description="Mobile applications built in Mumbai with React Native, Expo, and Progressive Web Apps — plus project-specific Flutter, Swift, and Kotlin bridges."
+  canonicalPath={currentHref}
+>
+  <!-- 01. Compact Hero (Paper + BG 18 Perimeter Frame & Periwinkle Block) -->
+  <section class="gi-hero gi-hero--paper">
+    <div class="gi-hero-bg" aria-hidden="true">
+      <span class="gi-frame-box" />
+      <span class="gi-peri-block" />
+    </div>
+
+    <div class="wrap gi-hero-in">
+      <nav class="gi-crumb rise" style="--i:0" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/technologies/">Technologies</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Mobile Technologies</span>
+      </nav>
+
+      <div class="gi-hero-top">
+        <span class="label rise" style="--i:0">MOBILE APP ENGINEERING</span>
+        <h1 class="rise" style="--i:1">Reliable mobile apps built around unified APIs.</h1>
+        <p class="gi-hero-sub rise" style="--i:2">
+          Shared TypeScript mobile builds with React Native and Expo for smooth iOS and Android delivery.
+        </p>
+        <div class="gi-hero-actions rise" style="--i:2">
+          <a class="btn btn-dark" href="/company/contact-us/">
+            Discuss Mobile App Scope <span class="arr" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="gi-hero-stats rise" style="--i:3">
+        <div class="gi-hero-stat">
+          <span>01 · CORE MOBILE</span>
+          <strong>React Native · Expo · PWA</strong>
+        </div>
+        <div class="gi-hero-stat">
+          <span>02 · PLATFORMS</span>
+          <strong>iOS &amp; Android Stores</strong>
+        </div>
+        <div class="gi-hero-stat">
+          <span>03 · BACKEND</span>
+          <strong>Shared REST APIs</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02. Core Mobile Stack vs Project-Specific Native (Canvas) -->
+  <section class="gi-sec gi-sec--canvas">
+    <div class="wrap">
+      <div class="gi-head reveal">
+        <div>
+          <span class="label">MOBILE STACK</span>
+          <h2>Unified cross-platform core with native bridges when needed.</h2>
+        </div>
+        <p>React Native, Expo, and PWAs form our primary mobile stack; Flutter or native modules are scoped per project.</p>
+      </div>
+
+      <div class="ti-core-grid">
+        {MOBILE_DATA.coreStack.map((item, idx) => (
+          <article class="ti-core-col reveal" style={`--dl:${(idx * 0.08).toFixed(2)}s`}>
+            <div class="ti-core-top">
+              <span class="ti-logo-tile" style={`background:${item.bg}`} aria-hidden="true">
+                <TechLogoSvg id={item.id} />
+              </span>
+              <span class="ti-core-role">{item.role}</span>
+            </div>
+            <div>
+              <h3>{item.name}</h3>
+              <p>{item.copy}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="ti-support-block reveal">
+        <span class="label">PROJECT-SPECIFIC &amp; NATIVE MODULES (WHEN SCOPED)</span>
+        <div class="ti-support-grid">
+          {MOBILE_DATA.projectSpecific.map((tool) => (
+            <div class="ti-support-item">
+              <span class="ti-logo-tile" style={`background:${tool.bg}`} aria-hidden="true">
+                <TechLogoSvg id={tool.id} />
+              </span>
+              <div class="ti-support-copy">
+                <strong>{tool.name}</strong>
+                <span>{tool.note}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03. Cross-Platform vs Native Comparison (Paper) -->
+  <section class="gi-sec gi-sec--paper">
+    <div class="wrap">
+      <div class="gi-head reveal">
+        <div>
+          <span class="label">PLATFORM SELECTION</span>
+          <h2>Cross-platform shared core vs. pure native builds.</h2>
+        </div>
+      </div>
+
+      <div class="gi-table-scroll reveal">
+        <table class="gi-table">
+          <thead>
+            <tr>
+              <th>Decision Factor</th>
+              <th class="is-accent">Cross-Platform (React Native / Expo)</th>
+              <th>Dedicated Native (Swift / Kotlin)</th>
+            </tr>
+          </thead>
+          <tbody>
+            {MOBILE_DATA.comparisonRows.map((row) => (
+              <tr>
+                <td><strong>{row.factor}</strong></td>
+                <td class="is-strong">→ {row.crossPlatform}</td>
+                <td class="is-muted">{row.native}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04. Offline Sync & Release Discipline (Graphite #3B3E46) -->
+  <section class="gi-sec gi-sec--dark">
+    <div class="wrap">
+      <div class="gi-head reveal">
+        <div>
+          <span class="label">MOBILE RELIABILITY</span>
+          <h2>Engineered for daily customer and field usage.</h2>
+        </div>
+      </div>
+
+      <div class="gi-3col">
+        {MOBILE_DATA.releasePoints.map((pt, idx) => (
+          <article class="gi-3col-item reveal" style={`--dl:${(idx * 0.08).toFixed(2)}s`}>
+            <span class="gi-3col-num" style={`color:${pt.accent}`}>{pt.num}</span>
+            <h3>{pt.title}</h3>
+            <p>{pt.copy}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <nav class="gi-siblings" aria-label="Technology layers">
+    <div class="wrap gi-siblings-row">
+      <span class="label">TECH LAYERS</span>
+      <div class="gi-siblings-links">
+        {TECH_SIBLING_LINKS.map((link) => (
+          <a href={link.href} class={link.href === currentHref ? 'is-current' : undefined}>
+            {link.label}
+          </a>
+        ))}
+      </div>
+    </div>
+  </nav>
+
+  <section class="gi-close gi-close--canvas">
+    <div class="wrap">
+      <div class="gi-close-grid reveal">
+        <div>
+          <span class="label">NEXT STEPS</span>
+          <h2>Building a customer or field-team mobile app?</h2>
+        </div>
+        <div class="gi-close-right">
+          <p>Share your core user journeys and target devices — we will outline the cleanest mobile build plan.</p>
+          <div class="gi-close-actions">
+            <a class="btn btn-dark" href="/company/contact-us/">
+              Book Technical Call <span class="arr" aria-hidden="true">→</span>
+            </a>
+            <a class="gi-close-link" href="/application-development/">
+              Application Services <span class="arr" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { initCompanyScrollEffects } from '../../scripts/companyScroll';
+  initCompanyScrollEffects();
+</script>
