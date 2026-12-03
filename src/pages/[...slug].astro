@@ -10,6 +10,8 @@ export const getStaticPaths: GetStaticPaths = () => {
     'company/about-us',
     'company/our-approach',
     'company/our-process',
+    'technologies',
+    'resources/faqs',
   ]);
   return SITEMAP_PAGES.filter((page) => !dedicatedPages.has(page.slug)).map((page) => ({
     params: { slug: page.slug },

@@ -569,6 +569,85 @@
   color: var(--muted);
 }
 
+/* ---------- Approach Section 02: Compact Minimal Mindset Strip ---------- */
+.ap-mindset-sec {
+  padding: clamp(48px, 6vw, 76px) 0;
+}
+
+.ap-mindset-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(240px, 0.85fr);
+  gap: 18px clamp(28px, 4.5vw, 64px);
+  align-items: end;
+  padding-bottom: clamp(22px, 2.8vw, 32px);
+}
+
+.ap-mindset-head {
+  display: grid;
+  gap: 10px;
+}
+
+.ap-mindset-head .label {
+  padding-top: 0;
+}
+
+.ap-mindset-head h2 {
+  font-size: clamp(28px, 3.2vw, 44px);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  max-width: 19ch;
+}
+
+.ap-mindset-thesis {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font: 400 clamp(16px, 1.35vw, 19px)/1.45 var(--font-head);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  max-width: 40ch;
+}
+
+.ap-mindset-thesis .ar {
+  color: var(--orange);
+  flex: none;
+}
+
+.ap-mindset-points {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+}
+
+.ap-mindset-point {
+  padding: clamp(20px, 2.4vw, 28px) clamp(20px, 3vw, 42px) 4px 0;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+
+.ap-mindset-point + .ap-mindset-point {
+  padding-left: clamp(20px, 3vw, 42px);
+  padding-right: 0;
+  border-left: 1px solid var(--line);
+}
+
+.ap-mindset-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font: 600 10.5px/1 var(--font-body);
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+
+.ap-mindset-point p {
+  font-size: 14.5px;
+  line-height: 1.56;
+  color: var(--ink-2);
+  max-width: 46ch;
+}
+
 /* ---------- Process Closing CTA: Clean Chalk Canvas Band (Zero Gradient Seam Clash) ---------- */
 .ab-close.pr-close {
   position: relative;
@@ -608,9 +687,10 @@
 /* ---------- Responsive (<= 1080px / <= 720px) ---------- */
 @media (max-width: 1080px) {
   .ap-hero-main,
+  .ap-mindset-top,
   .pr-hero-foot {
     grid-template-columns: 1fr;
-    gap: 20px;
+    gap: 18px;
     align-items: start;
   }
   .ap-hero-aside {
@@ -678,14 +758,17 @@
   .pr-louver-4 { right: 13%; }
   .pr-louver-5 { right: 0; }
   .ap-hero-strip,
+  .ap-mindset-points,
   .pr-hero-stats {
     grid-template-columns: 1fr;
   }
   .ap-strip-item,
+  .ap-mindset-point,
   .pr-stat {
     padding: 16px 0;
   }
   .ap-strip-item + .ap-strip-item,
+  .ap-mindset-point + .ap-mindset-point,
   .pr-stat + .pr-stat {
     padding-left: 0;
     border-left: 0;

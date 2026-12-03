@@ -1,0 +1,200 @@
+---
+import { Search } from '@lucide/astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FaqDirectory from '../../components/FaqDirectory';
+import { ENGINEERING_GUARANTEES, FAQ_CATEGORIES } from '../../data/faqs';
+import '../../styles/faqs.css';
+
+const totalQuestions = FAQ_CATEGORIES.reduce((sum, cat) => sum + cat.items.length, 0);
+---
+
+<BaseLayout
+  title="FAQs — Website, Software & App Development | Digitelixx"
+  description="Clear answers on Digitelixx project scoping, timelines, pricing models, 100% source code ownership, technology stacks, and post-launch support."
+  canonicalPath="/resources/faqs/"
+  includeFaqSchema={true}
+>
+  <!-- 01. Compact FAQ Hero (Paper #FFFFFF + BG 04 Soft Horizon Prism + Underline Search & Category Filter) -->
+  <section class="fq-hero">
+    <div class="fq-hero-bg" aria-hidden="true">
+      <span class="fq-prism" />
+    </div>
+
+    <div class="wrap fq-hero-in">
+      <nav class="fq-crumb rise" style="--i:0" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/resources/">Resources</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">FAQs</span>
+      </nav>
+
+      <div class="fq-hero-top">
+        <span class="label rise" style="--i:0">FREQUENTLY ASKED QUESTIONS · {totalQuestions} TOPICS</span>
+        <h1 class="rise" style="--i:1">Clear answers before we write a line of code.</h1>
+        <p class="fq-hero-sub rise" style="--i:2">
+          Direct answers on scoping, sprint timelines, pricing models, 100% repository ownership, and post-launch engineering support.
+        </p>
+      </div>
+
+      <div class="fq-controls rise" style="--i:3">
+        <div class="fq-search-wrap">
+          <Search class="fq-search-ico" size={16} stroke-width={1.75} aria-hidden="true" />
+          <input
+            id="faqSearchInput"
+            class="fq-search-input"
+            type="search"
+            placeholder="Search topics: timelines, ownership, APIs..."
+            aria-label="Search frequently asked questions"
+          />
+          <button
+            type="button"
+            id="faqSearchClear"
+            class="fq-search-clear"
+            aria-label="Clear search"
+            hidden
+          >
+            ×
+          </button>
+        </div>
+
+        <div class="fq-cat-tabs" role="tablist" aria-label="Filter FAQs by category">
+          <button
+            type="button"
+            role="tab"
+            class="fq-cat-tab is-active"
+            data-faq-cat="all"
+            aria-selected="true"
+          >
+            All ({totalQuestions})
+          </button>
+          {FAQ_CATEGORIES.map((cat) => (
+            <button
+              type="button"
+              role="tab"
+              class="fq-cat-tab"
+              data-faq-cat={cat.id}
+              aria-selected="false"
+            >
+              {cat.num} {cat.shortLabel}
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02. Sticky Category Index + Grouped Hairline Accordions (#EEF0F4 Canvas) -->
+  <section class="fq-dir-sec" id="faq-directory">
+    <div class="wrap">
+      <FaqDirectory client:load />
+    </div>
+  </section>
+
+  <!-- 03. Engineering Guarantees Strip (#FFFFFF Paper) -->
+  <section class="fq-guar-sec" id="guarantees">
+    <div class="wrap">
+      <div class="fq-guar-head reveal">
+        <div>
+          <span class="label">STANDARD ON EVERY BUILD</span>
+          <h2>Clear commitments from day one.</h2>
+        </div>
+      </div>
+
+      <div class="fq-guar-grid">
+        {ENGINEERING_GUARANTEES.map((item, idx) => (
+          <article class="fq-guar-col reveal" style={`--dl:${(idx * 0.08).toFixed(2)}s`}>
+            <div class="fq-guar-top">
+              <span class="fq-guar-swatch" style={`background:${item.accent}`} aria-hidden="true" />
+              <span>{item.num}</span>
+            </div>
+            <h3>{item.title}</h3>
+            <p>{item.copy}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 04. Compact Closing CTA (Warm Chalk Duotone Strip) -->
+  <section class="fq-close">
+    <div class="wrap">
+      <div class="fq-close-grid reveal">
+        <div>
+          <span class="label">STILL DECIDING?</span>
+          <h2>Have a question specific to your product?</h2>
+        </div>
+
+        <div class="fq-close-right">
+          <p>
+            Share your requirements or schedule a 30-minute engineering call — we answer honestly on scope, timelines, and stack fit.
+          </p>
+          <div class="fq-close-actions">
+            <a class="btn btn-dark" href="/company/contact-us/">
+              Book a Discovery Call <span class="arr" aria-hidden="true">→</span>
+            </a>
+            <a class="fq-close-link" href="/company/our-process/">
+              See Our Process <span class="arr" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { initCompanyScrollEffects } from '../../scripts/companyScroll';
+
+  initCompanyScrollEffects();
+
+  const searchInput = document.getElementById('faqSearchInput') as HTMLInputElement | null;
+  const clearBtn = document.getElementById('faqSearchClear') as HTMLButtonElement | null;
+  const catTabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-faq-cat]'));
+
+  const setActiveTab = (cat: string) => {
+    catTabs.forEach((btn) => {
+      const selected = btn.dataset.faqCat === cat;
+      btn.classList.toggle('is-active', selected);
+      btn.setAttribute('aria-selected', String(selected));
+    });
+  };
+
+  catTabs.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const cat = btn.dataset.faqCat || 'all';
+      setActiveTab(cat);
+      window.dispatchEvent(new CustomEvent('dx:faq-category', { detail: { category: cat } }));
+    });
+  });
+
+  const syncClear = () => {
+    if (clearBtn && searchInput) {
+      clearBtn.hidden = searchInput.value.trim().length === 0;
+    }
+  };
+
+  searchInput?.addEventListener('input', () => {
+    syncClear();
+    window.dispatchEvent(new CustomEvent('dx:faq-search', { detail: { query: searchInput.value } }));
+  });
+
+  clearBtn?.addEventListener('click', () => {
+    if (!searchInput) return;
+    searchInput.value = '';
+    syncClear();
+    window.dispatchEvent(new CustomEvent('dx:faq-search', { detail: { query: '' } }));
+    searchInput.focus();
+  });
+
+  window.addEventListener('dx:faq-reset', () => {
+    if (searchInput) searchInput.value = '';
+    syncClear();
+    setActiveTab('all');
+  });
+
+  window.addEventListener('dx:faq-sync-cat', (e) => {
+    const cat = (e as CustomEvent<{ category: string }>).detail?.category || 'all';
+    setActiveTab(cat);
+  });
+</script>

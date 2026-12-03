@@ -1,0 +1,171 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TechLogoSvg from '../../components/TechLogoSvg';
+import TechStackMatrix from '../../components/TechStackMatrix';
+import { QA_TOOLING, SELECTION_CRITERIA } from '../../data/technologies';
+import '../../styles/technologies.css';
+---
+
+<BaseLayout
+  title="Technologies & Engineering Stack | Digitelixx"
+  description="Explore the frontend, backend, mobile, database, cloud, ecommerce, and API technologies Digitelixx uses to engineer reliable websites, custom software, and apps."
+  canonicalPath="/technologies/"
+>
+  <!-- 01. Compact Technical Hero (BG 18 Perimeter Frame + Mint/Sky Corner Block) -->
+  <section class="tc-hero">
+    <div class="tc-hero-bg" aria-hidden="true">
+      <span class="tc-frame-box" />
+      <span class="tc-mint-block" />
+    </div>
+
+    <div class="wrap tc-hero-in">
+      <nav class="tc-crumb rise" style="--i:0" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Technologies</span>
+      </nav>
+
+      <div class="tc-hero-top">
+        <div class="tc-hero-title">
+          <span class="label rise" style="--i:0">TECHNOLOGY PHILOSOPHY</span>
+          <h1 class="rise" style="--i:1">Technologies chosen for longevity, not hype.</h1>
+        </div>
+
+        <div class="tc-hero-aside rise" style="--i:2">
+          <p>
+            We select proven frontend, backend, mobile, database, and cloud stacks calibrated to your real product
+            workflows — prioritizing speed, clean handover, and zero lock-in.
+          </p>
+          <a class="btn btn-dark" href="/company/contact-us/">
+            Discuss Your Architecture <span class="arr" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="tc-hero-strip rise" style="--i:3" aria-label="Technology standards">
+        <div class="tc-hero-stat">
+          <span>01 · MAINTAINABILITY</span>
+          <strong>Typed &amp; Readable</strong>
+          <p>Strict TypeScript, modular APIs, and clean repositories any engineer can extend.</p>
+        </div>
+        <div class="tc-hero-stat">
+          <span>02 · PERFORMANCE</span>
+          <strong>Edge-First Speed</strong>
+          <p>Static-first rendering, lean bundles, and sub-second mobile load discipline.</p>
+        </div>
+        <div class="tc-hero-stat">
+          <span>03 · AUTONOMY</span>
+          <strong>100% Ownership</strong>
+          <p>Zero proprietary wrappers — your code, databases, and cloud stay under your control.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02. Concept 08 0-Box Hairline Technology Stack Matrix with Original Logos -->
+  <section class="tc-sec tc-sec--paper" id="stack-matrix">
+    <div class="wrap">
+      <div class="tc-sec-head reveal">
+        <div>
+          <span class="label">TECHNOLOGY CAPABILITIES</span>
+          <h2>We pick the stack your product needs — not trends.</h2>
+        </div>
+        <span class="tc-sec-meta">FRONTEND · BACKEND · MOBILE · CLOUD</span>
+      </div>
+
+      <TechStackMatrix client:idle />
+    </div>
+  </section>
+
+  <!-- 03. Stack Selection Approach & QA Tooling (Graphite #3B3E46 + BG 16 Drafting Bracket) -->
+  <section class="tc-dark-sec" id="selection-and-qa">
+    <div class="tc-dark-bg" aria-hidden="true">
+      <span class="tc-dark-bracket" />
+    </div>
+
+    <div class="wrap tc-dark-in">
+      <div class="tc-dark-head reveal">
+        <div>
+          <span class="label">SELECTION &amp; QUALITY STANDARDS</span>
+          <h2>How we pick a stack — and verify every release.</h2>
+        </div>
+        <p>
+          Right-sized architecture matched with automated static safety, structured code review, and cross-viewport QA before any deployment.
+        </p>
+      </div>
+
+      <div class="tc-dark-split">
+        <div class="tc-dark-col reveal" style="--dl:0.05s">
+          <span class="tc-dark-col-kicker">TECHNOLOGY SELECTION APPROACH</span>
+          <div class="tc-criteria-list">
+            {SELECTION_CRITERIA.map((item) => (
+              <div class="tc-criteria-row">
+                <span class="tc-criteria-num" style={`color:${item.accent}`}>{item.num}</span>
+                <div>
+                  <h3>{item.title}</h3>
+                  <p>{item.copy}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div class="tc-dark-col reveal" style="--dl:0.12s">
+          <span class="tc-dark-col-kicker">DEVELOPMENT TOOLS &amp; QUALITY ASSURANCE</span>
+          <div class="tc-qa-list">
+            {QA_TOOLING.map((tool) => (
+              <div class="tc-qa-row">
+                <span class="tc-qa-ico" style={`background:${tool.bg}`} aria-hidden="true">
+                  <TechLogoSvg id={tool.id} />
+                </span>
+                <div>
+                  <div class="tc-qa-top">
+                    <h3>{tool.title}</h3>
+                    <span>{tool.role}</span>
+                  </div>
+                  <p>{tool.copy}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04. Compact Closing CTA (Paper + BG 12 Dual-Pastel Corner Wedges) -->
+  <section class="tc-close">
+    <div class="tc-close-wedges" aria-hidden="true">
+      <span class="tc-close-w1" />
+      <span class="tc-close-w2" />
+    </div>
+
+    <div class="wrap tc-close-in">
+      <div class="tc-close-grid reveal">
+        <div>
+          <span class="label">ARCHITECTURE SCOPING</span>
+          <h2>Unsure which stack fits your product or rebuild?</h2>
+        </div>
+
+        <div class="tc-close-right">
+          <p>
+            Share your requirements or current codebase constraints — our engineering lead will recommend a clean, maintainable technical path.
+          </p>
+          <div class="tc-close-actions">
+            <a class="btn btn-dark" href="/company/contact-us/">
+              Book Technical Scoping <span class="arr" aria-hidden="true">→</span>
+            </a>
+            <a class="tc-close-link" href="/services/">
+              Explore Services <span class="arr" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { initCompanyScrollEffects } from '../../scripts/companyScroll';
+  initCompanyScrollEffects();
+</script>
