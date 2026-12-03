@@ -6,11 +6,16 @@ import { SITE } from '../config/site';
 import HeaderNavMenus from './HeaderNavMenus';
 import MobileMenu from './MobileMenu';
 
+export interface Props {
+  darkHero?: boolean;
+}
+
+const { darkHero = false } = Astro.props;
 const currentPath = Astro.url.pathname;
 const isContactPage = currentPath === '/company/contact-us' || currentPath === '/company/contact-us/';
 ---
 
-<header class="site-header" id="siteHeader">
+<header class={`site-header${darkHero ? ' is-dark-hero' : ''}`} id="siteHeader">
   <div class="wrap nav">
     <a class="brand" href="/" aria-label={`${SITE.name}, home`}>
       <Image
@@ -70,7 +75,7 @@ const isContactPage = currentPath === '/company/contact-us' || currentPath === '
     const updateHeader = () => {
       const y = window.scrollY;
       header.classList.toggle('is-stuck', y > 30);
-      const svcOpen = megaOpen || (document.getElementById('svcMenu')?.classList.contains('open') ?? false);
+      const svcOpen = megaOpen || Boolean(document.querySelector('.nav-menus.open'));
       const keepVisible =
         y <= 200 ||
         svcOpen ||

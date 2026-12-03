@@ -1,0 +1,361 @@
+---
+import { ClipboardList, CodeXml, Compass, PenTool, Rocket, ShieldCheck } from '@lucide/astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/about-us.css';
+import '../../styles/company-editorial.css';
+
+const phases = [
+  {
+    id: 'phase-01',
+    num: '01',
+    icon: Compass,
+    bg: '#FFC266',
+    sub: 'Understand the requirement',
+    title: 'Discovery',
+    summary: 'We align on your business objectives, target users, operational challenges, and core product expectations before scoping.',
+    bullets: [
+      'Initial consultation',
+      'Business & requirement alignment',
+      'Project goals & constraints',
+      'Early technical feasibility check',
+    ],
+    outcome: 'A clear, shared understanding of what needs to be built.',
+  },
+  {
+    id: 'phase-02',
+    num: '02',
+    icon: ClipboardList,
+    bg: '#86D2FB',
+    sub: 'Define the right direction',
+    title: 'Planning & Scope',
+    summary: 'We translate requirements into a structured build scope with clear feature priorities, technical choices, and realistic milestones.',
+    bullets: [
+      'Feature & workflow planning',
+      'Structured scope definition',
+      'Stack & integration selection',
+      'Timeline & milestone roadmap',
+    ],
+    outcome: 'An agreed engineering scope and transparent delivery roadmap.',
+  },
+  {
+    id: 'phase-03',
+    num: '03',
+    icon: PenTool,
+    bg: '#A9A7F5',
+    sub: 'Shape the product before build',
+    title: 'Design & Architecture',
+    summary: 'We establish information structure, user journeys, UI direction, and database/system boundaries before writing production code.',
+    bullets: [
+      'Information architecture',
+      'Wireframes & UI system design',
+      'Critical user flow mapping',
+      'Database & API architecture',
+    ],
+    outcome: 'A validated product experience paired with a technical blueprint.',
+  },
+  {
+    id: 'phase-04',
+    num: '04',
+    icon: CodeXml,
+    bg: '#9EE3C7',
+    sub: 'Turn the plan into working software',
+    title: 'Development',
+    summary: 'Our engineers build in structured weekly stages with clean repositories, connected data layers, and visible staging progress.',
+    bullets: [
+      'Frontend & backend engineering',
+      'Database & API implementation',
+      'Milestone feature builds',
+      'Weekly staging progress reviews',
+    ],
+    outcome: 'A working, integrated product ready for structured validation.',
+  },
+  {
+    id: 'phase-05',
+    num: '05',
+    icon: ShieldCheck,
+    bg: '#E9B1F6',
+    sub: 'Validate before production',
+    title: 'Testing & Quality Assurance',
+    summary: 'We verify every workflow end-to-end across desktop, mobile browsers, edge cases, speed metrics, and security hygiene.',
+    bullets: [
+      'End-to-end functional testing',
+      'Desktop & 375px mobile checks',
+      'Edge-case bug resolution',
+      'Performance & security verification',
+    ],
+    outcome: 'A thoroughly verified product prepared cleanly for live cutover.',
+  },
+  {
+    id: 'phase-06',
+    num: '06',
+    icon: Rocket,
+    bg: '#FFEBCB',
+    sub: 'Take the product live',
+    title: 'Launch & Support',
+    summary: 'Once approved, we configure production hosting, deploy smoothly, hand over agreed repositories, and support post-launch growth.',
+    bullets: [
+      'Production deployment & DNS',
+      'Final live smoke verification',
+      'Source code & docs handover',
+      'Post-launch support & iteration',
+    ],
+    outcome: 'A live digital product ready for daily business operations.',
+  },
+];
+
+const collaborationPillars = [
+  {
+    num: '01',
+    color: '#FFC266',
+    title: 'Agreed Milestones',
+    copy: 'Every build moves through defined checkpoints so scope, priorities, and delivery dates stay clear from kickoff to launch.',
+  },
+  {
+    num: '02',
+    color: '#86D2FB',
+    title: 'Weekly Staging Visibility',
+    copy: 'You review clickable staging builds throughout development — never waiting until launch week to see real progress.',
+  },
+  {
+    num: '03',
+    color: '#9EE3C7',
+    title: 'Aligned Decisions & Handover',
+    copy: 'Direct engineering conversations keep trade-offs clear, ending with documented source code and smooth team handover.',
+  },
+];
+---
+
+<BaseLayout
+  title="Our Process — From Discovery to Launch | DIGITELIXX"
+  description="See how Digitelixx moves projects from initial discovery, planning, and UI architecture to weekly sprint builds, QA validation, and production launch."
+  canonicalPath="/company/our-process/"
+>
+  <!-- 01. Compact Editorial Hero (BG 15 Kinetic Pastel Louver Slats + 6-Stage Rule & Stepped Split) -->
+  <section class="pr-hero">
+    <div class="pr-hero-bg" aria-hidden="true">
+      <span class="pr-louver pr-louver-1" />
+      <span class="pr-louver pr-louver-2" />
+      <span class="pr-louver pr-louver-3" />
+      <span class="pr-louver pr-louver-4" />
+      <span class="pr-louver pr-louver-5" />
+    </div>
+
+    <div class="wrap pr-hero-in">
+      <div class="pr-hero-meta rise" style="--i:0">
+        <nav class="ab-crumb" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="/company/">Company</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Our Process</span>
+        </nav>
+        <span class="label">HOW WE DELIVER · OUR PROCESS</span>
+      </div>
+
+      <div class="pr-hero-head">
+        <div class="pr-phase-rule" aria-hidden="true">
+          <span style="--s:0;background:#FFC266" />
+          <span style="--s:1;background:#86D2FB" />
+          <span style="--s:2;background:#A9A7F5" />
+          <span style="--s:3;background:#9EE3C7" />
+          <span style="--s:4;background:#E9B1F6" />
+          <span style="--s:5;background:#FFEBCB" />
+        </div>
+        <h1 class="rise" style="--i:1">From first conversation to a product ready for launch.</h1>
+      </div>
+
+      <div class="pr-hero-foot">
+        <div class="pr-hero-lead rise" style="--i:2">
+          <p class="pr-hero-sub">
+            Successful software needs more than code — it relies on clear scoping, structured planning, consistent execution, and thorough validation.
+          </p>
+          <a class="btn btn-dark" href="/company/contact-us/">
+            Have a Project in Mind? Let&apos;s Talk <span class="arr" aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <div class="pr-hero-stats rise" style="--i:3" aria-label="Delivery workflow highlights">
+          <div class="pr-stat">
+            <span class="pr-stat-num">01 · LIFECYCLE</span>
+            <strong>6 Clear Stages</strong>
+            <p>Structured progression from initial discovery to post-launch support.</p>
+          </div>
+          <div class="pr-stat">
+            <span class="pr-stat-num">02 · VISIBILITY</span>
+            <strong>Weekly Reviews</strong>
+            <p>Clickable staging checkpoints keep every requirement aligned in real time.</p>
+          </div>
+          <div class="pr-stat">
+            <span class="pr-stat-num">03 · HANDOVER</span>
+            <strong>Validated Launch</strong>
+            <p>Cross-device QA, production deployment, and clean source handover.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02. At-a-Glance 6-Phase Roadmap (Canvas Alternating Band · Connected Flow + Jump Links) -->
+  <section class="ab-sec ab-sec--canvas" id="roadmap-overview">
+    <div class="wrap">
+      <div class="sec-head ab-head reveal">
+        <div>
+          <span class="label">DELIVERY ROADMAP</span>
+          <h2>Six structured stages, zero guesswork.</h2>
+        </div>
+        <p class="ab-head-sub">
+          Jump into any phase below to see the concrete steps and sign-off outcome at each milestone.
+        </p>
+      </div>
+
+      <div class="ab-proc-grid">
+        {phases.map((phase, idx) => (
+          <a
+            class="ab-proc-step co-step-link reveal"
+            href={`#${phase.id}`}
+            style={`--dl:${((idx % 3) * 0.09 + Math.floor(idx / 3) * 0.08).toFixed(2)}s`}
+          >
+            <div class="ab-proc-top">
+              <span class="ab-proc-node" style={`background:${phase.bg}`}>{phase.num}</span>
+              <span class="ab-proc-line" aria-hidden="true" />
+            </div>
+            <h3>
+              {phase.title} <span class="arr" aria-hidden="true">↓</span>
+            </h3>
+            <p>{phase.sub}.</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 03. Stage-by-Stage Delivery Breakdown (Concept 03 Dark Graphite Sticky Split + BG 06 Facets) -->
+  <section class="ab-sec ab-sec--dark ab-build-sec" id="delivery-stages" data-sticky-section>
+    <div class="ab-build-bg" aria-hidden="true">
+      <span class="ab-build-rule ab-build-rule-1" />
+      <span class="ab-build-rule ab-build-rule-2" />
+      <span class="ab-build-shard" />
+    </div>
+
+    <div class="wrap">
+      <div class="ab-build-grid">
+        <div class="ab-build-sticky reveal">
+          <span class="label">INSIDE EACH PHASE</span>
+          <h2>Clear deliverables at every milestone.</h2>
+          <p>
+            Every stage produces tangible artifacts — from architecture blueprints to tested staging builds — before moving to the next gate.
+          </p>
+          <a class="ab-pastel-btn" href="/company/our-approach/">
+            Read Our Approach <span class="arr" aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <div class="ab-build-list">
+          {phases.map((phase, idx) => {
+            const Icon = phase.icon;
+            return (
+              <article
+                id={phase.id}
+                class={`ab-build-row co-phase-row reveal${idx === 0 ? ' is-active' : ''}`}
+                data-build-row={idx}
+                style="--dl:0.05s"
+              >
+                <span class="ab-build-ico" style={`background:${phase.bg}`} aria-hidden="true">
+                  <Icon size={18} stroke-width={1.8} />
+                </span>
+                <div class="ab-build-copy">
+                  <div class="co-phase-meta">
+                    <span class="co-build-kicker">PHASE {phase.num}</span>
+                    <span class="co-phase-sub">{phase.sub}</span>
+                  </div>
+                  <h3>{phase.title}</h3>
+                  <p>{phase.summary}</p>
+
+                  <ul class="co-phase-bullets" aria-label={`What happens in ${phase.title}`}>
+                    {phase.bullets.map((bullet) => (
+                      <li>
+                        <span class="dot" aria-hidden="true">→</span>
+                        <span>{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <p class="co-phase-outcome">
+                    <strong>Outcome</strong>
+                    <span>{phase.outcome}</span>
+                  </p>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04. Collaborative Way of Working (Concept 02 3-Column Strip + BG 05 Facets on Paper) -->
+  <section class="ab-sec ab-sec--paper ab-phil-sec" id="collaboration" data-parallax-facets>
+    <div class="ab-facets" aria-hidden="true">
+      <span class="ab-facet ab-facet-1" />
+      <span class="ab-facet ab-facet-2" />
+    </div>
+
+    <div class="wrap ab-phil-in">
+      <div class="sec-head ab-head reveal">
+        <div>
+          <span class="label">A COLLABORATIVE WAY OF WORKING</span>
+          <h2>You stay connected throughout the journey.</h2>
+        </div>
+        <p class="ab-head-sub">
+          Clients deserve visibility into how their product takes shape — not just a handover link at launch day.
+        </p>
+      </div>
+
+      <div class="ab-phil-grid">
+        {collaborationPillars.map((item, idx) => (
+          <article class="ab-phil-col reveal" style={`--dl:${(idx * 0.1).toFixed(2)}s`}>
+            <div class="ab-phil-swatch">
+              <span class="ab-phil-shape" style={`background:${item.color}`} aria-hidden="true" />
+              <span>{item.num}</span>
+            </div>
+            <div>
+              <h3>{item.title}</h3>
+              <p>{item.copy}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 05. Compact Closing CTA (Clean Chalk Canvas Band with Orange Top Signal Rule) -->
+  <section class="ab-close pr-close">
+    <div class="wrap">
+      <div class="ab-close-grid reveal">
+        <div>
+          <span class="label" style="display:block;margin-bottom:8px;">NEXT STEPS</span>
+          <h2>Have a project in mind? Let&apos;s talk.</h2>
+        </div>
+
+        <div class="ab-close-right">
+          <p>
+            Share your requirements and timeline — we will help map the discovery scope, technical direction, and practical next milestones.
+          </p>
+          <div class="ab-close-actions">
+            <a class="btn btn-dark" href="/company/contact-us/">
+              Start a Conversation <span class="arr" aria-hidden="true">→</span>
+            </a>
+            <a class="ab-close-sec-link" href="/company/our-approach/">
+              Explore Our Approach <span class="arr" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { initCompanyScrollEffects } from '../../scripts/companyScroll';
+  initCompanyScrollEffects();
+</script>

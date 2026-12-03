@@ -9,7 +9,12 @@ export default defineConfig({
   site: siteUrl,
   output: 'static',
   trailingSlash: 'always',
-  integrations: [react(), sitemap()],
+  integrations: [
+    react(),
+    sitemap({
+      filter: (page) => !page.includes('/ui-kit'),
+    }),
+  ],
   vite: {
     plugins: [tailwindcss()],
   },

@@ -1,0 +1,658 @@
+/* Dedicated styles for /company/about-us/ — strictly 0-Box Swiss Editorial Architecture */
+
+/* ---------- 01. Compact Editorial Hero (BG 11 45° Drafting Hatch + Orange Vertical Signal Bar) ---------- */
+.ab-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(92px, 11vh, 122px) 0 clamp(38px, 4.5vw, 56px);
+  background: var(--paper);
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+}
+.ab-hero-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+.ab-hatch-block {
+  position: absolute;
+  right: 0;
+  top: -48px;
+  bottom: -48px;
+  width: 44%;
+  clip-path: polygon(18% 0, 100% 0, 100% 100%, 0 100%);
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(23, 24, 28, 0.042) 0 1px,
+    transparent 1px 12px
+  );
+  transform: translate3d(0, var(--ab-hero-shift, 0px), 0);
+  will-change: transform;
+}
+.ab-hatch-bar {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 5px;
+  background: var(--orange);
+  transform-origin: top;
+  transform: scaleY(0);
+  animation: abBarIn 0.85s var(--ease) 0.15s forwards;
+}
+@keyframes abBarIn {
+  to { transform: scaleY(1); }
+}
+.ab-hero-in { position: relative; z-index: 1; }
+.ab-crumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: clamp(18px, 2.2vw, 26px);
+  font: 500 12px/1.2 var(--font-body);
+  color: var(--muted);
+}
+.ab-crumb a:hover { color: var(--ink); }
+.ab-crumb span[aria-current="page"] { color: var(--ink); font-weight: 600; }
+
+.ab-hero-top {
+  display: grid;
+  gap: 14px;
+  max-width: min(1060px, 100%);
+  padding-bottom: clamp(28px, 3.6vw, 42px);
+}
+.ab-hero-top h1 {
+  font-size: clamp(29px, 3.45vw, 50px);
+  line-height: 1.06;
+  letter-spacing: -0.04em;
+  max-width: 29ch;
+  color: var(--ink);
+}
+.ab-hero-sub {
+  max-width: 56ch;
+  font-size: clamp(15px, 1.2vw, 17px);
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+.ab-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 20px;
+  padding-top: 4px;
+}
+
+.ab-hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+}
+.ab-stat {
+  padding: clamp(20px, 2.4vw, 28px) clamp(16px, 2.4vw, 32px) 4px 0;
+  display: grid;
+  gap: 6px;
+  align-content: start;
+}
+.ab-stat + .ab-stat {
+  padding-left: clamp(16px, 2.4vw, 32px);
+  border-left: 1px solid var(--line);
+}
+.ab-stat-kicker {
+  font: 600 10px/1 var(--font-body);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.ab-stat strong {
+  font: 300 clamp(24px, 2.5vw, 34px)/1.08 var(--font-head);
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+.ab-stat p {
+  font-size: 13px;
+  line-height: 1.48;
+  color: var(--muted);
+  max-width: 30ch;
+}
+
+/* ---------- Shared Section Surface & Display Typography ---------- */
+.ab-sec { padding: clamp(64px, 8vw, 112px) 0; border-bottom: 1px solid var(--line); }
+.ab-sec h2,
+.ab-close h2 {
+  font: 300 clamp(32px, 4vw, 56px)/1.06 var(--font-head);
+  letter-spacing: -0.035em;
+  color: var(--ink);
+}
+.ab-sec--dark h2 { color: #fff; }
+.ab-sec--paper { background: var(--paper); }
+.ab-sec--canvas { background: var(--bg); }
+.ab-sec--dark { background: var(--surface-dark); color: #fff; border-bottom-color: rgba(255, 255, 255, 0.14); }
+.ab-head { margin-bottom: clamp(32px, 4vw, 52px); }
+.ab-head-sub {
+  max-width: 44ch;
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+/* ---------- 02. Company Introduction (Clean Asymmetric Split on Canvas) ---------- */
+.ab-intro-sec {
+  background: var(--bg);
+}
+.ab-intro-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(28px, 4.5vw, 72px);
+  align-items: start;
+}
+.ab-intro-left { display: grid; gap: 16px; }
+.ab-intro-left h2 { max-width: 14ch; }
+.ab-intro-lead {
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--ink-2);
+  max-width: 38ch;
+}
+.ab-intro-prose {
+  border-left: 1px solid var(--line);
+  padding-left: clamp(24px, 3.6vw, 48px);
+  display: grid;
+  gap: 20px;
+}
+.ab-intro-prose p {
+  font-size: clamp(15.5px, 1.25vw, 17px);
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+.ab-intro-prose p.is-closing {
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  font: 400 clamp(19px, 1.65vw, 24px)/1.3 var(--font-head);
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+/* ---------- 03. What We Do (Concept 16 2x3 Directory) ---------- */
+.ab-cap-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--ink);
+}
+.ab-cap-item {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  gap: 14px;
+  padding: clamp(22px, 2.8vw, 32px) clamp(18px, 2.8vw, 34px) clamp(22px, 2.8vw, 32px) 0;
+  border-bottom: 1px solid var(--line);
+  transition: border-color .22s, padding-left .22s var(--ease);
+}
+.ab-cap-item.reveal {
+  transition: opacity .9s var(--ease), transform .9s var(--ease), border-color .22s, padding-left .22s var(--ease);
+}
+.ab-cap-item.reveal:hover { transition-delay: 0s; }
+.ab-cap-item:nth-child(even) {
+  padding-left: clamp(20px, 3vw, 38px);
+  padding-right: 0;
+  border-left: 1px solid var(--line);
+}
+.ab-cap-item:hover { border-bottom-color: var(--ink); padding-left: 6px; }
+.ab-cap-item:nth-child(even):hover { padding-left: calc(clamp(20px, 3vw, 38px) + 6px); }
+.ab-cap-num {
+  font: 600 11.5px/1.3 var(--font-body);
+  letter-spacing: 0.1em;
+  color: var(--orange);
+  padding-top: 3px;
+}
+.ab-cap-item h3 {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 500 18px/1.25 var(--font-head);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+.ab-cap-item h3 .arr { color: var(--muted); transition: transform .22s var(--ease), color .2s; }
+.ab-cap-item:hover h3 .arr { color: var(--orange); transform: translateX(4px); }
+.ab-cap-item p { font-size: 14.5px; line-height: 1.55; color: var(--ink-2); max-width: 44ch; }
+
+/* ---------- 04. Our Philosophy (Concept 02 3-Column Strip + BG 05 Facets on Canvas) ---------- */
+.ab-phil-sec {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg);
+}
+.ab-sec--paper.ab-phil-sec {
+  background: var(--paper);
+}
+.ab-facets {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 60%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 60%, transparent 100%);
+}
+.ab-facet {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  clip-path: polygon(0 12%, 100% 0, 100% 100%, 0 100%);
+}
+.ab-facet-1 {
+  right: 20%;
+  width: 24%;
+  top: -36px;
+  bottom: -36px;
+  background: rgba(255, 255, 255, 0.56);
+  transform: translate3d(0, var(--ab-facet-1-shift, 0px), 0);
+  will-change: transform;
+}
+.ab-sec--paper .ab-facet-1 {
+  background: rgba(238, 240, 244, 0.78);
+}
+.ab-facet-2 {
+  right: 6%;
+  width: 18%;
+  top: 10%;
+  bottom: -36px;
+  background: rgba(234, 243, 252, 0.72);
+  transform: translate3d(0, var(--ab-facet-2-shift, 0px), 0);
+  will-change: transform;
+}
+.ab-sec--paper .ab-facet-2 {
+  background: rgba(234, 243, 252, 0.62);
+}
+.ab-phil-in { position: relative; z-index: 1; }
+.ab-phil-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+}
+.ab-phil-col {
+  padding: clamp(26px, 3.2vw, 42px) clamp(18px, 2.5vw, 32px) 10px 0;
+  display: grid;
+  gap: 28px;
+  align-content: start;
+}
+.ab-phil-col + .ab-phil-col {
+  padding-left: clamp(18px, 2.5vw, 32px);
+  border-left: 1px solid var(--line);
+}
+.ab-phil-swatch {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font: 500 12px/1 var(--font-body);
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+.ab-phil-shape {
+  width: 34px;
+  height: 34px;
+  clip-path: polygon(0 18%, 100% 0, 100% 82%, 0 100%);
+  transition: transform 0.5s var(--ease);
+}
+.ab-phil-col:hover .ab-phil-shape {
+  transform: translateY(-5px) rotate(-3deg);
+}
+.ab-phil-col h3 {
+  font: 400 clamp(22px, 2.1vw, 28px)/1.15 var(--font-head);
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+.ab-phil-col p { font-size: 14.5px; line-height: 1.58; color: var(--ink-2); }
+
+/* ---------- 05. How We Work (6-Step Connected Timeline) ---------- */
+.ab-proc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(26px, 3.4vw, 44px) clamp(20px, 3vw, 40px);
+  border-top: 1px solid var(--line);
+  padding-top: clamp(28px, 3.4vw, 42px);
+}
+.ab-proc-step { display: grid; gap: 14px; align-content: start; }
+.ab-proc-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.ab-proc-node {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex: none;
+  font: 600 13px/1 var(--font-head);
+  color: var(--ink);
+  border: 1px solid rgba(23, 24, 28, 0.16);
+  transition: transform 0.35s var(--ease), border-color 0.25s;
+}
+.ab-proc-step:hover .ab-proc-node {
+  transform: translateY(-3px) scale(1.06);
+  border-color: var(--ink);
+}
+.ab-proc-line {
+  flex: 1 1 auto;
+  height: 1px;
+  background: var(--line);
+}
+.js .ab-proc-line {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.7s var(--ease);
+  transition-delay: calc(var(--dl, 0s) + 0.2s);
+}
+.js .ab-proc-step.in .ab-proc-line {
+  transform: scaleX(1);
+}
+.ab-proc-step h3 {
+  font: 500 19px/1.2 var(--font-head);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.ab-proc-step p { font-size: 14.5px; line-height: 1.55; color: var(--ink-2); max-width: 34ch; }
+
+/* ---------- 06. What We Build (Concept 03 Dark Graphite Sticky + BG 06 Ruled Facets) ---------- */
+.ab-build-sec {
+  position: relative;
+  overflow-x: clip;
+}
+.ab-build-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+.ab-build-rule {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.06);
+}
+.ab-build-rule-1 { right: 36%; }
+.ab-build-rule-2 { right: 16%; }
+.ab-build-shard {
+  position: absolute;
+  right: 16%;
+  top: 2%;
+  width: 20%;
+  height: 96%;
+  clip-path: polygon(0 14%, 100% 0, 100% 86%, 0 100%);
+  background: rgba(255, 255, 255, 0.03);
+  transform: translate3d(0, var(--ab-shard-shift, 0px), 0);
+  will-change: transform;
+}
+.ab-build-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(260px, 0.82fr) minmax(0, 1.18fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+.ab-build-sticky {
+  position: sticky;
+  top: clamp(110px, 16vh, 150px);
+  display: grid;
+  gap: 18px;
+  justify-items: start;
+}
+.ab-build-sticky .label { color: rgba(255, 255, 255, 0.56); }
+.ab-build-sticky h2 { color: #fff; max-width: 15ch; }
+.ab-build-sticky p {
+  font-size: 15.5px;
+  line-height: 1.58;
+  color: rgba(255, 255, 255, 0.72);
+  max-width: 36ch;
+}
+.ab-pastel-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 22px;
+  background: var(--c-yellow);
+  color: var(--ink);
+  border-radius: 2px;
+  font: 500 13px/1 var(--font-body);
+  transition: background .2s, transform .2s;
+}
+.ab-pastel-btn .arr { transition: transform 0.25s var(--ease); }
+.ab-pastel-btn:hover { background: #fff; transform: translateY(-1px); }
+.ab-pastel-btn:hover .arr { transform: translateX(4px); }
+
+.ab-build-list { border-top: 1px solid rgba(255, 255, 255, 0.14); }
+.ab-build-row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 16px 24px;
+  padding: clamp(28px, 3.6vw, 44px) 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  align-items: start;
+  transition: border-color 0.35s var(--ease);
+}
+.ab-build-row.reveal {
+  transition: opacity .9s var(--ease), transform .9s var(--ease), border-color 0.35s var(--ease);
+}
+.ab-build-row.reveal:hover { transition-delay: 0s; }
+.ab-build-row:hover,
+.ab-build-row.is-active {
+  border-bottom-color: rgba(255, 194, 102, 0.45);
+}
+.ab-build-ico {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  clip-path: polygon(0 14%, 100% 0, 100% 86%, 0 100%);
+  color: var(--ink);
+  transition: transform 0.5s var(--ease);
+}
+.ab-build-row:hover .ab-build-ico,
+.ab-build-row.is-active .ab-build-ico {
+  transform: translateY(-4px) rotate(-3deg);
+}
+.ab-build-copy { display: grid; gap: 8px; }
+.ab-build-copy h3 {
+  font: 500 20px/1.2 var(--font-head);
+  letter-spacing: -0.02em;
+  color: #fff;
+  transition: color 0.25s;
+}
+.ab-build-row.is-active .ab-build-copy h3,
+.ab-build-row:hover .ab-build-copy h3 {
+  color: var(--c-yellow);
+}
+.ab-build-copy p { font-size: 14.5px; line-height: 1.55; color: rgba(255, 255, 255, 0.68); max-width: 50ch; }
+.ab-build-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  justify-self: start;
+  margin-top: 4px;
+  font: 500 11.5px/1.2 var(--font-body);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--c-yellow);
+  border-bottom: 1px solid rgba(255, 194, 102, 0.36);
+  padding-bottom: 3px;
+  transition: color .2s, border-color .2s;
+}
+.ab-build-link .arr { transition: transform 0.25s var(--ease); }
+.ab-build-link:hover { color: #fff; border-color: #fff; }
+.ab-build-link:hover .arr { transform: translateX(4px); }
+
+/* ---------- 07. Working Principles (2x2 Ledger + BG 08 Ticks) ---------- */
+.ab-prin-sec {
+  position: relative;
+  overflow: hidden;
+  background: var(--paper);
+}
+.ab-prin-dots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: radial-gradient(rgba(23, 24, 28, 0.14) 1px, transparent 1px);
+  background-size: 22px 22px;
+  -webkit-mask-image: linear-gradient(235deg, #000 10%, transparent 56%);
+  mask-image: linear-gradient(235deg, #000 10%, transparent 56%);
+}
+.ab-prin-in { position: relative; z-index: 1; }
+.ab-prin-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--ink);
+}
+.ab-prin-cell {
+  padding: clamp(24px, 3vw, 36px) clamp(18px, 3vw, 38px) clamp(24px, 3vw, 36px) 0;
+  border-bottom: 1px solid var(--line);
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  transition: border-color 0.25s;
+}
+.ab-prin-cell.reveal {
+  transition: opacity .9s var(--ease), transform .9s var(--ease), border-color 0.25s;
+}
+.ab-prin-cell.reveal:hover { transition-delay: 0s; }
+.ab-prin-cell:hover { border-bottom-color: var(--ink); }
+.ab-prin-cell .mega-dot { transition: transform 0.35s var(--ease); }
+.ab-prin-cell:hover .mega-dot { transform: scale(1.25); }
+.ab-prin-cell:nth-child(even) {
+  padding-left: clamp(20px, 3vw, 38px);
+  padding-right: 0;
+  border-left: 1px solid var(--line);
+}
+.ab-prin-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 600 10.5px/1 var(--font-body);
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+.ab-prin-cell h3 {
+  font: 400 clamp(21px, 2vw, 26px)/1.18 var(--font-head);
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+.ab-prin-cell p { font-size: 14.5px; line-height: 1.58; color: var(--ink-2); max-width: 44ch; }
+
+/* ---------- 08. Closing CTA (BG 07 Warm-to-Cool Pastel Horizon) ---------- */
+.ab-close {
+  padding: clamp(32px, 3.8vw, 50px) 0;
+  background: linear-gradient(108deg, #FFE2B5 0%, #EFE9FF 54%, #FFFFFF 100%);
+  border-bottom: 1px solid var(--line);
+}
+.ab-close-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(240px, 0.85fr);
+  gap: clamp(20px, 4vw, 56px);
+  align-items: center;
+}
+.ab-close h2 {
+  font-size: clamp(26px, 2.65vw, 38px);
+  max-width: 24ch;
+}
+.ab-close-right { display: grid; gap: 14px; }
+.ab-close-right p { font-size: 14.5px; line-height: 1.5; color: var(--ink-2); max-width: 48ch; }
+.ab-close-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
+.ab-close-sec-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 500 12px/1.2 var(--font-body);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink);
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 4px;
+  transition: color .2s, border-color .2s;
+}
+.ab-close-sec-link .arr { transition: transform 0.25s var(--ease); }
+.ab-close-sec-link:hover { color: var(--orange); border-color: var(--orange); }
+.ab-close-sec-link:hover .arr { transform: translateX(4px); }
+
+/* ---------- Responsive (Tablet & Mobile <= 1080px / 720px) ---------- */
+@media (max-width: 1080px) {
+  .ab-intro-grid,
+  .ab-build-grid,
+  .ab-close-grid {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+  .ab-intro-prose {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    padding-left: 0;
+    padding-top: 24px;
+  }
+  .ab-build-sticky { position: static; }
+  .ab-phil-grid,
+  .ab-proc-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ab-phil-col + .ab-phil-col:nth-child(3) {
+    border-left: 0;
+    padding-left: 0;
+    border-top: 1px solid var(--line);
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 720px) {
+  .ab-hero { padding-top: 86px; }
+  .ab-hatch-block { top: 0; width: 58%; height: 42%; bottom: auto; }
+  .ab-hero-stats,
+  .ab-cap-grid,
+  .ab-phil-grid,
+  .ab-proc-grid,
+  .ab-prin-grid {
+    grid-template-columns: 1fr;
+  }
+  .ab-stat + .ab-stat {
+    border-left: 0;
+    padding-left: 0;
+    border-top: 1px solid var(--line);
+    margin-top: 14px;
+    padding-top: 18px;
+  }
+  .ab-cap-item:nth-child(even),
+  .ab-prin-cell:nth-child(even) {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .ab-cap-item:nth-child(even):hover { padding-left: 6px; }
+  .ab-phil-col + .ab-phil-col {
+    border-left: 0;
+    padding-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .ab-close { background: linear-gradient(180deg, #FFE2B5 0%, #EFE9FF 55%, #FFFFFF 100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ab-hatch-bar {
+    transform: none;
+    animation: none;
+  }
+  .js .ab-proc-line {
+    transform: none;
+    transition: none;
+  }
+  .ab-hatch-block,
+  .ab-facet-1,
+  .ab-facet-2,
+  .ab-build-shard {
+    transform: none !important;
+    will-change: auto;
+  }
+}

@@ -5,7 +5,13 @@ import PageShell from '../components/PageShell.astro';
 import { hrefForSlug, SITEMAP_PAGES, type SitemapPage } from '../data/sitemap';
 
 export const getStaticPaths: GetStaticPaths = () => {
-  return SITEMAP_PAGES.filter((page) => page.slug !== 'company/contact-us').map((page) => ({
+  const dedicatedPages = new Set([
+    'company/contact-us',
+    'company/about-us',
+    'company/our-approach',
+    'company/our-process',
+  ]);
+  return SITEMAP_PAGES.filter((page) => !dedicatedPages.has(page.slug)).map((page) => ({
     params: { slug: page.slug },
     props: { page },
   }));

@@ -115,3 +115,27 @@ Every section, page, and form added to Digitelixx **must look authored by the sa
 | `<= 1080px` | **Tablet / Small Laptop** | Hide desktop `.primary` & `.nav > .btn`; show `.burger` & fullscreen `.mobile-menu`; stack `.contact-grid`, `.f-top`, and 2-col splits (`1fr`) |
 | `<= 820px` | **Small Tablet / Large Mobile** | Stack `.sec-head` vertically (`head-aside` left-aligned); `.cases` collapses to `1fr`; `.acc-copy` uses `min-height` (no text clipping) with `--go-w: 76px`; `.statement` resets `margin-left: 0` |
 | `<= 720px` | **Mobile Portrait (`375px`+)** | `.logos` / Clients grid collapses to `2` columns (`repeat(2, 1fr)`) with clean inner hairlines; footer columns stack cleanly (`1fr 1fr` + full-width address); `.hero-inner` tightens top padding (`150px`) |
+
+---
+
+## 6. Motion, Scroll Reveal & Interactive Polish Standard (All Pages)
+
+Every inner, company, service, solution, industry, and work page **must match the homepage's kinetic craft and scroll smoothness**. Never ship static/flat sections on secondary pages — reuse the existing global motion primitives and follow these five rules:
+
+1. **Above-the-Fold Entrance Stagger (`.rise` + `--i`):**
+   - Stagger hero breadcrumbs/eyebrow (`--i: 0`), `<h1>` (`--i: 1`), hero lead + CTA (`--i: 2`), and hero metrics/strips (`--i: 3`) via `global.css` `.rise` (`translateY(28px)` -> `none`, `1s var(--ease)`).
+   - Edge structural accents (e.g. BG 11's orange vertical signal bar) animate cleanly into place (`scaleY(0 -> 1)`).
+2. **Universal Scroll Reveals (`BaseLayout.astro` `.reveal` + `--dl` Stagger):**
+   - [`BaseLayout.astro`](../src/layouts/BaseLayout.astro) observes every `.reveal` element via `IntersectionObserver` (`threshold: 0.12`, `rootMargin: '0px 0px -6% 0px'`) and applies `.in` (`0.9s var(--ease)` in [`global.css`](../src/styles/global.css)).
+   - Apply `.reveal` to **every section heading (`.sec-head`)**, intro block, grid item, timeline step, sticky list row, ledger cell, and closing CTA band.
+   - Multi-column cards/rows and sequential list items must stagger cleanly with `style="--dl: ..."` (`0.06s–0.10s` step increments, keeping max row delay modest so fast scrolling never feels blocked).
+3. **Scroll-Linked Architectural Depth (GPU `translate3d`):**
+   - Decorative backdrop facets, hatches, and hairline shards should respond gently to scroll progress (`requestAnimationFrame` + `translate3d(0, ..., 0)` with overscan top/bottom offsets so edges never clip).
+   - **Sticky Safety Rule:** Any section with `position: sticky` (like left intro columns beside scrolling feature lists) **must use `overflow-x: clip`** — never `overflow: hidden` — and keep parallax transforms strictly on background layers, never on the sticky parent itself.
+4. **Line Draw-Ins & Scroll-Focused Rows:**
+   - Timeline/process divider rules draw left-to-right (`scaleX(0 -> 1)`) when their parent `.reveal` enters view.
+   - Sticky split-column lists track active viewport position or hover (`.is-active` row hairline accent + subtle icon elevation) so scrolling through multi-item capability bands feels responsive and alive.
+5. **Tactile Hover Micro-Physics & Accessibility:**
+   - Skewed geometric swatches/icons lift and tilt on hover (`translateY(-5px) rotate(-3deg)`, `transition: transform .45s var(--ease)`), matching homepage `.t-shape`.
+   - Step nodes scale gently (`1.06`), directory/ledger hairlines deepen to `var(--ink)` (or `#fff` on dark `#3B3E46`), and directional arrows slide `translateX(4px)`.
+   - **Always honor `prefers-reduced-motion: reduce`**: both CSS rules and any `requestAnimationFrame` scroll listeners must immediately bypass/disable motion when reduced motion is preferred.

@@ -1,0 +1,746 @@
+---
+import { ArrowRight, CodeXml, Database, Layers, Mail, MapPin, ShieldCheck, Smartphone } from '@lucide/astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import UiKitBackgrounds from '../components/uikit/UiKitBackgrounds';
+import UiKitCommercialModules from '../components/uikit/UiKitCommercialModules';
+import UiKitInnerHeroes from '../components/uikit/UiKitInnerHeroes';
+import {
+  ConceptAccordionStage,
+  ConceptCoverageSplit,
+  ConceptFilterPortfolio,
+  ConceptInsightsSection,
+  ConceptStatsBand,
+} from '../components/uikit/UiKitInteractiveConcepts';
+import { SITE } from '../config/site';
+import '../styles/ui-kit.css';
+
+const panes = [
+  { x: '-4%', y: '6%', w: '24%', h: '76%', k: 10, a: '14%', t: 'rgba(255,184,120,.4)', d: '-2s' },
+  { x: '44%', y: '-8%', w: '22%', h: '64%', k: 22, a: '12%', t: 'rgba(255,255,255,.15)', d: '-4s' },
+  { x: '72%', y: '28%', w: '22%', h: '74%', k: 15, a: '16%', t: 'rgba(168,150,255,.4)', d: '-6s' },
+  { x: '88%', y: '-4%', w: '18%', h: '58%', k: 24, a: '12%', t: 'rgba(140,205,255,.4)', d: '-1s' },
+];
+
+const surfaceTokens = [
+  { name: 'Canvas Base', varName: '--bg', hex: '#EEF0F4', note: 'Body canvas, hero mesh base & alternating bands' },
+  { name: 'Paper White', varName: '--paper', hex: '#FFFFFF', note: 'Editorial content bands & crisp hairline sections' },
+  { name: 'Graphite Dark', varName: '--surface-dark', hex: '#3B3E46', note: 'Scrolled header, mega-menus, mobile drawer & footer' },
+  { name: 'Primary Ink', varName: '--ink', hex: '#17181C', note: 'Headings, primary copy & active underline borders' },
+  { name: 'Muted Metadata', varName: '--muted', hex: '#6C707A', note: 'Uppercase kickers, notes & secondary labels' },
+  { name: 'Digitelixx Orange', varName: '--orange', hex: '#FF6215', note: 'Primary accent, CTA hover, active arrow & selection' },
+];
+
+const pastelTokens = [
+  { name: 'Amber Pastel', varName: '--c-yellow', hex: '#FFC266', role: 'Websites & Outcomes' },
+  { name: 'Sky Pastel', varName: '--c-sky', hex: '#86D2FB', role: 'Software & Solutions' },
+  { name: 'Periwinkle Pastel', varName: '--c-peri', hex: '#A9A7F5', role: 'Mobile Apps & Company' },
+  { name: 'Mint Pastel', varName: '--c-mint', hex: '#9EE3C7', role: 'Ecommerce & Industries' },
+  { name: 'Pink Pastel', varName: '--c-pink', hex: '#E9B1F6', role: 'Cloud, APIs & SaaS' },
+];
+
+const stickyCapabilities = [
+  {
+    icon: Layers,
+    bg: '#86D2FB',
+    title: 'Custom Architecture & Discovery',
+    copy: 'Clear 10-day technical roadmaps mapping existing workflows, schema boundaries, and realistic milestones.',
+    link: '/company/our-process/',
+  },
+  {
+    icon: CodeXml,
+    bg: '#FFC266',
+    title: 'Modernization & Platform Rebuilds',
+    copy: 'Replace brittle legacy portals and spreadsheets without interrupting daily sales, bookings, or accounting.',
+    link: '/software-development/',
+  },
+  {
+    icon: Database,
+    bg: '#9EE3C7',
+    title: 'API Connectivity & Data Sync',
+    copy: 'Connect CRM, ERP, payment gateways, and shipping APIs into a single source of verified business data.',
+    link: '/api-development/',
+  },
+  {
+    icon: ShieldCheck,
+    bg: '#A9A7F5',
+    title: 'Speed, Security & Ownership',
+    copy: 'Production codebases authored cleanly with TypeScript, edge caching, role-based security, and full repo handover.',
+    link: '/company/our-approach/',
+  },
+];
+
+const timelineSteps = [
+  { num: '1', bg: '#FFC266', title: 'Discover', copy: 'Workshops, requirements scoping, user journeys, and system architecture alignment.' },
+  { num: '2', bg: '#86D2FB', title: 'Design', copy: '0-box hairline wireframes, interactive UI direction, and mobile layout review.' },
+  { num: '3', bg: '#A9A7F5', title: 'Build', copy: 'Weekly agile sprints with live staging links, typed APIs, and continuous QA.' },
+  { num: '4', bg: '#9EE3C7', title: 'Launch', copy: 'Edge deployment, DNS cutover, Core Web Vitals checks, and clean handover.' },
+  { num: '5', bg: '#E9B1F6', title: 'Support', copy: 'Post-launch monitoring, performance tuning, and ongoing feature sprints.' },
+];
+
+const stackCategories = [
+  {
+    name: 'Frontend Engineering',
+    items: [
+      { code: 'As', bg: '#FFC266', label: 'Astro' },
+      { code: 'Re', bg: '#86D2FB', label: 'React' },
+      { code: 'TS', bg: '#9EE3C7', label: 'TypeScript' },
+      { code: 'TW', bg: '#A9A7F5', label: 'Tailwind CSS' },
+      { code: 'NX', bg: '#E9B1F6', label: 'Next.js' },
+      { code: 'UI', bg: '#FFEBCB', label: '0-Box Design Systems' },
+    ],
+  },
+  {
+    name: 'Backend & APIs',
+    items: [
+      { code: 'No', bg: '#FFC266', label: 'Node.js' },
+      { code: 'Py', bg: '#A9A7F5', label: 'Python' },
+      { code: 'RE', bg: '#86D2FB', label: 'REST APIs' },
+      { code: 'PG', bg: '#9EE3C7', label: 'PostgreSQL' },
+      { code: 'RD', bg: '#E9B1F6', label: 'Redis Cache' },
+      { code: 'WH', bg: '#FFEBCB', label: 'Payment & Webhook Sync' },
+    ],
+  },
+  {
+    name: 'Mobile & Cross-Platform',
+    items: [
+      { code: 'RN', bg: '#FFC266', label: 'React Native' },
+      { code: 'Fl', bg: '#86D2FB', label: 'Flutter' },
+      { code: 'Sw', bg: '#A9A7F5', label: 'iOS Native' },
+      { code: 'Kt', bg: '#9EE3C7', label: 'Android Kotlin' },
+      { code: 'PW', bg: '#E9B1F6', label: 'Web Portals' },
+      { code: 'OF', bg: '#FFEBCB', label: 'Offline Field Apps' },
+    ],
+  },
+  {
+    name: 'Cloud & Infrastructure',
+    items: [
+      { code: 'CF', bg: '#FFC266', label: 'Cloudflare Pages & Workers' },
+      { code: 'AW', bg: '#86D2FB', label: 'AWS Cloud' },
+      { code: 'Dk', bg: '#A9A7F5', label: 'Docker' },
+      { code: 'CI', bg: '#9EE3C7', label: 'GitHub Actions' },
+      { code: 'R2', bg: '#E9B1F6', label: 'Edge Object Storage' },
+      { code: 'SL', bg: '#FFEBCB', label: 'Zero-Downtime CI/CD' },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="Section Design & UI Direction Kit — Digitelixx"
+  description="Complete standalone Digitelixx UI Kit housing tokens, 0-box rules, and 12 copyright-safe section design concepts derived from competitor reference audits."
+  canonicalPath="/ui-kit/"
+  noindex={true}
+>
+  <section class="uik-hero" id="ui-kit-top">
+    <div class="glass" aria-hidden="true">
+      {panes.map((pane) => (
+        <span
+          class="pane"
+          style={`--x:${pane.x};--y:${pane.y};--w:${pane.w};--h:${pane.h};--k:${pane.k};--a:${pane.a}`}
+        >
+          <i style={`--t:${pane.t};--d:${pane.d}`} />
+        </span>
+      ))}
+    </div>
+
+    <div class="wrap uik-hero-inner">
+      <div class="uik-kicker-row">
+        <span class="label">Digitelixx UI Direction · Single-Page Kit</span>
+        <span class="uik-status-tag">18 Section Concepts · 20 Backgrounds · 0-Box</span>
+      </div>
+
+      <h1>Section Design &amp; UI Direction Kit.</h1>
+
+      <p class="uik-hero-sub">
+        All 47 reference screenshots from <code>KIT SS</code> audited and consolidated into 12 copyright-safe, Digitelixx-native
+        section architectures. Every boxed layout in the references has been rebuilt cleanly using open surfaces,
+        1px hairlines, and Digitelixx&apos;s pastel system before rollout across production pages.
+      </p>
+
+      <nav class="uik-index" aria-label="UI Kit jump menu">
+        <a href="#foundations-type"><span>F01</span> Type</a>
+        <a href="#foundations-colors"><span>F02</span> Colors</a>
+        <a href="#foundations-buttons"><span>F03</span> Buttons</a>
+        <a href="#foundations-forms"><span>F04</span> Forms</a>
+        <a href="#hero-option-a" class="is-highlight"><span>A</span> Hero Scope</a>
+        <a href="#hero-option-b" class="is-highlight"><span>B</span> Hero Hub</a>
+        <a href="#hero-option-c" class="is-highlight"><span>C</span> Hero Leaf</a>
+        <a href="#hero-option-d" class="is-highlight"><span>D</span> Hero Studio</a>
+        <a href="#background-systems" class="is-highlight"><span>BG</span> 20 Backgrounds</a>
+        <a href="#concept-01"><span>01</span> Split Hero</a>
+        <a href="#concept-02"><span>02</span> Stats Strip</a>
+        <a href="#concept-03"><span>03</span> Sticky Expertise</a>
+        <a href="#concept-04"><span>04</span> Accordion Stage</a>
+        <a href="#concept-05"><span>05</span> Filter Portfolio</a>
+        <a href="#concept-06"><span>06</span> Quote Banner</a>
+        <a href="#concept-07"><span>07</span> Process Timeline</a>
+        <a href="#concept-08"><span>08</span> Tech Matrix</a>
+        <a href="#concept-09"><span>09</span> Story Reader</a>
+        <a href="#concept-10"><span>10</span> Insights &amp; Newsletter</a>
+        <a href="#concept-11"><span>11</span> Coverage Split</a>
+        <a href="#concept-12"><span>12</span> Legal Tables</a>
+        <a href="#concept-13" class="is-highlight"><span>13</span> Scope Tiers</a>
+        <a href="#concept-14"><span>14</span> Before/After</a>
+        <a href="#concept-15"><span>15</span> Matrix</a>
+        <a href="#concept-16"><span>16</span> Hub Index</a>
+        <a href="#concept-17"><span>17</span> Closing CTAs</a>
+        <a href="#concept-18" class="is-highlight"><span>18</span> Estimator</a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- Foundations 01–04 -->
+  <section class="sec uik-band" id="foundations-type">
+    <div class="wrap">
+      <div class="sec-head uik-band-head">
+        <div>
+          <span class="label">Foundation 01 · Typography System</span>
+          <h2>Swiss scale built on Inter Tight &amp; Inter.</h2>
+        </div>
+        <span class="uik-meta-note">Weight 300 Display · Tight Tracking · High Readability</span>
+      </div>
+
+      <div class="uik-type-table">
+        <div class="uik-type-row">
+          <div class="uik-type-spec">
+            <strong>Display H1</strong>
+            <span>Inter Tight · 300 · clamp(40px, 5.2vw, 80px)</span>
+          </div>
+          <div class="uik-type-sample uik-sample-h1">
+            Build digital products that click and deliver on time.
+          </div>
+        </div>
+
+        <div class="uik-type-row">
+          <div class="uik-type-spec">
+            <strong>Section H2</strong>
+            <span>Inter Tight · 300 · clamp(34px, 4.6vw, 68px)</span>
+          </div>
+          <div class="uik-type-sample uik-sample-h2">
+            Engineered software with zero template bloat.
+          </div>
+        </div>
+
+        <div class="uik-type-row">
+          <div class="uik-type-spec">
+            <strong>Statement &amp; Chips</strong>
+            <span>Inter Tight · 300 · Inline pastel semantic highlights</span>
+          </div>
+          <div class="uik-type-sample uik-sample-stmt">
+            → Launch <span class="uik-chip uik-chip--peri">websites <CodeXml size={16} aria-hidden="true" /></span>, engineer{' '}
+            <span class="uik-chip uik-chip--amber">custom software <Layers size={16} aria-hidden="true" /></span>, and ship{' '}
+            <span class="uik-chip uik-chip--sky">mobile apps <Smartphone size={16} aria-hidden="true" /></span> cleanly.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec uik-band uik-band--canvas" id="foundations-colors">
+    <div class="wrap">
+      <div class="sec-head uik-band-head">
+        <div>
+          <span class="label">Foundation 02 · Color &amp; Surface Tokens</span>
+          <h2>Graphite, paper &amp; functional pastels.</h2>
+        </div>
+        <span class="uik-meta-note">Alternating #FFFFFF / #EEF0F4 / #3B3E46 Surfaces</span>
+      </div>
+
+      <span class="uik-sub-label">Core Surfaces &amp; Ink</span>
+      <div class="uik-swatch-strip uik-swatch-strip--6">
+        {surfaceTokens.map((token) => (
+          <div class="uik-swatch-col">
+            <div class="uik-swatch-bar" style={`background:${token.hex}`} />
+            <div class="uik-swatch-info">
+              <strong>{token.name}</strong>
+              <code>{token.hex} · {token.varName}</code>
+              <span>{token.note}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <span class="uik-sub-label" style="margin-top: 36px;">Discipline Pastel Accents</span>
+      <div class="uik-swatch-strip uik-swatch-strip--5">
+        {pastelTokens.map((token) => (
+          <div class="uik-swatch-col">
+            <div class="uik-swatch-bar uik-swatch-bar--pastel" style={`background:${token.hex}`} />
+            <div class="uik-swatch-info">
+              <strong>{token.name}</strong>
+              <code>{token.hex} · {token.varName}</code>
+              <span>{token.role}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec uik-band" id="foundations-buttons">
+    <div class="wrap">
+      <div class="sec-head uik-band-head">
+        <div>
+          <span class="label">Foundation 03 · Buttons &amp; Actions</span>
+          <h2>Sharp 2px geometry, zero bloat.</h2>
+        </div>
+        <span class="uik-meta-note">Light Canvas · Hairline Ghost · Graphite Dark</span>
+      </div>
+
+      <div class="uik-btn-split">
+        <div class="uik-btn-zone">
+          <span class="label">On Light Surfaces (#FFFFFF / #EEF0F4)</span>
+          <div class="uik-btn-row">
+            <a class="btn btn-dark" href="#concept-01">Primary CTA <span class="arr" aria-hidden="true">→</span></a>
+            <a class="btn btn-dark btn-sm" href="#concept-01">Compact CTA</a>
+            <a class="uik-btn-outline" href="#concept-01">Hairline Secondary <ArrowRight size={14} aria-hidden="true" /></a>
+            <a class="uik-link-under" href="#concept-01">Editorial Underline Link →</a>
+          </div>
+        </div>
+
+        <div class="uik-btn-zone uik-btn-zone--dark">
+          <span class="label" style="color: rgba(255,255,255,0.58);">On Graphite Surface (#3B3E46)</span>
+          <div class="uik-btn-row">
+            <button type="button" class="btn uik-btn-light">Inverted Light CTA <span class="arr" aria-hidden="true">→</span></button>
+            <a class="mega-spot-link" href="#concept-03" style="--tab-accent: var(--c-sky);">Pastel Text Link</a>
+            <span class="mega-inline-tag" style="--tab-accent: var(--c-mint);">CORE</span>
+            <span class="mega-inline-tag" style="--tab-accent: var(--c-yellow);">30-MIN CALL</span>
+          </div>
+          <a class="mega-highlight mega-accent-yellow" href="#concept-01" style="--tab-accent: var(--c-yellow); margin-top: 18px;">
+            <span class="mega-hl-copy">
+              <span class="mega-hl-top">
+                <strong>→ Solid Pastel Action Strip</strong>
+                <span class="mega-hl-badge">HIGHLIGHT</span>
+              </span>
+              <span class="mega-hl-sub">Used on dark bands and mega-menus without enclosing card borders.</span>
+            </span>
+            <span class="mega-hl-arr" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec uik-band uik-band--canvas" id="foundations-forms">
+    <div class="wrap">
+      <div class="sec-head uik-band-head">
+        <div>
+          <span class="label">Foundation 04 · Zero-Box Pattern Rules</span>
+          <h2>Underline inputs &amp; open icon rows.</h2>
+        </div>
+        <span class="uik-meta-note">Strict 0-Box Rule · Hairlines Only</span>
+      </div>
+
+      <div class="uik-zero-grid">
+        <div>
+          <span class="uik-sub-label">Underline Form Controls</span>
+          <form class="form uik-demo-form" onsubmit="return false;">
+            <div class="field-row">
+              <label class="field">
+                <span>Your Name *</span>
+                <input type="text" placeholder="Aarav Mehta" />
+              </label>
+              <label class="field">
+                <span>Scope Category *</span>
+                <select>
+                  <option>Website Development</option>
+                  <option>Custom Software / ERP</option>
+                  <option>Mobile Application</option>
+                </select>
+              </label>
+            </div>
+            <label class="field">
+              <span>Project Brief *</span>
+              <textarea rows={2} placeholder="Underline-only textarea directly over open canvas..." />
+            </label>
+          </form>
+        </div>
+
+        <div>
+          <span class="uik-sub-label">Pastel Icon Rows (No Box Borders)</span>
+          <div class="c-rows">
+            <div class="c-row">
+              <span class="c-ico c-ico--yellow" aria-hidden="true"><Mail size={19} stroke-width={1.75} /></span>
+              <div class="c-row-body">
+                <span>Direct Email</span>
+                <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+              </div>
+            </div>
+            <div class="c-row">
+              <span class="c-ico c-ico--peri" aria-hidden="true"><MapPin size={19} stroke-width={1.75} /></span>
+              <div class="c-row-body">
+                <span>Studio</span>
+                <p>{SITE.location.locality}, India</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INNER PAGE HERO OPTIONS A–D -->
+  <UiKitInnerHeroes client:visible />
+
+  <!-- BACKGROUND SYSTEMS KIT (8 MULTI-SITUATION VARIATIONS) -->
+  <UiKitBackgrounds client:visible />
+
+  <!-- CONCEPT 01 -->
+  <section class="uik-band c1-band" id="concept-01">
+    <div class="wrap">
+      <div class="uik-concept-bar">
+        <div class="uik-concept-id">
+          <span class="mega-dot mega-accent-peri" aria-hidden="true" />
+          <span>Concept 01 · Split Service/Industry Hero + Workflow Snapshot</span>
+        </div>
+        <span class="uik-concept-origin">Adapts screenshots 6610–6611, 6623 &amp; 6629 into 0-box open layout</span>
+      </div>
+
+      <div class="c1-grid">
+        <div class="c1-copy">
+          <span class="label">PRODUCT &amp; SYSTEM ENGINEERING · MUMBAI</span>
+          <h3>Engineering platforms that move at founder speed.</h3>
+          <p>
+            Senior product engineers shipping bespoke websites, internal CRM/ERP tools, ecommerce storefronts, and mobile apps —
+            with direct architecture oversight and zero agency bloat.
+          </p>
+          <div class="c1-actions">
+            <a class="btn btn-dark" href="/company/contact-us/">
+              Describe your project <span class="arr" aria-hidden="true">→</span>
+            </a>
+            <a class="uik-link-under" href="/our-work/">See shipped work →</a>
+          </div>
+        </div>
+
+        <div class="c1-visual">
+          <div class="c1-visual-head">
+            <strong>Delivery Pipeline Overview</strong>
+            <span>LIVE DELIVERY CADENCE</span>
+          </div>
+          <div class="c1-metrics-row">
+            <div class="c1-metric">
+              <span>LEAD TIME</span>
+              <strong>4.2d</strong>
+              <em>-40% Cycle Time</em>
+            </div>
+            <div class="c1-metric">
+              <span>WEEKLY RELEASES</span>
+              <strong>14 / mo</strong>
+              <em>Verified Staging</em>
+            </div>
+            <div class="c1-metric">
+              <span>OWNERSHIP</span>
+              <strong>100%</strong>
+              <em>Full Repo Access</em>
+            </div>
+          </div>
+          <div class="c1-stages">
+            <span class="c1-stage-item"><span class="mega-dot mega-accent-yellow" aria-hidden="true" /> Discovery Scope</span>
+            <span class="c1-stage-item"><span class="mega-dot mega-accent-sky" aria-hidden="true" /> UI &amp; Schema</span>
+            <span class="c1-stage-item"><span class="mega-dot mega-accent-mint" aria-hidden="true" /> Sprint Delivery</span>
+            <span class="c1-stage-item"><span class="mega-dot mega-accent-peri" aria-hidden="true" /> Edge Cutover</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="c1-logos-strip" aria-label="Partner capabilities">
+        <div class="c1-logo-cell">Cloudflare Edge</div>
+        <div class="c1-logo-cell">Astro Platforms</div>
+        <div class="c1-logo-cell">TypeScript APIs</div>
+        <div class="c1-logo-cell">Shopify &amp; Commerce</div>
+        <div class="c1-logo-cell">Custom ERP / CRM</div>
+        <div class="c1-logo-cell">iOS &amp; Android</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONCEPT 02 (Interactive Surface Switcher) -->
+  <ConceptStatsBand client:visible />
+
+  <!-- CONCEPT 03 -->
+  <section class="uik-band uik-band--dark" id="concept-03">
+    <div class="wrap">
+      <div class="uik-concept-bar">
+        <div class="uik-concept-id">
+          <span class="mega-dot mega-accent-sky" aria-hidden="true" />
+          <span>Concept 03 · Dark Graphite Sticky Split Capabilities List</span>
+        </div>
+        <span class="uik-concept-origin">Adapts screenshots 6614–6615, 6625, 6630, 6632, 6634 &amp; 6637 cleanly (0-Box)</span>
+      </div>
+
+      <div class="c3-grid">
+        <div class="c3-sticky">
+          <span class="label" style="color: rgba(255,255,255,0.56);">CAPABILITIES &amp; EXPERTISE</span>
+          <h3>Bring your product roadmap back on track.</h3>
+          <p>
+            Work directly with Mumbai-based engineers who modernize legacy systems, streamline databases, and eliminate operational bottlenecks.
+          </p>
+          <a class="c3-pastel-cta" href="/company/contact-us/">Explain your project →</a>
+        </div>
+
+        <div class="c3-list">
+          {stickyCapabilities.map((cap) => {
+            const Icon = cap.icon;
+            return (
+              <div class="c3-item">
+                <span class="c3-icon" style={`background:${cap.bg}`} aria-hidden="true">
+                  <Icon size={18} stroke-width={1.8} />
+                </span>
+                <div class="c3-body">
+                  <h4>{cap.title}</h4>
+                  <p>{cap.copy}</p>
+                  <a class="c3-link" href={cap.link}>Read capability →</a>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONCEPT 04 (Interactive Accordion) -->
+  <ConceptAccordionStage client:visible />
+
+  <!-- CONCEPT 05 (Interactive Filterable Case Studies) -->
+  <ConceptFilterPortfolio client:visible />
+
+  <!-- CONCEPT 06 -->
+  <section class="uik-band c6-band" id="concept-06">
+    <div class="wrap">
+      <div class="uik-concept-bar" style="border-color: rgba(23,24,28,0.16);">
+        <div class="uik-concept-id">
+          <span class="mega-dot mega-accent-yellow" aria-hidden="true" />
+          <span>Concept 06 · Full-Bleed Pastel Testimonial &amp; Proof Band</span>
+        </div>
+        <span class="uik-concept-origin" style="color: var(--ink-2);">Copyright-safe adaptation of screenshot 6617</span>
+      </div>
+
+      <div class="c6-grid">
+        <div class="c6-emblem" aria-hidden="true">
+          <span class="c6-emblem-shape" />
+          <span class="c6-emblem-mark">&ldquo;</span>
+        </div>
+
+        <div class="c6-quote-wrap">
+          <blockquote class="c6-quote">
+            &ldquo;We replaced six disconnected spreadsheets with one operations dashboard — and everything just works.&rdquo;
+          </blockquote>
+          <div class="c6-foot">
+            <span>CLIENT OUTCOME</span>
+            <div class="c6-foot-body">
+              <p>
+                <strong>Head of Operations · Logistics Platform, Mumbai.</strong> Kickstart custom software, website, or mobile app delivery with engineers directly aligned to your timeline.
+              </p>
+              <a class="btn btn-dark" href="/company/contact-us/">
+                Explain your project <span class="arr" aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONCEPT 07 -->
+  <section class="uik-band uik-band--paper" id="concept-07">
+    <div class="wrap">
+      <div class="uik-concept-bar">
+        <div class="uik-concept-id">
+          <span class="mega-dot mega-accent-mint" aria-hidden="true" />
+          <span>Concept 07 · Horizontal 5-Step Process Timeline</span>
+        </div>
+        <span class="uik-concept-origin">Adapts screenshot 6655 cleanly onto Digitelixx&apos;s multi-pastel palette</span>
+      </div>
+
+      <div class="sec-head uik-band-head">
+        <div>
+          <span class="label">HOW WE WORK</span>
+          <h3>A clear five-step flow from idea to launch.</h3>
+        </div>
+        <span class="uik-meta-note">Predictable Milestones · Zero Surprises</span>
+      </div>
+
+      <div class="c7-timeline">
+        {timelineSteps.map((step) => (
+          <div class="c7-step">
+            <span class="c7-node" style={`background:${step.bg}`}>{step.num}</span>
+            <h4>{step.title}</h4>
+            <p>{step.copy}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CONCEPT 08 -->
+  <section class="uik-band uik-band--canvas" id="concept-08">
+    <div class="wrap">
+      <div class="uik-concept-bar">
+        <div class="uik-concept-id">
+          <span class="mega-dot mega-accent-sky" aria-hidden="true" />
+          <span>Concept 08 · 0-Box Hairline Technology Stack Matrix</span>
+        </div>
+        <span class="uik-concept-origin">Rebuilds screenshot 6627 &amp; 6656 cards into open 1px hairline columns</span>
+      </div>
+
+      <div class="sec-head uik-band-head">
+        <div>
+          <span class="label">TECHNOLOGY CAPABILITIES</span>
+          <h3>We pick the stack your product needs — not trends.</h3>
+        </div>
+        <span class="uik-meta-note">Frontend · Backend · Mobile · Cloud</span>
+      </div>
+
+      <div class="c8-grid">
+        {stackCategories.map((cat) => (
+          <div class="c8-cat">
+            <div class="c8-cat-head">{cat.name}</div>
+            <div class="c8-items">
+              {cat.items.map((tech) => (
+                <div class="c8-item">
+                  <span class="c8-code" style={`background:${tech.bg}`}>{tech.code}</span>
+                  <span>{tech.label}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CONCEPT 09 -->
+  <section class="uik-band uik-band--paper" id="concept-09">
+    <div class="wrap">
+      <div class="uik-concept-bar">
+        <div class="uik-concept-id">
+          <span class="mega-dot mega-accent-peri" aria-hidden="true" />
+          <span>Concept 09 · Case Story Reader + Sticky TOC &amp; Hairline Matrix</span>
+        </div>
+        <span class="uik-concept-origin">Adapts screenshots 6622–6623 &amp; 6643 for deep case study &amp; guide pages</span>
+      </div>
+
+      <div class="c9-grid">
+        <aside class="c9-toc" aria-label="Sample reading index">
+          <span class="label">4 MIN READ · TABLE OF CONTENTS</span>
+          <div class="c9-toc-track"><i /></div>
+          <div class="c9-toc-list">
+            <span>01 Problem Scope</span>
+            <span class="is-on">02 Architecture &amp; Discovery</span>
+            <span>03 Sprint Execution</span>
+            <span>04 Measurable Outcomes</span>
+          </div>
+        </aside>
+
+        <article class="c9-article">
+          <h3>Replacing fragmented branch workflows with a unified web &amp; operations portal.</h3>
+          <p style="color: var(--ink-2); font-size: 15.5px; line-height: 1.6;">
+            Growing service businesses frequently outgrow spreadsheets across enquiries, branch handoffs, and invoicing.
+            Our approach organizes every workflow around structured roles and clean API contracts.
+          </p>
+
+          <ul class="c9-bullets">
+            <li>Eliminate manual double-entry across sales, finance, and operations</li>
+            <li>Enforce clean permission scopes per department and branch manager</li>
+            <li>Sub-second page navigation across mobile field devices</li>
+          </ul>
+
+          <div class="c9-callout">
+            <strong>Key takeaway:</strong> Rather than bolting fragile plugins together, modeling core data entities cleanly upfront cuts ongoing maintenance effort significantly.
+          </div>
+
+          <table class="c9-table">
+            <thead>
+              <tr>
+                <th>Delivery Phase</th>
+                <th>Key Outputs</th>
+                <th>Typical Window</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Discovery &amp; Schema</strong></td>
+                <td>Workflow map, data model, clickable UI direction</td>
+                <td>Week 1</td>
+              </tr>
+              <tr>
+                <td><strong>Core Sprint Builds</strong></td>
+                <td>Frontend portal, REST API endpoints, role permissions</td>
+                <td>Weeks 2–5</td>
+              </tr>
+              <tr>
+                <td><strong>QA &amp; Production Cutover</strong></td>
+                <td>Verification, edge deployment, team onboarding</td>
+                <td>Week 6</td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONCEPT 10 (Interactive Insights Grid + Newsletter Strip) -->
+  <ConceptInsightsSection client:visible />
+
+  <!-- CONCEPT 11 (Interactive Coverage & Office Switcher) -->
+  <ConceptCoverageSplit client:visible />
+
+  <!-- CONCEPT 12 -->
+  <section class="uik-band uik-band--canvas" id="concept-12">
+    <div class="wrap">
+      <div class="uik-concept-bar">
+        <div class="uik-concept-id">
+          <span class="mega-dot mega-accent-pink" aria-hidden="true" />
+          <span>Concept 12 · Legal, Policy &amp; Compliance Data Tables</span>
+        </div>
+        <span class="uik-concept-origin">Adapts screenshots 6650–6652 cleanly for Privacy Policy &amp; Terms pages</span>
+      </div>
+
+      <div class="c12-wrap">
+        <div>
+          <span class="label" style="display:block;margin-bottom:10px;">LEGAL &amp; COMPLIANCE TEMPLATE</span>
+          <h3>Privacy Policy &amp; Terms Typographic System</h3>
+        </div>
+
+        <div class="c12-defs">
+          <div>
+            <strong>Data Controller</strong>
+            <p>Digitelixx (Malad West, Mumbai, India) — direct engineering &amp; digital platform studio.</p>
+          </div>
+          <div>
+            <strong>Project Enquiry Data</strong>
+            <p>Collected strictly to evaluate project scope, schedule discovery calls, and respond to written briefs.</p>
+          </div>
+        </div>
+
+        <div class="c12-table-scroll">
+          <table class="c9-table">
+            <thead>
+              <tr>
+                <th>Processing Purpose</th>
+                <th>Basis</th>
+                <th>Retention Window</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Discovery call &amp; scoping enquiries</td>
+                <td>Pre-contractual communication at user request</td>
+                <td>Active discussion window or until deletion request</td>
+              </tr>
+              <tr>
+                <td>Signed client engineering agreements</td>
+                <td>Contract execution &amp; statutory tax records</td>
+                <td>Contract duration + statutory accounting period</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONCEPTS 13–18: COMMERCIAL, COMPARISON, DIRECTORY, PRE-FOOTER & ESTIMATOR -->
+  <UiKitCommercialModules client:visible />
+</BaseLayout>

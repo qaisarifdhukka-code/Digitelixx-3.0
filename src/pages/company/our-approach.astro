@@ -1,0 +1,330 @@
+---
+import { Compass, Cpu, GitBranch, Layers, MessageSquare } from '@lucide/astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/about-us.css';
+import '../../styles/company-editorial.css';
+
+const pillars = [
+  {
+    num: '01',
+    icon: Compass,
+    bg: '#FFC266',
+    kicker: 'START WITH THE WHY',
+    title: 'Understand the Business',
+    copy: 'Before selecting technologies or sketching features, we study your business model, users, operational constraints, and objectives — giving every technical decision a clear direction.',
+  },
+  {
+    num: '02',
+    icon: Layers,
+    bg: '#86D2FB',
+    kicker: 'BUILD WHAT CREATES VALUE',
+    title: 'Think Beyond Features',
+    copy: 'A useful product is never just a bloated checklist of screens. We focus on intuitive workflows, speed, and day-to-day usability that genuinely simplify work for the people using it.',
+  },
+  {
+    num: '03',
+    icon: Cpu,
+    bg: '#9EE3C7',
+    kicker: 'MAKE TECHNOLOGY FIT THE PRODUCT',
+    title: 'Engineer With Purpose',
+    copy: 'We choose suitable stacks and design clean, maintainable architectures tailored to real project requirements — prioritizing performance, stability, and practical execution over hype.',
+  },
+  {
+    num: '04',
+    icon: GitBranch,
+    bg: '#A9A7F5',
+    kicker: 'THINK BEYOND THE FIRST RELEASE',
+    title: 'Design for Evolution',
+    copy: 'Business needs evolve continuously. We structure databases, components, and API boundaries so future improvements, integrations, and new modules scale cleanly without rewrites.',
+  },
+  {
+    num: '05',
+    icon: MessageSquare,
+    bg: '#E9B1F6',
+    kicker: 'BETTER COMMUNICATION · BETTER DECISIONS',
+    title: 'Collaborate With Clarity',
+    copy: 'Clients stay close to the actual work. Direct engineer conversations, transparent trade-offs, and regular staging reviews keep decisions grounded and predictable.',
+  },
+];
+
+const shortcutsList = [
+  {
+    title: 'Trend-first stack selection',
+    copy: 'Adopting complex frameworks that inflate hosting cost and slow down small product teams.',
+  },
+  {
+    title: 'Feature-bloated launches',
+    copy: 'Shipping dozens of half-finished screens instead of tightening core revenue or operational flows.',
+  },
+  {
+    title: 'Multi-layer handoff telephone',
+    copy: 'Key technical constraints lost between non-technical account managers and offshore developers.',
+  },
+  {
+    title: 'Disposable post-launch codebases',
+    copy: 'Tightly coupled templates that force a full rebuild the moment business workflows expand.',
+  },
+];
+
+const engineeredList = [
+  {
+    title: 'Requirements-driven architecture',
+    copy: 'Choosing proven, fast web and software foundations calibrated to your team and scale.',
+  },
+  {
+    title: 'Workflow clarity before code',
+    copy: 'Mapping user journeys, roles, and data states early so features reinforce one another.',
+  },
+  {
+    title: 'Direct senior engineering access',
+    copy: 'Working openly with the engineers architecting, building, and deploying your product.',
+  },
+  {
+    title: '100% maintainable source ownership',
+    copy: 'Readable TypeScript/Astro/API repositories handed over cleanly for long-term autonomy.',
+  },
+];
+---
+
+<BaseLayout
+  title="Our Approach — How DIGITELIXX Engineers Digital Products"
+  description="Architecture-first technology development in Mumbai. Learn how Digitelixx turns real business challenges into clean, maintainable websites, software, and applications."
+  canonicalPath="/company/our-approach/"
+>
+  <!-- 01. Compact Editorial Split Hero (BG 03 Coordinate Grid + Dual Pastel Wedges) -->
+  <section class="ap-hero">
+    <div class="ap-hero-bg" aria-hidden="true">
+      <span class="ap-grid-field" />
+      <span class="ap-wedge ap-wedge-a" />
+      <span class="ap-wedge ap-wedge-b" />
+    </div>
+
+    <div class="wrap ap-hero-in">
+      <div class="ap-hero-bar rise" style="--i:0">
+        <nav class="ab-crumb" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="/company/">Company</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Our Approach</span>
+        </nav>
+        <span class="label">HOW WE THINK · OUR APPROACH</span>
+      </div>
+
+      <div class="ap-hero-main">
+        <div class="ap-hero-title-wrap">
+          <span class="ap-signal-line" aria-hidden="true" />
+          <h1 class="rise" style="--i:1">Technology built around the problem, not the trend.</h1>
+        </div>
+
+        <div class="ap-hero-aside rise" style="--i:2">
+          <p class="ap-hero-sub">
+            Business understanding, practical design, and purposeful engineering working together to ship digital products with lasting value.
+          </p>
+          <a class="btn btn-dark" href="/company/contact-us/">
+            Let&apos;s Discuss Your Project <span class="arr" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="ap-hero-strip rise" style="--i:3" aria-label="Engineering approach highlights">
+        <div class="ap-strip-item">
+          <span class="mega-dot mega-accent-yellow" aria-hidden="true" />
+          <div class="ap-strip-copy">
+            <div class="ap-strip-head">
+              <strong>Problem First</strong>
+              <span>01</span>
+            </div>
+            <p>Operational reality and user clarity dictate every build decision.</p>
+          </div>
+        </div>
+
+        <div class="ap-strip-item">
+          <span class="mega-dot mega-accent-sky" aria-hidden="true" />
+          <div class="ap-strip-copy">
+            <div class="ap-strip-head">
+              <strong>Direct Engineers</strong>
+              <span>02</span>
+            </div>
+            <p>Transparent technical conversations without account-layer translation.</p>
+          </div>
+        </div>
+
+        <div class="ap-strip-item">
+          <span class="mega-dot mega-accent-peri" aria-hidden="true" />
+          <div class="ap-strip-copy">
+            <div class="ap-strip-head">
+              <strong>Clean Ownership</strong>
+              <span>03</span>
+            </div>
+            <p>Readable codebases structured to adapt cleanly as your business grows.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02. Balanced Engineering Mindset Split (Canvas Alternating Band) -->
+  <section class="ab-sec ab-sec--canvas ab-intro-sec" id="mindset">
+    <div class="wrap">
+      <div class="ab-intro-grid">
+        <div class="ab-intro-left reveal">
+          <span class="label">WHY IT MATTERS</span>
+          <h2>Clarity before writing a line of code.</h2>
+          <p class="ab-intro-lead">
+            Every business faces different workflows and constraints. The right software decision comes from defining what truly matters first.
+          </p>
+        </div>
+
+        <div class="ab-intro-prose reveal" style="--dl:0.12s">
+          <p>
+            Trend-chasing adds complexity without solving operational bottlenecks. At DIGITELIXX, we pair practical UI structure with clean engineering so websites, software systems, and mobile applications hold up reliably in daily use.
+          </p>
+          <p>
+            By understanding requirements, user habits, and integration boundaries early, we eliminate rework and give teams software they can own, inspect, and extend with confidence.
+          </p>
+          <p class="is-closing">
+            Thoughtful engineering turns technical scope into measurable business capability.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03. Five Core Pillars (Concept 03 Dark Graphite Sticky Split + BG 06 Ruled Facets) -->
+  <section class="ab-sec ab-sec--dark ab-build-sec" id="engineering-pillars" data-sticky-section>
+    <div class="ab-build-bg" aria-hidden="true">
+      <span class="ab-build-rule ab-build-rule-1" />
+      <span class="ab-build-rule ab-build-rule-2" />
+      <span class="ab-build-shard" />
+    </div>
+
+    <div class="wrap">
+      <div class="ab-build-grid">
+        <div class="ab-build-sticky reveal">
+          <span class="label">FIVE PILLARS</span>
+          <h2>Thoughtful engineering from day one.</h2>
+          <p>
+            Five practical principles guiding every scope workshop, database schema, interface review, and production release.
+          </p>
+          <a class="ab-pastel-btn" href="/company/our-process/">
+            Explore Our Process <span class="arr" aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <div class="ab-build-list">
+          {pillars.map((pillar, idx) => {
+            const Icon = pillar.icon;
+            return (
+              <div
+                class={`ab-build-row reveal${idx === 0 ? ' is-active' : ''}`}
+                data-build-row={idx}
+                style="--dl:0.05s"
+              >
+                <span class="ab-build-ico" style={`background:${pillar.bg}`} aria-hidden="true">
+                  <Icon size={18} stroke-width={1.8} />
+                </span>
+                <div class="ab-build-copy">
+                  <span class="co-build-kicker">
+                    {pillar.num} · {pillar.kicker}
+                  </span>
+                  <h3>{pillar.title}</h3>
+                  <p>{pillar.copy}</p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04. Engineering Contrast Strip (Concept 14 0-Box Hairline Comparison + BG 05 Facets) -->
+  <section class="ab-sec ab-sec--paper ab-phil-sec" id="standards-contrast" data-parallax-facets>
+    <div class="ab-facets" aria-hidden="true">
+      <span class="ab-facet ab-facet-1" />
+      <span class="ab-facet ab-facet-2" />
+    </div>
+
+    <div class="wrap ab-phil-in">
+      <div class="sec-head ab-head reveal">
+        <div>
+          <span class="label">IN PRACTICE</span>
+          <h2>Short-term workarounds vs. engineered systems.</h2>
+        </div>
+        <p class="ab-head-sub">
+          How architectural discipline before coding translates directly into speed and stability after launch.
+        </p>
+      </div>
+
+      <div class="co-contrast-grid">
+        <div class="co-contrast-col reveal" style="--dl:0.04s">
+          <div class="co-contrast-head">
+            <span class="co-contrast-shape" style="background:rgba(23,24,28,0.16)" aria-hidden="true" />
+            <h3>Typical Agency Shortcuts</h3>
+          </div>
+          <ul class="co-contrast-list">
+            {shortcutsList.map((item) => (
+              <li>
+                <span class="co-contrast-mark" aria-hidden="true">×</span>
+                <div>
+                  <strong>{item.title}</strong>
+                  <p>{item.copy}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="co-contrast-col co-contrast-col--engineered reveal" style="--dl:0.14s">
+          <div class="co-contrast-head">
+            <span class="co-contrast-shape" style="background:var(--c-yellow)" aria-hidden="true" />
+            <h3>How DIGITELIXX Engineers</h3>
+          </div>
+          <ul class="co-contrast-list">
+            {engineeredList.map((item) => (
+              <li>
+                <span class="co-contrast-mark" aria-hidden="true">→</span>
+                <div>
+                  <strong>{item.title}</strong>
+                  <p>{item.copy}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05. Our Commitment Compact Closing CTA (BG 07 Low-Height Strip) -->
+  <section class="ab-close">
+    <div class="wrap">
+      <div class="ab-close-grid reveal">
+        <div>
+          <span class="label" style="display:block;margin-bottom:8px;">OUR COMMITMENT</span>
+          <h2>Build with purpose. Deliver with clarity.</h2>
+        </div>
+
+        <div class="ab-close-right">
+          <p>
+            We create technology that is useful today, maintainable tomorrow, and structured cleanly for what your business builds next.
+          </p>
+          <div class="ab-close-actions">
+            <a class="btn btn-dark" href="/company/contact-us/">
+              Let&apos;s Discuss Your Project <span class="arr" aria-hidden="true">→</span>
+            </a>
+            <a class="ab-close-sec-link" href="/company/our-process/">
+              Explore Our Process <span class="arr" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { initCompanyScrollEffects } from '../../scripts/companyScroll';
+  initCompanyScrollEffects();
+</script>

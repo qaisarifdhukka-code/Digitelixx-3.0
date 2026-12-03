@@ -1,0 +1,428 @@
+---
+import { AppWindow, Globe, Layers, ShoppingBag } from '@lucide/astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/about-us.css';
+
+const capabilities = [
+  {
+    num: '01',
+    title: 'Website Development',
+    desc: 'Digital experiences that communicate clearly, represent your business, and convert visitors meaningfully.',
+    href: '/website-development/',
+  },
+  {
+    num: '02',
+    title: 'Software Development',
+    desc: 'Custom software and business systems tailored cleanly around your internal operations and workflows.',
+    href: '/software-development/',
+  },
+  {
+    num: '03',
+    title: 'Application Development',
+    desc: 'Web and mobile applications connecting teams, customers, and services through dependable interfaces.',
+    href: '/application-development/',
+  },
+  {
+    num: '04',
+    title: 'Ecommerce Development',
+    desc: 'Online commerce platforms built to support product discovery, checkout speed, and order management.',
+    href: '/ecommerce-development/',
+  },
+  {
+    num: '05',
+    title: 'SaaS Development',
+    desc: 'Scalable software products architected around recurring revenue, tenant roles, and connected workflows.',
+    href: '/saas-development/',
+  },
+  {
+    num: '06',
+    title: 'API Development',
+    desc: 'Reliable integrations and interfaces that help disconnected software tools exchange data cleanly.',
+    href: '/api-development/',
+  },
+];
+
+const philosophy = [
+  {
+    num: '01',
+    color: '#FFC266',
+    title: 'Understand Before Building',
+    copy: 'We begin by understanding the business, its users, requirements, and operational bottlenecks before choosing how the system should work.',
+  },
+  {
+    num: '02',
+    color: '#86D2FB',
+    title: 'Engineer With Purpose',
+    copy: 'Every feature, database model, and technical decision serves a real objective — prioritizing clear architecture and maintainable code.',
+  },
+  {
+    num: '03',
+    color: '#A9A7F5',
+    title: 'Build For The Long Term',
+    copy: 'A product should be ready to evolve. We plan maintainability, clean documentation, and full client ownership right from the start.',
+  },
+];
+
+const processSteps = [
+  { num: '01', bg: '#FFC266', title: 'Discover', copy: 'We understand your business model, users, constraints, and technical goals.' },
+  { num: '02', bg: '#86D2FB', title: 'Define', copy: 'We lock product scope, core architecture, priorities, and clear milestone direction.' },
+  { num: '03', bg: '#A9A7F5', title: 'Design', copy: 'We shape the interface, user flows, and system structure around clarity and speed.' },
+  { num: '04', bg: '#9EE3C7', title: 'Develop', copy: 'We build iteratively with clean code, weekly staging previews, and transparent progress.' },
+  { num: '05', bg: '#E9B1F6', title: 'Test & Refine', copy: 'We validate real workflows across desktop & mobile, fix edge cases, and polish performance.' },
+  { num: '06', bg: '#FFEBCB', title: 'Launch & Support', copy: 'We execute production cutover smoothly and stay available for agreed post-launch growth.' },
+];
+
+const buildAreas = [
+  {
+    icon: ShoppingBag,
+    bg: '#FFC266',
+    title: 'Ecommerce & Marketplaces',
+    copy: 'Platforms connecting customers, multi-tier product catalogs, sellers, and automated order operations.',
+    href: '/solutions/ecommerce-platforms/',
+    linkLabel: 'Explore commerce solutions',
+  },
+  {
+    icon: Layers,
+    bg: '#86D2FB',
+    title: 'Business Management Systems',
+    copy: 'Unified operational software consolidating leads, inventory, approvals, and reporting in one environment.',
+    href: '/solutions/business-management-systems/',
+    linkLabel: 'Explore internal systems',
+  },
+  {
+    icon: Globe,
+    bg: '#9EE3C7',
+    title: 'Corporate & Digital Platforms',
+    copy: 'High-speed brand websites and multi-page digital experiences presenting capabilities with authority.',
+    href: '/website-development/corporate-website-development/',
+    linkLabel: 'Explore corporate builds',
+  },
+  {
+    icon: AppWindow,
+    bg: '#A9A7F5',
+    title: 'Custom Applications',
+    copy: 'Purpose-built web and mobile applications designed cleanly around specific operational & user needs.',
+    href: '/application-development/custom-application-development/',
+    linkLabel: 'Explore custom apps',
+  },
+];
+
+const principles = [
+  {
+    num: '01',
+    dot: 'yellow',
+    title: 'Clarity in Communication',
+    copy: 'Direct engineering conversations, honest timelines, transparent expectations, and zero hidden handoffs.',
+  },
+  {
+    num: '02',
+    dot: 'sky',
+    title: 'Ownership in Engineering',
+    copy: 'Built cleanly with client autonomy in mind — including full repository ownership and readable documentation.',
+  },
+  {
+    num: '03',
+    dot: 'mint',
+    title: 'Quality in Execution',
+    copy: 'Sharp attention to speed, accessibility, mobile ergonomics, and reliability under real daily traffic.',
+  },
+  {
+    num: '04',
+    dot: 'peri',
+    title: 'A Long-Term Perspective',
+    copy: 'We think beyond launch day — structuring systems so teams can maintain, scale, and extend them easily.',
+  },
+];
+---
+
+<BaseLayout
+  title="About DIGITELIXX — Technology Development Company in Mumbai"
+  description="Meet Digitelixx, a Mumbai technology development company planning, designing, and engineering websites, custom software, mobile apps, ecommerce, SaaS, and APIs."
+  canonicalPath="/company/about-us/"
+>
+  <!-- 01. Compact Editorial Hero (BG 11 45° Drafting Hatch + Orange Bar · Minimal Copy & Stats) -->
+  <section class="ab-hero">
+    <div class="ab-hero-bg" aria-hidden="true">
+      <span class="ab-hatch-block" />
+      <span class="ab-hatch-bar" />
+    </div>
+
+    <div class="wrap ab-hero-in">
+      <nav class="ab-crumb rise" style="--i:0" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/company/">Company</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">About Us</span>
+      </nav>
+
+      <div class="ab-hero-top">
+        <span class="label rise" style="--i:0">ABOUT DIGITELIXX · MUMBAI, INDIA</span>
+        <h1 class="rise" style="--i:1">We turn complex ideas into digital products built for what comes next.</h1>
+        <p class="ab-hero-sub rise" style="--i:2">
+          A Mumbai technology development studio planning, designing, and engineering websites, custom software, and applications ready for real operations.
+        </p>
+        <div class="ab-hero-actions rise" style="--i:2">
+          <a class="btn btn-dark" href="/company/contact-us/">
+            Let&apos;s Build Something <span class="arr" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="ab-hero-stats rise" style="--i:3" aria-label="Key studio metrics">
+        <div class="ab-stat">
+          <span class="ab-stat-kicker">01 · ENGINEERING BASE</span>
+          <strong>Mumbai, India</strong>
+          <p>Serving Indian businesses &amp; international teams directly.</p>
+        </div>
+        <div class="ab-stat">
+          <span class="ab-stat-kicker">02 · CORE CAPABILITIES</span>
+          <strong>6 Practices</strong>
+          <p>Websites, software, mobile apps, ecommerce, SaaS &amp; APIs.</p>
+        </div>
+        <div class="ab-stat">
+          <span class="ab-stat-kicker">03 · OWNERSHIP STANDARD</span>
+          <strong>100% Client</strong>
+          <p>Clean source code handover, documentation &amp; zero lock-in.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02. Company Introduction (Canvas Alternating Band) -->
+  <section class="ab-sec ab-sec--canvas ab-intro-sec" id="who-we-are">
+    <div class="wrap">
+      <div class="ab-intro-grid">
+        <div class="ab-intro-left reveal">
+          <span class="label">WHO WE ARE</span>
+          <h2>Technology should move businesses forward.</h2>
+          <p class="ab-intro-lead">
+            Every business has a different workflow, a different set of challenges, and a different vision for growth. We build technology around those realities.
+          </p>
+        </div>
+
+        <div class="ab-intro-prose reveal" style="--dl:0.12s">
+          <p>
+            At DIGITELIXX, strategy, design, and software engineering come together cleanly to build digital experiences and business systems that serve a clear purpose.
+          </p>
+          <p>
+            From corporate websites and ecommerce platforms to custom software, mobile applications, and connected APIs, we focus on systems that work reliably today and evolve over time.
+          </p>
+          <p class="is-closing">
+            We don&apos;t approach development as simply writing code — we approach it as understanding a problem and engineering the right solution.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03. What We Do (Paper White Alternating Band) -->
+  <section class="ab-sec ab-sec--paper" id="what-we-do">
+    <div class="wrap">
+      <div class="sec-head ab-head reveal">
+        <div>
+          <span class="label">OUR CAPABILITIES</span>
+          <h2>From digital presence to business-critical systems.</h2>
+        </div>
+        <p class="ab-head-sub">
+          Full-lifecycle engineering turning business requirements into fast, dependable digital products.
+        </p>
+      </div>
+
+      <div class="ab-cap-grid">
+        {capabilities.map((cap, idx) => (
+          <a
+            class="ab-cap-item reveal"
+            href={cap.href}
+            style={`--dl:${((idx % 2) * 0.08 + Math.floor(idx / 2) * 0.05).toFixed(2)}s`}
+          >
+            <span class="ab-cap-num">{cap.num}</span>
+            <div>
+              <h3>
+                <span class="arr" aria-hidden="true">→</span>
+                {cap.title}
+              </h3>
+              <p>{cap.desc}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 04. Our Philosophy (Concept 02 3-Column Strip + BG 05 Facets) -->
+  <section class="ab-sec ab-phil-sec" id="our-philosophy" data-parallax-facets>
+    <div class="ab-facets" aria-hidden="true">
+      <span class="ab-facet ab-facet-1" />
+      <span class="ab-facet ab-facet-2" />
+    </div>
+
+    <div class="wrap ab-phil-in">
+      <div class="sec-head ab-head reveal">
+        <div>
+          <span class="label">HOW WE THINK</span>
+          <h2>Good technology starts with understanding.</h2>
+        </div>
+        <p class="ab-head-sub">
+          Products succeed not by how many frameworks they stack, but by how cleanly they solve the real business bottleneck.
+        </p>
+      </div>
+
+      <div class="ab-phil-grid">
+        {philosophy.map((item, idx) => (
+          <article class="ab-phil-col reveal" style={`--dl:${(idx * 0.1).toFixed(2)}s`}>
+            <div class="ab-phil-swatch">
+              <span class="ab-phil-shape" style={`background:${item.color}`} aria-hidden="true" />
+              <span>{item.num}</span>
+            </div>
+            <div>
+              <h3>{item.title}</h3>
+              <p>{item.copy}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 05. How We Work (Paper White Alternating Band) -->
+  <section class="ab-sec ab-sec--paper" id="how-we-work">
+    <div class="wrap">
+      <div class="sec-head ab-head reveal">
+        <div>
+          <span class="label">OUR APPROACH</span>
+          <h2>A clear process. A shared direction. A better product.</h2>
+        </div>
+        <p class="ab-head-sub">
+          Successful software delivery comes from scoping clarity, open collaboration, and consistent weekly execution.
+        </p>
+      </div>
+
+      <div class="ab-proc-grid">
+        {processSteps.map((step, idx) => (
+          <div
+            class="ab-proc-step reveal"
+            style={`--dl:${((idx % 3) * 0.09 + Math.floor(idx / 3) * 0.08).toFixed(2)}s`}
+          >
+            <div class="ab-proc-top">
+              <span class="ab-proc-node" style={`background:${step.bg}`}>{step.num}</span>
+              <span class="ab-proc-line" aria-hidden="true" />
+            </div>
+            <h3>{step.title}</h3>
+            <p>{step.copy}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 06. What We Build (Concept 03 Dark Sticky Capabilities + BG 06 Ruled Facets) -->
+  <section class="ab-sec ab-sec--dark ab-build-sec" id="what-we-build" data-sticky-section>
+    <div class="ab-build-bg" aria-hidden="true">
+      <span class="ab-build-rule ab-build-rule-1" />
+      <span class="ab-build-rule ab-build-rule-2" />
+      <span class="ab-build-shard" />
+    </div>
+
+    <div class="wrap">
+      <div class="ab-build-grid">
+        <div class="ab-build-sticky reveal">
+          <span class="label">OUR WORK IN PRACTICE</span>
+          <h2>Different businesses. Purpose-built technology.</h2>
+          <p>
+            Every build begins with a concrete business problem and takes shape around the teams, workflows, and customers it serves.
+          </p>
+          <a class="ab-pastel-btn" href="/our-work/">
+            Explore Our Work <span class="arr" aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <div class="ab-build-list">
+          {buildAreas.map((area, idx) => {
+            const Icon = area.icon;
+            return (
+              <div
+                class={`ab-build-row reveal${idx === 0 ? ' is-active' : ''}`}
+                data-build-row={idx}
+                style="--dl:0.05s"
+              >
+                <span class="ab-build-ico" style={`background:${area.bg}`} aria-hidden="true">
+                  <Icon size={18} stroke-width={1.8} />
+                </span>
+                <div class="ab-build-copy">
+                  <h3>{area.title}</h3>
+                  <p>{area.copy}</p>
+                  <a class="ab-build-link" href={area.href}>
+                    {area.linkLabel} <span class="arr" aria-hidden="true">→</span>
+                  </a>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07. Working Principles (2x2 Ledger + BG 08 Ticks) -->
+  <section class="ab-sec ab-prin-sec" id="working-principles">
+    <div class="ab-prin-dots" aria-hidden="true" />
+
+    <div class="wrap ab-prin-in">
+      <div class="sec-head ab-head reveal">
+        <div>
+          <span class="label">WHAT GUIDES US</span>
+          <h2>The way we build matters as much as what we build.</h2>
+        </div>
+      </div>
+
+      <div class="ab-prin-grid">
+        {principles.map((p, idx) => (
+          <div
+            class="ab-prin-cell reveal"
+            style={`--dl:${((idx % 2) * 0.09 + Math.floor(idx / 2) * 0.05).toFixed(2)}s`}
+          >
+            <div class="ab-prin-kicker">
+              <span class={`mega-dot mega-accent-${p.dot}`} aria-hidden="true" />
+              <span>PRINCIPLE {p.num}</span>
+            </div>
+            <h3>{p.title}</h3>
+            <p>{p.copy}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 08. Closing CTA (BG 07 Split Warm-to-Cool Pastel Horizon) -->
+  <section class="ab-close">
+    <div class="wrap">
+      <div class="ab-close-grid reveal">
+        <div>
+          <span class="label" style="display:block;margin-bottom:8px;">NEXT STEPS</span>
+          <h2>Have an idea worth building?</h2>
+        </div>
+
+        <div class="ab-close-right">
+          <p>
+            Whether you&apos;re launching a new product, replacing disconnected spreadsheets, or upgrading your web platform,
+            let&apos;s align the right engineering team around your goals.
+          </p>
+          <div class="ab-close-actions">
+            <a class="btn btn-dark" href="/company/contact-us/">
+              Start a Conversation <span class="arr" aria-hidden="true">→</span>
+            </a>
+            <a class="ab-close-sec-link" href="/services/">
+              Explore Our Services <span class="arr" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { initCompanyScrollEffects } from '../../scripts/companyScroll';
+  initCompanyScrollEffects();
+</script>

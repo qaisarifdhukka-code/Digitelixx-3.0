@@ -1,0 +1,719 @@
+/* Additive Company Editorial Sections for /company/our-approach/ & /company/our-process/ */
+/* Pairs cleanly with src/styles/about-us.css — strictly 0-Box Swiss Geometry */
+
+/* ---------- Approach Hero: Architectural Coordinate Grid + Dual Pastel Wedges (Distinct 2-Col Split) ---------- */
+.ap-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(92px, 10.5vh, 118px) 0 clamp(30px, 3.6vw, 44px);
+  background: var(--paper);
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+}
+
+.ap-hero-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ap-grid-field {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(23, 24, 28, 0.048) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(23, 24, 28, 0.048) 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask-image: radial-gradient(68% 92% at 88% 22%, #000 0%, transparent 74%);
+  mask-image: radial-gradient(68% 92% at 88% 22%, #000 0%, transparent 74%);
+}
+
+.ap-wedge {
+  position: absolute;
+  top: -48px;
+  bottom: -48px;
+  clip-path: polygon(22% 0, 100% 0, 78% 100%, 0 100%);
+  transform: translate3d(0, var(--ab-hero-shift, 0px), 0);
+  will-change: transform;
+}
+
+.ap-wedge-a {
+  right: 10%;
+  width: 24%;
+  background: rgba(134, 210, 251, 0.24);
+}
+
+.ap-wedge-b {
+  right: -4%;
+  width: 22%;
+  top: -24px;
+  background: rgba(169, 167, 245, 0.22);
+  transform: translate3d(0, calc(var(--ab-hero-shift, 0px) * 1.35), 0);
+}
+
+.ap-hero-in {
+  position: relative;
+  z-index: 1;
+}
+
+.ap-hero-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 24px;
+  padding-bottom: clamp(16px, 2vw, 22px);
+  margin-bottom: clamp(22px, 2.8vw, 34px);
+  border-bottom: 1px solid var(--line);
+}
+
+.ap-hero-bar .ab-crumb {
+  margin-bottom: 0;
+}
+
+.ap-hero-bar .label {
+  padding-top: 0;
+}
+
+.ap-hero-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(280px, 0.68fr);
+  gap: clamp(24px, 4.4vw, 64px);
+  align-items: end;
+  padding-bottom: clamp(26px, 3.2vw, 38px);
+}
+
+.ap-hero-title-wrap {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+
+.ap-signal-line {
+  display: block;
+  width: 44px;
+  height: 2px;
+  background: var(--orange);
+  transform-origin: left;
+  transform: scaleX(0);
+  animation: apRuleIn 0.75s var(--ease) 0.14s forwards;
+}
+
+@keyframes apRuleIn {
+  to { transform: scaleX(1); }
+}
+
+.ap-hero-title-wrap h1 {
+  font-size: clamp(30px, 3.4vw, 49px);
+  line-height: 1.06;
+  letter-spacing: -0.04em;
+  max-width: 22ch;
+  color: var(--ink);
+}
+
+.ap-hero-aside {
+  border-left: 1px solid var(--line);
+  padding-left: clamp(20px, 2.8vw, 36px);
+  display: grid;
+  gap: 18px;
+  justify-items: start;
+}
+
+.ap-hero-sub {
+  font-size: clamp(14.5px, 1.12vw, 16px);
+  line-height: 1.56;
+  color: var(--ink-2);
+  max-width: 38ch;
+}
+
+.ap-hero-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+}
+
+.ap-strip-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: clamp(18px, 2.1vw, 24px) clamp(16px, 2.2vw, 28px) 2px 0;
+}
+
+.ap-strip-item + .ap-strip-item {
+  padding-left: clamp(16px, 2.2vw, 28px);
+  border-left: 1px solid var(--line);
+}
+
+.ap-strip-item .mega-dot {
+  margin-top: 4px;
+  flex: none;
+}
+
+.ap-strip-copy {
+  display: grid;
+  gap: 4px;
+}
+
+.ap-strip-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.ap-strip-head strong {
+  font: 500 16px/1.2 var(--font-head);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.ap-strip-head span {
+  font: 600 10px/1 var(--font-body);
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+
+.ap-strip-copy p {
+  font-size: 13px;
+  line-height: 1.46;
+  color: var(--muted);
+  max-width: 32ch;
+}
+
+/* ---------- Hero Variant: BG 08 Architectural Dot Field + Orange Edge Bar ---------- */
+.ab-dots-block {
+  position: absolute;
+  right: 0;
+  top: -48px;
+  bottom: -48px;
+  width: 52%;
+  background-image: radial-gradient(rgba(23, 24, 28, 0.16) 1.1px, transparent 1.1px);
+  background-size: 20px 20px;
+  -webkit-mask-image: linear-gradient(235deg, #000 18%, transparent 72%);
+  mask-image: linear-gradient(235deg, #000 18%, transparent 72%);
+  transform: translate3d(0, var(--ab-hero-shift, 0px), 0);
+  will-change: transform;
+}
+
+/* ---------- Approach & Process Dark Sticky Sub-tag & Phase Details ---------- */
+.co-build-kicker {
+  display: inline-block;
+  font: 600 11px/1.2 var(--font-body);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.56);
+  margin-bottom: 2px;
+}
+
+.co-phase-row {
+  scroll-margin-top: 84px;
+}
+
+.co-phase-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-bottom: 2px;
+}
+
+.co-phase-sub {
+  font: 500 11.5px/1.2 var(--font-body);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.58);
+}
+
+.co-phase-bullets {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 22px;
+  margin-top: 10px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.co-phase-bullets li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.co-phase-bullets li .dot {
+  color: var(--c-yellow);
+  font-weight: 600;
+  flex: none;
+}
+
+.co-phase-outcome {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.16);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 10px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.co-phase-outcome strong {
+  font: 600 10.5px/1 var(--font-body);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--c-mint);
+}
+
+/* ---------- Approach Section 04: 0-Box Hairline Contrast (Shortcuts vs Engineering) ---------- */
+.co-contrast-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--ink);
+}
+
+.co-contrast-col {
+  padding: clamp(26px, 3.2vw, 40px) clamp(20px, 3.2vw, 42px) clamp(26px, 3.2vw, 40px) 0;
+  border-bottom: 1px solid var(--line);
+  display: grid;
+  gap: 20px;
+  align-content: start;
+}
+
+.co-contrast-col + .co-contrast-col {
+  padding-left: clamp(20px, 3.2vw, 42px);
+  padding-right: 0;
+  border-left: 1px solid var(--line);
+}
+
+.co-contrast-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.co-contrast-shape {
+  width: 24px;
+  height: 24px;
+  clip-path: polygon(0 18%, 100% 0, 100% 82%, 0 100%);
+  flex: none;
+  transition: transform 0.45s var(--ease);
+}
+
+.co-contrast-col:hover .co-contrast-shape {
+  transform: translateY(-3px) rotate(-3deg);
+}
+
+.co-contrast-head h3 {
+  font: 500 clamp(20px, 1.9vw, 25px)/1.2 var(--font-head);
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.co-contrast-list {
+  display: grid;
+  gap: 14px;
+}
+
+.co-contrast-list li {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+  transition: border-color 0.25s;
+}
+
+.co-contrast-list li:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.co-contrast-col:hover .co-contrast-list li {
+  border-bottom-color: rgba(23, 24, 28, 0.22);
+}
+
+.co-contrast-mark {
+  font: 600 13px/1.4 var(--font-body);
+  color: var(--muted);
+}
+
+.co-contrast-col--engineered .co-contrast-mark {
+  color: var(--orange);
+}
+
+.co-contrast-list strong {
+  display: block;
+  font: 500 15.5px/1.3 var(--font-head);
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.co-contrast-list p {
+  font-size: 14px;
+  line-height: 1.52;
+  color: var(--ink-2);
+}
+
+/* ---------- Process Section 02: Interactive Anchor Step Link Strip ---------- */
+.co-step-link {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+
+.co-step-link .ab-proc-node {
+  transition: transform 0.35s var(--ease), border-color 0.25s;
+}
+
+.co-step-link:hover .ab-proc-node {
+  transform: translateY(-3px) scale(1.06);
+  border-color: var(--ink);
+}
+
+.co-step-link h3 {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.co-step-link h3 .arr {
+  font-size: 15px;
+  color: var(--muted);
+  transition: transform 0.25s var(--ease), color 0.2s;
+}
+
+.co-step-link:hover h3 .arr {
+  color: var(--orange);
+  transform: translateX(4px);
+}
+
+/* ---------- Process Hero: Kinetic Pastel Louver Slats + 6-Stage Progression Split ---------- */
+.pr-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(92px, 10.5vh, 118px) 0 clamp(34px, 4vw, 48px);
+  background: var(--paper);
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+}
+
+.pr-hero-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  -webkit-mask-image: linear-gradient(250deg, #000 0%, rgba(0, 0, 0, 0.55) 38%, transparent 72%);
+  mask-image: linear-gradient(250deg, #000 0%, rgba(0, 0, 0, 0.55) 38%, transparent 72%);
+}
+
+.pr-louver {
+  position: absolute;
+  top: -48px;
+  bottom: -48px;
+  width: 9%;
+  border-left: 1px solid rgba(23, 24, 28, 0.055);
+  will-change: transform;
+}
+
+.pr-louver-1 {
+  right: 36%;
+  background: linear-gradient(180deg, rgba(255, 194, 102, 0.16) 0%, rgba(255, 194, 102, 0.02) 85%);
+  transform: translate3d(0, calc(var(--ab-hero-shift, 0px) * 0.6), 0);
+}
+
+.pr-louver-2 {
+  right: 27%;
+  background: linear-gradient(180deg, rgba(134, 210, 251, 0.18) 0%, rgba(134, 210, 251, 0.02) 85%);
+  transform: translate3d(0, calc(var(--ab-hero-shift, 0px) * 1.0), 0);
+}
+
+.pr-louver-3 {
+  right: 18%;
+  background: linear-gradient(180deg, rgba(169, 167, 245, 0.17) 0%, rgba(169, 167, 245, 0.02) 85%);
+  transform: translate3d(0, calc(var(--ab-hero-shift, 0px) * 0.75), 0);
+}
+
+.pr-louver-4 {
+  right: 9%;
+  background: linear-gradient(180deg, rgba(158, 227, 199, 0.2) 0%, rgba(158, 227, 199, 0.02) 85%);
+  transform: translate3d(0, calc(var(--ab-hero-shift, 0px) * 1.25), 0);
+}
+
+.pr-louver-5 {
+  right: 0;
+  background: linear-gradient(180deg, rgba(233, 177, 246, 0.17) 0%, rgba(233, 177, 246, 0.02) 85%);
+  transform: translate3d(0, calc(var(--ab-hero-shift, 0px) * 0.9), 0);
+}
+
+.pr-hero-in {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: clamp(16px, 2vw, 24px);
+}
+
+.pr-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 20px;
+}
+
+.pr-hero-meta .ab-crumb {
+  margin-bottom: 0;
+}
+
+.pr-hero-meta .label {
+  padding-top: 0;
+}
+
+.pr-hero-head {
+  display: grid;
+  gap: 14px;
+}
+
+.pr-phase-rule {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+  max-width: 340px;
+}
+
+.pr-phase-rule span {
+  display: block;
+  height: 3px;
+  transform-origin: left;
+  transform: scaleX(0);
+  animation: apRuleIn 0.65s var(--ease) calc(0.12s + var(--s, 0) * 0.06s) forwards;
+}
+
+.pr-hero-head h1 {
+  font-size: clamp(30px, 3.5vw, 50px);
+  line-height: 1.06;
+  letter-spacing: -0.04em;
+  max-width: 26ch;
+  color: var(--ink);
+}
+
+.pr-hero-foot {
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+  gap: clamp(24px, 4vw, 52px);
+  align-items: start;
+  padding-top: clamp(20px, 2.5vw, 28px);
+  border-top: 1px solid var(--line);
+}
+
+.pr-hero-lead {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+}
+
+.pr-hero-sub {
+  font-size: clamp(14.5px, 1.15vw, 16px);
+  line-height: 1.56;
+  color: var(--ink-2);
+  max-width: 44ch;
+}
+
+.pr-hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-left: 1px solid var(--line);
+  padding-left: clamp(20px, 2.8vw, 36px);
+}
+
+.pr-stat {
+  padding: 2px clamp(12px, 1.5vw, 20px) 2px 0;
+  display: grid;
+  gap: 5px;
+  align-content: start;
+}
+
+.pr-stat + .pr-stat {
+  padding-left: clamp(12px, 1.5vw, 20px);
+  border-left: 1px solid var(--line);
+}
+
+.pr-stat:last-child {
+  padding-right: 0;
+}
+
+.pr-stat-num {
+  font: 600 10px/1 var(--font-body);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.pr-stat strong {
+  font: 300 clamp(20px, 1.85vw, 26px)/1.12 var(--font-head);
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.pr-stat p {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+/* ---------- Process Closing CTA: Clean Chalk Canvas Band (Zero Gradient Seam Clash) ---------- */
+.ab-close.pr-close {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.ab-close.pr-close::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: min(32%, 340px);
+  height: 2px;
+  background: var(--orange);
+}
+
+.ab-close.pr-close::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 34%;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(23, 24, 28, 0.12) 1px, transparent 1px);
+  background-size: 20px 20px;
+  -webkit-mask-image: linear-gradient(260deg, #000 0%, transparent 72%);
+  mask-image: linear-gradient(260deg, #000 0%, transparent 72%);
+}
+
+.ab-close.pr-close > .wrap {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- Responsive (<= 1080px / <= 720px) ---------- */
+@media (max-width: 1080px) {
+  .ap-hero-main,
+  .pr-hero-foot {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+  .ap-hero-aside {
+    border-left: 0;
+    padding-left: 0;
+    gap: 14px;
+  }
+  .pr-hero-stats {
+    border-left: 0;
+    padding-left: 0;
+    border-top: 1px solid var(--line);
+    padding-top: 20px;
+  }
+  .ap-hero-title-wrap h1 {
+    max-width: 26ch;
+  }
+  .co-contrast-grid {
+    grid-template-columns: 1fr;
+  }
+  .co-contrast-col {
+    padding-right: 0;
+  }
+  .co-contrast-col + .co-contrast-col {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+@media (max-width: 720px) {
+  .ap-hero,
+  .pr-hero {
+    padding-top: 86px;
+  }
+  .ap-hero-bar,
+  .pr-hero-meta {
+    gap: 8px 16px;
+  }
+  .ap-hero-bar {
+    padding-bottom: 14px;
+    margin-bottom: 20px;
+  }
+  .ap-wedge-a {
+    right: 6%;
+    width: 34%;
+    height: 46%;
+    bottom: auto;
+    top: 0;
+  }
+  .ap-wedge-b {
+    right: -6%;
+    width: 30%;
+    height: 42%;
+    bottom: auto;
+    top: 0;
+  }
+  .pr-louver {
+    width: 13%;
+    height: 48%;
+    bottom: auto;
+    top: 0;
+  }
+  .pr-louver-1 { right: 52%; }
+  .pr-louver-2 { right: 39%; }
+  .pr-louver-3 { right: 26%; }
+  .pr-louver-4 { right: 13%; }
+  .pr-louver-5 { right: 0; }
+  .ap-hero-strip,
+  .pr-hero-stats {
+    grid-template-columns: 1fr;
+  }
+  .ap-strip-item,
+  .pr-stat {
+    padding: 16px 0;
+  }
+  .ap-strip-item + .ap-strip-item,
+  .pr-stat + .pr-stat {
+    padding-left: 0;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .ab-dots-block {
+    top: 0;
+    width: 64%;
+    height: 44%;
+    bottom: auto;
+  }
+  .co-phase-bullets {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ap-signal-line,
+  .pr-phase-rule span {
+    transform: none;
+    animation: none;
+  }
+  .ap-wedge,
+  .ap-wedge-b,
+  .pr-louver,
+  .ab-dots-block {
+    transform: none !important;
+    will-change: auto;
+  }
+}

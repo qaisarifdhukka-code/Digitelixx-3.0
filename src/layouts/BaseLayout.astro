@@ -20,6 +20,7 @@ export interface Props {
   canonicalPath?: string;
   noindex?: boolean;
   includeFaqSchema?: boolean;
+  darkHero?: boolean;
 }
 
 const props = Astro.props;
@@ -45,7 +46,7 @@ const props = Astro.props;
       </symbol>
     </svg>
 
-    <Header />
+    <Header darkHero={props.darkHero} />
     <main id="main">
       <slot />
     </main>

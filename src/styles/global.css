@@ -117,8 +117,8 @@
 .nav > .btn { justify-self: end; }
 .brand-logo { display: block; height: clamp(30px, 2.6vw, 36px); width: auto; }
 .brand-logo--light { display: none; }
-.site-header:is(.is-stuck, .has-mega-open, .is-mobile-open) .brand-logo--dark { display: none; }
-.site-header:is(.is-stuck, .has-mega-open, .is-mobile-open) .brand-logo--light { display: block; }
+.site-header:is(.is-stuck, .has-mega-open, .is-mobile-open, .is-dark-hero) .brand-logo--dark { display: none; }
+.site-header:is(.is-stuck, .has-mega-open, .is-mobile-open, .is-dark-hero) .brand-logo--light { display: block; }
 
 .primary { display: flex; align-items: center; justify-self: center; position: static; }
 .nav-menus { position: static; }
@@ -142,37 +142,37 @@
   position: absolute; left: 11px; right: 11px; bottom: 4px; height: 2px;
   background: var(--orange);
 }
-.site-header:is(.is-stuck, .has-mega-open) .primary-items > a,
-.site-header:is(.is-stuck, .has-mega-open) .menu-btn {
+.site-header:is(.is-stuck, .has-mega-open, .is-dark-hero) .primary-items > a,
+.site-header:is(.is-stuck, .has-mega-open, .is-dark-hero) .menu-btn {
   color: rgba(255, 255, 255, 0.78);
 }
-.site-header:is(.is-stuck, .has-mega-open) .primary-items > a:hover,
-.site-header:is(.is-stuck, .has-mega-open) .menu-btn:hover,
-.site-header:is(.is-stuck, .has-mega-open) .menu-btn.is-active,
-.site-header:is(.is-stuck, .has-mega-open) .primary-items > a.is-current,
-.site-header:is(.is-stuck, .has-mega-open) .menu-btn.is-current {
+.site-header:is(.is-stuck, .has-mega-open, .is-dark-hero) .primary-items > a:hover,
+.site-header:is(.is-stuck, .has-mega-open, .is-dark-hero) .menu-btn:hover,
+.site-header:is(.is-stuck, .has-mega-open, .is-dark-hero) .menu-btn.is-active,
+.site-header:is(.is-stuck, .has-mega-open, .is-dark-hero) .primary-items > a.is-current,
+.site-header:is(.is-stuck, .has-mega-open, .is-dark-hero) .menu-btn.is-current {
   color: #fff;
 }
-.site-header:is(.is-stuck, .has-mega-open) .primary-items > a:hover,
-.site-header:is(.is-stuck, .has-mega-open) .menu-btn:hover,
-.site-header:is(.is-stuck, .has-mega-open) .menu-btn.is-active {
+.site-header:is(.is-stuck, .has-mega-open, .is-dark-hero) .primary-items > a:hover,
+.site-header:is(.is-stuck, .has-mega-open, .is-dark-hero) .menu-btn:hover,
+.site-header:is(.is-stuck, .has-mega-open, .is-dark-hero) .menu-btn.is-active {
   background: rgba(255, 255, 255, 0.08);
 }
-.site-header:is(.is-stuck, .has-mega-open) .nav > .btn-dark {
+.site-header:is(.is-stuck, .has-mega-open, .is-dark-hero) .nav > .btn-dark {
   background: #fff; color: var(--ink);
 }
-.site-header:is(.is-stuck, .has-mega-open) .nav > .btn-dark:hover {
+.site-header:is(.is-stuck, .has-mega-open, .is-dark-hero) .nav > .btn-dark:hover {
   background: var(--orange); color: #fff;
 }
 .nav > .btn-dark.is-current {
   background: var(--orange); color: #fff;
 }
-.site-header:is(.is-stuck, .has-mega-open) .nav > .btn-dark.is-current {
+.site-header:is(.is-stuck, .has-mega-open, .is-dark-hero) .nav > .btn-dark.is-current {
   background: var(--orange); color: #fff;
 }
-.site-header:is(.is-stuck, .is-mobile-open) .burger i,
-.site-header:is(.is-stuck, .is-mobile-open) .burger i::before,
-.site-header:is(.is-stuck, .is-mobile-open) .burger i::after {
+.site-header:is(.is-stuck, .is-mobile-open, .is-dark-hero) .burger i,
+.site-header:is(.is-stuck, .is-mobile-open, .is-dark-hero) .burger i::before,
+.site-header:is(.is-stuck, .is-mobile-open, .is-dark-hero) .burger i::after {
   background: #fff;
 }
 .site-header.is-mobile-open .burger[aria-expanded="true"] i {
