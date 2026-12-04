@@ -1,0 +1,440 @@
+/* Dedicated styles for /our-work/ — Editorial 0-Box Showcase Architecture */
+
+/* ---------- 01. Compact Editorial Hero (Paper #FFFFFF + Subtle Grid Hairlines) ---------- */
+.ow-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(92px, 10.5vh, 118px) 0 clamp(30px, 3.6vw, 44px);
+  background: var(--paper);
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+}
+
+.ow-hero-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ow-hero-glow {
+  position: absolute;
+  right: -8%;
+  top: -22%;
+  width: 62%;
+  height: 135%;
+  background: radial-gradient(
+    ellipse 72% 68% at 62% 38%,
+    rgba(201, 238, 255, 0.62) 0%,
+    rgba(217, 247, 223, 0.36) 36%,
+    rgba(255, 226, 181, 0.24) 62%,
+    transparent 78%
+  );
+  transform: translate3d(0, var(--ab-hero-shift, 0px), 0);
+  will-change: transform;
+}
+
+.ow-hero-accent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--orange) 0%, #C9EEFF 52%, #D9F7DF 100%);
+}
+
+.ow-hero-in {
+  position: relative;
+  z-index: 1;
+}
+
+.ow-crumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: clamp(16px, 2vw, 24px);
+  font: 500 12px/1.2 var(--font-body);
+  color: var(--muted);
+}
+
+.ow-crumb a:hover { color: var(--ink); }
+.ow-crumb [aria-current="page"] { color: var(--ink); font-weight: 600; }
+
+.ow-hero-top {
+  display: grid;
+  gap: 13px;
+  max-width: min(820px, 100%);
+  padding-bottom: clamp(24px, 2.8vw, 34px);
+}
+
+.ow-hero-top .label { padding-top: 0; }
+
+.ow-hero-top h1 {
+  font-size: clamp(30px, 3.5vw, 50px);
+  line-height: 1.06;
+  letter-spacing: -0.04em;
+  max-width: 20ch;
+  color: var(--ink);
+}
+
+.ow-hero-sub {
+  max-width: 52ch;
+  font-size: clamp(14.5px, 1.15vw, 16px);
+  line-height: 1.54;
+  color: var(--ink-2);
+}
+
+.ow-hero-actions { padding-top: 4px; }
+
+.ow-hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+}
+
+.ow-hero-stat {
+  padding: clamp(16px, 1.8vw, 20px) clamp(16px, 2.2vw, 28px) 0 0;
+  display: grid;
+  gap: 4px;
+}
+
+.ow-hero-stat + .ow-hero-stat {
+  padding-left: clamp(16px, 2.2vw, 28px);
+  border-left: 1px solid var(--line);
+}
+
+.ow-hero-stat span {
+  font: 600 10px/1 var(--font-body);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.ow-hero-stat strong {
+  font: 300 clamp(19px, 1.9vw, 25px)/1.16 var(--font-head);
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+/* ---------- Shared Section Chromes ---------- */
+.ow-sec {
+  padding: clamp(58px, 7vw, 94px) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.ow-sec--canvas { background: var(--bg); }
+.ow-sec--paper { background: var(--paper); }
+.ow-sec--dark {
+  background: var(--surface-dark);
+  color: #FFFFFF;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.ow-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 36px;
+  margin-bottom: clamp(28px, 3.4vw, 42px);
+}
+
+.ow-head .label {
+  display: block;
+  padding-top: 0;
+  margin-bottom: 10px;
+}
+
+.ow-sec--dark .ow-head .label { color: rgba(255, 255, 255, 0.62); }
+
+.ow-head h2 {
+  font: 300 clamp(28px, 3.4vw, 46px)/1.06 var(--font-head);
+  letter-spacing: -0.035em;
+  color: var(--ink);
+  max-width: 22ch;
+}
+
+.ow-sec--dark .ow-head h2 { color: #FFFFFF; }
+
+.ow-head p {
+  max-width: 42ch;
+  font-size: 14.5px;
+  line-height: 1.56;
+  color: var(--muted);
+}
+
+.ow-sec--dark .ow-head p { color: rgba(255, 255, 255, 0.72); }
+
+/* ---------- 02. Explore Our Work (3-Col Open Hairline Grid on Canvas) ---------- */
+.ow-dir-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--ink);
+}
+
+.ow-dir-cell {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 22px;
+  padding: clamp(24px, 2.8vw, 34px) clamp(18px, 2.4vw, 28px);
+  border-bottom: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  transition: border-color 0.22s;
+}
+
+.ow-dir-cell:nth-child(3n) { border-right: 0; padding-right: 0; }
+.ow-dir-cell:nth-child(3n + 1) { padding-left: 0; }
+.ow-dir-cell:hover { border-bottom-color: var(--ink); }
+
+.ow-dir-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ow-dir-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 600 10px/1 var(--font-body);
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+
+.ow-dir-num {
+  font: 600 11px/1 var(--font-body);
+  letter-spacing: 0.1em;
+  color: var(--orange);
+}
+
+.ow-dir-cell h3 {
+  font: 400 clamp(21px, 2vw, 26px)/1.2 var(--font-head);
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  margin: 16px 0 10px;
+}
+
+.ow-dir-cell p {
+  font-size: 14px;
+  line-height: 1.56;
+  color: var(--ink-2);
+}
+
+.ow-dir-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 500 11.5px/1.2 var(--font-body);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.ow-dir-go .arr { color: var(--orange); transition: transform 0.22s var(--ease); }
+.ow-dir-cell:hover .ow-dir-go .arr { transform: translateX(4px); }
+
+/* ---------- 03. Explore by Development Capability (2x2 Open Hairline Grid on Paper) ---------- */
+.ow-cap-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--ink);
+}
+
+.ow-cap-cell {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  padding: clamp(24px, 3vw, 36px) clamp(18px, 2.8vw, 34px);
+  border-bottom: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+}
+
+.ow-cap-cell:nth-child(2n) { border-right: 0; padding-right: 0; }
+.ow-cap-cell:nth-child(2n + 1) { padding-left: 0; }
+
+.ow-cap-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.ow-cap-kicker {
+  font: 600 10px/1 var(--font-body);
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+
+.ow-cap-cell h3 {
+  font: 300 clamp(24px, 2.3vw, 32px)/1.16 var(--font-head);
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+
+.ow-cap-cell p {
+  font-size: 14.5px;
+  line-height: 1.56;
+  color: var(--ink-2);
+  max-width: 50ch;
+}
+
+.ow-cap-list {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.ow-cap-list li {
+  padding-left: 14px;
+  border-left: 2px solid var(--orange);
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.ow-cap-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font: 500 11.5px/1.2 var(--font-body);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink);
+  border-bottom: 1px solid rgba(23, 24, 28, 0.28);
+  padding-bottom: 4px;
+  align-self: flex-start;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.ow-cap-link:hover {
+  color: var(--orange);
+  border-bottom-color: var(--orange);
+}
+
+/* ---------- 04. Our Engineering Standards (Dark Surface 4-Col Grid) ---------- */
+.ow-std-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.ow-std-cell {
+  padding: clamp(22px, 2.6vw, 32px) clamp(18px, 2.2vw, 26px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  border-right: 1px solid rgba(255, 255, 255, 0.14);
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+
+.ow-std-cell:nth-child(4n) { border-right: 0; padding-right: 0; }
+.ow-std-cell:nth-child(4n + 1) { padding-left: 0; }
+
+.ow-std-num {
+  font: 600 10.5px/1 var(--font-body);
+  letter-spacing: 0.14em;
+  color: var(--orange);
+}
+
+.ow-std-cell h3 {
+  font: 500 18px/1.28 var(--font-head);
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+}
+
+.ow-std-cell p {
+  font-size: 13.5px;
+  line-height: 1.54;
+  color: rgba(255, 255, 255, 0.74);
+}
+
+/* ---------- 05. Closing CTA (BG 07 Pastel Horizon Gradient) ---------- */
+.ow-close {
+  padding: clamp(32px, 3.8vw, 50px) 0;
+  background: linear-gradient(108deg, #FFE2B5 0%, #EFE9FF 54%, #FFFFFF 100%);
+  border-bottom: 1px solid var(--line);
+}
+
+.ow-close-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(240px, 0.85fr);
+  gap: clamp(20px, 4vw, 56px);
+  align-items: center;
+}
+
+.ow-close .label {
+  display: block;
+  padding-top: 0;
+  margin-bottom: 8px;
+}
+
+.ow-close h2 {
+  font: 300 clamp(26px, 2.65vw, 38px)/1.08 var(--font-head);
+  letter-spacing: -0.035em;
+  color: var(--ink);
+  max-width: 24ch;
+}
+
+.ow-close-right { display: grid; gap: 14px; }
+.ow-close-right p { font-size: 14.5px; line-height: 1.5; color: var(--ink-2); max-width: 46ch; }
+.ow-close-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
+.ow-close-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 500 12px/1.2 var(--font-body);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink);
+  border-bottom: 1px solid rgba(23, 24, 28, 0.35);
+  padding-bottom: 4px;
+}
+.ow-close-link:hover { color: var(--orange); border-bottom-color: var(--orange); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1080px) {
+  .ow-dir-grid { grid-template-columns: 1fr; }
+  .ow-dir-cell { border-right: 0; padding-left: 0; padding-right: 0; }
+  .ow-std-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ow-std-cell:nth-child(2n) { border-right: 0; padding-right: 0; }
+  .ow-std-cell:nth-child(2n + 1) { padding-left: 0; }
+}
+
+@media (max-width: 720px) {
+  .ow-hero-stats,
+  .ow-cap-grid,
+  .ow-std-grid,
+  .ow-close-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ow-hero-stat + .ow-hero-stat {
+    padding-left: 0;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    padding-top: 14px;
+  }
+
+  .ow-cap-cell,
+  .ow-std-cell {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    border-right: 0 !important;
+  }
+
+  .ow-hero-glow { width: 100%; opacity: 0.7; }
+  .ow-close { background: linear-gradient(180deg, #FFE2B5 0%, #EFE9FF 55%, #FFFFFF 100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ow-hero-glow { transform: none !important; will-change: auto; }
+}

@@ -372,7 +372,9 @@ export default function HeaderNavMenus({ currentPath = '/' }: HeaderNavMenusProp
               {renderIntroAside(solutionsSection)}
 
               <div className="mega-split-main">
-                <div className="mega-sol-grid">
+                <div
+                  className={`mega-sol-grid${solutionsSection.items.length === 1 ? ' mega-sol-grid--single' : ''}`}
+                >
                   {solutionsSection.items.map((item) => {
                     const itemCurrent = normalizedCurrent === normalizePath(item.href);
                     return (

@@ -1,0 +1,200 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  ARCHITECTURE_MATRIX,
+  CASE_STUDIES,
+  CASE_STUDY_STRIP,
+} from '../../data/ourWorkInnerPages';
+import '../../styles/our-work-inner.css';
+
+const STAGE_PALETTE: Record<
+  'yellow' | 'sky' | 'peri' | 'mint',
+  { tint: string; shape: string }
+> = {
+  yellow: { tint: '#FFEBD0', shape: '#FFC266' },
+  sky: { tint: '#D8F0FE', shape: '#86D2FB' },
+  peri: { tint: '#E4E2FD', shape: '#A9A7F5' },
+  mint: { tint: '#D5F3E6', shape: '#9EE3C7' },
+};
+---
+
+<BaseLayout
+  title="Case Studies — Technical Architecture & Outcomes | Digitelixx"
+  description="Architecture-level case studies from Digitelixx examining problem statements, database modeling, system integrations, and delivery outcomes."
+  canonicalPath="/our-work/case-studies/"
+>
+  <!-- 01. Compact Outcome Hero (Inner Hero C + BG 06 Stepped Diagonal Plane on #FFFFFF) -->
+  <section class="owi-hero-diag">
+    <div class="owi-hero-diag-bg" aria-hidden="true">
+      <div class="owi-hero-diag-plane" />
+    </div>
+
+    <div class="wrap owi-hero-in">
+      <nav class="owi-crumb rise" style="--i:0" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/our-work/">Our Work</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Case Studies</span>
+      </nav>
+
+      <div class="owi-hero-split">
+        <div>
+          <span class="label rise" style="--i:0">CASE STUDIES · TECHNICAL BREAKDOWNS</span>
+          <h1 class="rise" style="--i:1">Architecture decisions behind every shipped outcome.</h1>
+        </div>
+        <div class="owi-hero-aside rise" style="--i:2">
+          <p>
+            Inspect how we structure relational data, third-party integrations, and frontend performance for real business workflows.
+          </p>
+          <a class="btn btn-dark" href="#case-walkthroughs">
+            Jump to Breakdowns <span class="arr" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="owi-cs-strip rise" style="--i:3" aria-label="Case study overview">
+        {
+          CASE_STUDY_STRIP.map((cell) => (
+            <div>
+              <span>{cell.label}</span>
+              <strong>{cell.value}</strong>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 02. Full-Width Case Study Stage Cards (#EEF0F4) -->
+  <section class="owi-sec owi-sec--canvas" id="case-walkthroughs">
+    <div class="wrap">
+      <div class="owi-head reveal">
+        <div>
+          <span class="label">01 · TECHNICAL BREAKDOWNS</span>
+          <h2>Four systems examined end-to-end.</h2>
+        </div>
+        <p>
+          Challenge, architecture decision, and shipped outcome for each build.
+        </p>
+      </div>
+
+      <div class="owi-cs-grid-2">
+        {
+          CASE_STUDIES.map((cs, idx) => {
+            const palette = STAGE_PALETTE[cs.accent];
+            return (
+              <article id={cs.id} class="owi-cs-card reveal" style={`--dl:${idx * 0.05}s`}>
+                <div class="owi-c5-stage" style={`background:${palette.tint}`}>
+                  <span
+                    class="owi-c5-stage-shape"
+                    style={`background:${palette.shape}`}
+                    aria-hidden="true"
+                  />
+                  <span class="owi-c5-stage-tag">{cs.num} · {cs.sector}</span>
+                </div>
+
+                <span class="owi-c5-meta">{cs.client}</span>
+                <h3>{cs.title}</h3>
+
+                <div class="owi-cs-blocks owi-cs-blocks--3">
+                  <div class="owi-cs-block">
+                    <h4>Challenge</h4>
+                    <p>{cs.problem}</p>
+                  </div>
+                  <div class="owi-cs-block">
+                    <h4>Architecture</h4>
+                    <p>{cs.architecture}</p>
+                  </div>
+                  <div class="owi-cs-block">
+                    <h4>Outcome</h4>
+                    <p>{cs.outcome}</p>
+                  </div>
+                </div>
+
+                <div class="owi-cs-foot">
+                  <span class="owi-cs-stack">{cs.stack.join(' · ')}</span>
+                  <a class="owi-link" href="/company/contact-us/">
+                    Discuss Similar Build <span class="arr" aria-hidden="true">→</span>
+                  </a>
+                </div>
+              </article>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 03. Architecture & Handover Hairline Matrix (#FFFFFF) -->
+  <section class="owi-sec owi-sec--paper" id="architecture-matrix">
+    <div class="wrap">
+      <div class="owi-head reveal">
+        <div>
+          <span class="label">02 · SYSTEM MATRIX</span>
+          <h2>Stack, integrations &amp; handover side by side.</h2>
+        </div>
+        <p>
+          A compact technical ledger comparing how each build was structured and transferred to the client.
+        </p>
+      </div>
+
+      <div class="owi-table-wrap reveal">
+        <table class="owi-table">
+          <thead>
+            <tr>
+              <th>Client / Project</th>
+              <th>System Type</th>
+              <th>Core Stack</th>
+              <th>Key Integrations</th>
+              <th>Handover</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              ARCHITECTURE_MATRIX.map((row) => (
+                <tr>
+                  <td>{row.project}</td>
+                  <td>{row.systemType}</td>
+                  <td>{row.coreStack}</td>
+                  <td>{row.integrations}</td>
+                  <td>{row.handover}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04. Compact Closing CTA (BG 03 Warm Chalk) -->
+  <section class="owi-close owi-close--chalk">
+    <div class="wrap">
+      <div class="owi-close-grid reveal">
+        <div>
+          <span class="label">NEXT STEPS</span>
+          <h2>Need an architecture review?</h2>
+        </div>
+        <div class="owi-close-right">
+          <p>
+            Walk through your system goals with our Mumbai engineers or read how we collaborate week by week.
+          </p>
+          <div class="owi-close-actions">
+            <a class="btn btn-dark" href="/company/contact-us/">
+              Book a Discovery Call <span class="arr" aria-hidden="true">→</span>
+            </a>
+            <a class="owi-link" href="/our-work/project-stories/">
+              Read Project Stories <span class="arr" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { initCompanyScrollEffects } from '../../scripts/companyScroll';
+  initCompanyScrollEffects();
+</script>

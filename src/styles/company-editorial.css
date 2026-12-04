@@ -22,12 +22,7 @@
 .ap-grid-field {
   position: absolute;
   inset: 0;
-  background-image:
-    linear-gradient(to right, rgba(23, 24, 28, 0.048) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(23, 24, 28, 0.048) 1px, transparent 1px);
-  background-size: 44px 44px;
-  -webkit-mask-image: radial-gradient(68% 92% at 88% 22%, #000 0%, transparent 74%);
-  mask-image: radial-gradient(68% 92% at 88% 22%, #000 0%, transparent 74%);
+  background: radial-gradient(circle at 86% 24%, rgba(255, 226, 181, 0.26) 0%, transparent 56%);
 }
 
 .ap-wedge {
@@ -181,17 +176,19 @@
   max-width: 32ch;
 }
 
-/* ---------- Hero Variant: BG 08 Architectural Dot Field + Orange Edge Bar ---------- */
+/* ---------- Hero Variant: Soft Sky-Periwinkle Wash + Orange Edge Bar ---------- */
 .ab-dots-block {
   position: absolute;
   right: 0;
   top: -48px;
   bottom: -48px;
   width: 52%;
-  background-image: radial-gradient(rgba(23, 24, 28, 0.16) 1.1px, transparent 1.1px);
-  background-size: 20px 20px;
-  -webkit-mask-image: linear-gradient(235deg, #000 18%, transparent 72%);
-  mask-image: linear-gradient(235deg, #000 18%, transparent 72%);
+  background: radial-gradient(
+    ellipse 74% 68% at 78% 36%,
+    rgba(134, 210, 251, 0.22) 0%,
+    rgba(169, 167, 245, 0.14) 48%,
+    transparent 76%
+  );
   transform: translate3d(0, var(--ab-hero-shift, 0px), 0);
   will-change: transform;
 }
@@ -673,10 +670,11 @@
   bottom: 0;
   width: 34%;
   pointer-events: none;
-  background-image: radial-gradient(rgba(23, 24, 28, 0.12) 1px, transparent 1px);
-  background-size: 20px 20px;
-  -webkit-mask-image: linear-gradient(260deg, #000 0%, transparent 72%);
-  mask-image: linear-gradient(260deg, #000 0%, transparent 72%);
+  background: radial-gradient(
+    ellipse 80% 90% at 88% 50%,
+    rgba(255, 194, 102, 0.16) 0%,
+    transparent 72%
+  );
 }
 
 .ab-close.pr-close > .wrap {

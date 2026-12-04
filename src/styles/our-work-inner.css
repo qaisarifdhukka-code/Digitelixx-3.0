@@ -1,0 +1,1115 @@
+/* Shared 0-Box Architectural Styles for /our-work/{portfolio,case-studies,project-stories}/ */
+
+/* ---------- Shared Section & Typography Primitives ---------- */
+.owi-sec {
+  padding: clamp(64px, 7.2vw, 108px) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.owi-sec--paper { background: var(--paper); color: var(--ink); }
+.owi-sec--canvas { background: var(--bg); color: var(--ink); }
+.owi-sec--dark {
+  background: var(--surface-dark);
+  color: #FFFFFF;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.owi-crumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: clamp(14px, 1.8vw, 22px);
+  font: 500 12px/1.2 var(--font-body);
+  color: var(--muted);
+}
+
+.owi-crumb a:hover { color: var(--ink); }
+.owi-crumb [aria-current="page"] { color: var(--ink); font-weight: 600; }
+
+.owi-crumb--dark { color: rgba(255, 255, 255, 0.62); }
+.owi-crumb--dark a:hover { color: #FFFFFF; }
+.owi-crumb--dark [aria-current="page"] { color: #FFFFFF; }
+
+.owi-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(20px, 3vw, 48px);
+  align-items: end;
+  padding-bottom: clamp(24px, 3vw, 38px);
+  border-bottom: 1px solid var(--line);
+}
+
+.owi-sec--dark .owi-head {
+  border-bottom-color: rgba(255, 255, 255, 0.14);
+}
+
+.owi-head .label { padding-top: 0; margin-bottom: 10px; display: block; }
+.owi-sec--dark .owi-head .label { color: rgba(255, 255, 255, 0.64); }
+
+.owi-head h2 {
+  font-size: clamp(28px, 3.1vw, 44px);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  max-width: 19ch;
+}
+
+.owi-head p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--muted);
+  max-width: 44ch;
+  justify-self: end;
+}
+
+.owi-sec--dark .owi-head p { color: rgba(255, 255, 255, 0.72); }
+
+.owi-num {
+  font: 500 11.5px/1 var(--font-body);
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.owi-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.owi-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 600 13px/1.2 var(--font-body);
+  color: var(--ink);
+  transition: color 0.25s var(--ease);
+}
+
+.owi-link .arr {
+  display: inline-block;
+  transition: transform 0.3s var(--ease);
+}
+
+.owi-link:hover { color: var(--orange); }
+.owi-link:hover .arr { transform: translateX(4px); }
+
+/* ---------- 1. PORTFOLIO HERO (BG 05 Coordinate Blueprint Grid on #EEF0F4) ---------- */
+.owi-hero-grid {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(92px, 10.5vh, 118px) 0 clamp(26px, 3.2vw, 38px);
+  background: var(--bg);
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+}
+
+.owi-hero-grid-bg {
+  position: absolute;
+  inset: -40px 0;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(
+    ellipse 68% 72% at 84% 24%,
+    rgba(255, 194, 102, 0.24) 0%,
+    rgba(134, 210, 251, 0.18) 42%,
+    rgba(169, 167, 245, 0.12) 68%,
+    transparent 82%
+  );
+  transform: translate3d(0, var(--ab-hero-shift, 0px), 0);
+}
+
+.owi-hero-in {
+  position: relative;
+  z-index: 1;
+}
+
+.owi-hero-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  gap: clamp(20px, 3vw, 48px);
+  align-items: end;
+  padding-bottom: clamp(24px, 2.8vw, 34px);
+}
+
+.owi-hero-split .label { padding-top: 0; margin-bottom: 10px; display: block; }
+
+.owi-hero-split h1 {
+  font-size: clamp(29px, 3.45vw, 50px);
+  line-height: 1.06;
+  letter-spacing: -0.04em;
+  max-width: 24ch;
+}
+
+.owi-hero-aside {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+}
+
+.owi-hero-aside p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink-2);
+  max-width: 40ch;
+}
+
+.owi-hero-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+  padding-top: clamp(16px, 2vw, 22px);
+  gap: 16px;
+}
+
+.owi-hero-metric span {
+  display: block;
+  font: 500 10.5px/1 var(--font-body);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.owi-hero-metric strong {
+  font: 400 clamp(17px, 1.5vw, 22px)/1.2 var(--font-head);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+/* ---------- Portfolio Filterable Directory (Concept 05) ---------- */
+.owi-port-wrap {
+  margin-top: clamp(24px, 3vw, 36px);
+}
+
+.owi-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.owi-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+}
+
+.owi-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font: 500 13.5px/1.2 var(--font-body);
+  color: var(--muted);
+  transition: color 0.25s var(--ease);
+}
+
+.owi-tab::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--orange);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s var(--ease);
+}
+
+.owi-tab:hover { color: var(--ink); }
+.owi-tab.is-active { color: var(--ink); font-weight: 600; }
+.owi-tab.is-active::after { transform: scaleX(1); }
+
+.owi-tab-count {
+  font: 500 11px/1 var(--font-body);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.owi-filter-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.owi-select-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.owi-select-label {
+  font: 500 11px/1 var(--font-body);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.owi-select-wrap select {
+  border: 0;
+  border-bottom: 1px solid rgba(23, 24, 28, 0.28);
+  background: transparent;
+  padding: 6px 18px 6px 2px;
+  font: 500 13px/1.3 var(--font-body);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.owi-reset-btn {
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  padding: 4px 0;
+  font: 500 12.5px/1 var(--font-body);
+  color: var(--orange);
+  cursor: pointer;
+}
+
+.owi-c5-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 36px clamp(20px, 3vw, 40px);
+  margin-top: clamp(24px, 3vw, 34px);
+}
+
+.owi-c5-item {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 22px;
+  transition: border-color 0.25s var(--ease);
+}
+
+.owi-c5-item:hover {
+  border-bottom-color: var(--ink);
+}
+
+.owi-c5-link-wrap {
+  display: grid;
+  gap: 13px;
+  align-content: start;
+  color: inherit;
+}
+
+.owi-c5-stage {
+  height: 150px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  padding: 18px;
+}
+
+.owi-c5-stage-shape {
+  position: absolute;
+  right: 10%;
+  top: 14%;
+  width: 42%;
+  height: 76%;
+  clip-path: polygon(0 18%, 100% 0, 100% 82%, 0 100%);
+  opacity: 0.55;
+  transition: transform 0.45s var(--ease);
+}
+
+.owi-c5-item:hover .owi-c5-stage-shape {
+  transform: translateY(-4px) rotate(-2deg);
+}
+
+.owi-c5-stage-tag {
+  position: relative;
+  z-index: 1;
+  font: 600 10px/1 var(--font-body);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.owi-c5-meta {
+  font: 500 11px/1.2 var(--font-body);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.owi-c5-item h3 {
+  font: 500 16px/1.3 var(--font-body);
+  color: var(--ink);
+}
+
+.owi-c5-item h3 .arr {
+  display: inline-block;
+  transition: transform 0.28s var(--ease);
+}
+
+.owi-c5-item:hover h3 .arr {
+  transform: translateX(3px);
+}
+
+.owi-c5-item p {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.owi-empty {
+  padding: 40px 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+/* ---------- Before -> After Transformation Strip (Concept 14) ---------- */
+.owi-ba-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.owi-ba-col {
+  padding: clamp(22px, 2.5vw, 32px) clamp(18px, 2vw, 26px) 0 0;
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+
+.owi-ba-col + .owi-ba-col {
+  padding-left: clamp(18px, 2vw, 26px);
+  border-left: 1px solid var(--line);
+}
+
+.owi-ba-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.owi-swatch-pair {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.owi-swatch {
+  display: inline-block;
+  width: 26px;
+  height: 20px;
+  clip-path: polygon(0 18%, 100% 0, 100% 82%, 0 100%);
+  transition: transform 0.45s var(--ease);
+}
+
+.owi-ba-col:hover .owi-swatch,
+.owi-dark-cell:hover .owi-swatch {
+  transform: translateY(-4px) rotate(-3deg);
+}
+
+.owi-ba-domain {
+  font: 400 clamp(20px, 1.8vw, 24px)/1.22 var(--font-head);
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.owi-ba-block {
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.owi-ba-tag {
+  display: block;
+  font: 600 10.5px/1 var(--font-body);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.owi-ba-block--after .owi-ba-tag { color: var(--ink); }
+
+.owi-ba-block p {
+  font-size: 14px;
+  line-height: 1.58;
+  color: var(--ink-2);
+}
+
+/* ---------- 4-Col Dark Scope Ledger ---------- */
+.owi-dark-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.owi-dark-cell {
+  padding: clamp(22px, 2.5vw, 32px) clamp(16px, 2vw, 24px) 0 0;
+}
+
+.owi-dark-cell + .owi-dark-cell {
+  padding-left: clamp(16px, 2vw, 24px);
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.owi-dark-cell .owi-swatch-pair {
+  margin-bottom: 14px;
+}
+
+.owi-dark-num {
+  font: 500 11.5px/1 var(--font-body);
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.56);
+}
+
+.owi-dark-cell h3 {
+  font-size: 19px;
+  font-weight: 400;
+  color: #FFFFFF;
+  margin-bottom: 8px;
+}
+
+.owi-dark-cell p {
+  font-size: 14px;
+  line-height: 1.58;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* ---------- 2. CASE STUDIES HERO (BG 06 Stepped Diagonal Plane on #FFFFFF) ---------- */
+.owi-hero-diag {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(92px, 10.5vh, 118px) 0 clamp(26px, 3.2vw, 38px);
+  background: var(--paper);
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+}
+
+.owi-hero-diag-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.owi-hero-diag-plane {
+  position: absolute;
+  right: -4%;
+  top: -12%;
+  width: 48%;
+  height: 124%;
+  background: linear-gradient(145deg, rgba(134, 210, 251, 0.24), rgba(169, 167, 245, 0.18));
+  clip-path: polygon(18% 0, 100% 0, 100% 100%, 0 100%);
+  transform: translate3d(0, var(--ab-hero-shift, 0px), 0);
+}
+
+.owi-cs-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+  padding-top: clamp(16px, 2vw, 22px);
+  gap: 16px;
+}
+
+.owi-cs-strip span {
+  display: block;
+  font: 500 10.5px/1 var(--font-body);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.owi-cs-strip strong {
+  font: 400 clamp(17px, 1.5vw, 22px)/1.2 var(--font-head);
+  color: var(--ink);
+}
+
+/* ---------- Sticky Case Study Walkthroughs (Concept 09) ---------- */
+.owi-sticky-sec {
+  position: relative;
+  overflow-x: clip;
+  padding: clamp(64px, 7.2vw, 108px) 0;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+.owi-sticky-layout {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.34fr) minmax(0, 0.66fr);
+  gap: clamp(28px, 4vw, 64px);
+  align-items: start;
+}
+
+.owi-sticky-rail {
+  position: sticky;
+  top: clamp(104px, 14vh, 140px);
+}
+
+.owi-sticky-rail .label { padding-top: 0; margin-bottom: 10px; display: block; }
+
+.owi-sticky-rail h2 {
+  font-size: clamp(25px, 2.4vw, 34px);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  margin-bottom: 20px;
+}
+
+.owi-toc {
+  display: grid;
+  border-top: 1px solid var(--line);
+}
+
+.owi-toc a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+  font: 500 13.5px/1.3 var(--font-body);
+  color: var(--ink-2);
+  transition: color 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+
+.owi-toc a:hover,
+.owi-toc a.is-active {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+
+.owi-cs-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(28px, 3.6vw, 48px) clamp(20px, 3vw, 40px);
+  margin-top: clamp(26px, 3vw, 38px);
+}
+
+.owi-cs-card {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: 96px;
+  transition: border-color 0.25s var(--ease);
+}
+
+.owi-cs-card:hover {
+  border-bottom-color: var(--ink);
+}
+
+.owi-cs-card:hover .owi-c5-stage-shape {
+  transform: translateY(-4px) rotate(-2deg);
+}
+
+.owi-cs-card h3 {
+  font-size: clamp(21px, 1.9vw, 26px);
+  font-weight: 400;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  margin-bottom: 4px;
+}
+
+.owi-cs-list {
+  display: grid;
+  gap: clamp(40px, 5vw, 64px);
+}
+
+.owi-cs-entry {
+  padding-top: clamp(24px, 3vw, 34px);
+  border-top: 2px solid var(--ink);
+  scroll-margin-top: 96px;
+}
+
+.owi-cs-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.owi-cs-client {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 600 12px/1 var(--font-body);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.owi-cs-entry h3 {
+  font-size: clamp(24px, 2.4vw, 34px);
+  font-weight: 300;
+  line-height: 1.14;
+  letter-spacing: -0.03em;
+  margin-bottom: 22px;
+}
+
+.owi-cs-blocks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 32px;
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.owi-cs-blocks--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px 28px;
+}
+
+.owi-cs-block h4 {
+  font: 600 11px/1 var(--font-body);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.owi-cs-block p,
+.owi-cs-block li {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+.owi-cs-block ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.owi-cs-block li::before {
+  content: "→ ";
+  color: var(--orange);
+}
+
+.owi-cs-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 14px;
+}
+
+.owi-cs-stack {
+  font: 500 12.5px/1.3 var(--font-body);
+  color: var(--muted);
+}
+
+/* ---------- Architecture Hairline Table ---------- */
+.owi-table-wrap {
+  margin-top: clamp(24px, 3vw, 36px);
+  overflow-x: auto;
+}
+
+.owi-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 640px;
+}
+
+.owi-table th {
+  text-align: left;
+  padding: 12px 16px 12px 0;
+  border-bottom: 1px solid var(--ink);
+  font: 600 11px/1.2 var(--font-body);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.owi-table td {
+  padding: 16px 16px 16px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.owi-table td:first-child {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* ---------- 3. PROJECT STORIES HERO (Inner Hero Option D + BG 10 Dark Graphite) ---------- */
+.owi-hero-dark {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(96px, 11vh, 124px) 0 clamp(28px, 3.4vw, 42px);
+  background: var(--surface-dark);
+  color: #FFFFFF;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.owi-hero-dark-bg {
+  position: absolute;
+  inset: -40px 0;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(
+    ellipse 60% 70% at 85% 20%,
+    rgba(255, 255, 255, 0.06) 0%,
+    transparent 70%
+  );
+  transform: translate3d(0, var(--ab-hero-shift, 0px), 0);
+}
+
+.owi-hero-dark-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: clamp(24px, 3.5vw, 56px);
+  align-items: end;
+}
+
+.owi-hero-dark-grid .label {
+  padding-top: 0;
+  margin-bottom: 10px;
+  display: block;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.owi-hero-dark-grid h1 {
+  font-size: clamp(29px, 3.45vw, 50px);
+  line-height: 1.06;
+  letter-spacing: -0.04em;
+  max-width: 22ch;
+  margin-bottom: 14px;
+  color: #FFFFFF;
+}
+
+.owi-hero-dark-sub {
+  font-size: 15px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.76);
+  max-width: 48ch;
+}
+
+.owi-hero-facts {
+  display: grid;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.owi-hero-fact {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 13px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.owi-hero-fact span {
+  font: 500 10.5px/1 var(--font-body);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.owi-hero-fact strong {
+  font: 400 16px/1.3 var(--font-head);
+  color: #FFFFFF;
+}
+
+/* ---------- Timeline (Concept 07) ---------- */
+.owi-timeline {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: clamp(24px, 3vw, 36px);
+}
+
+.owi-t-step {
+  padding: 12px 20px 0 0;
+  position: relative;
+}
+
+.owi-t-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.owi-t-node {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font: 600 11.5px/1 var(--font-body);
+  color: var(--ink);
+  border: 1px solid rgba(23, 24, 28, 0.14);
+  transition: transform 0.35s var(--ease);
+}
+
+.owi-t-step:hover .owi-t-node {
+  transform: scale(1.06);
+}
+
+.owi-t-rule {
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+  position: relative;
+  overflow: hidden;
+}
+
+.owi-t-rule i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.8s var(--ease);
+}
+
+.owi-t-step.in .owi-t-rule i {
+  transform: scaleX(1);
+}
+
+.owi-t-phase {
+  display: block;
+  font: 500 10.5px/1 var(--font-body);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.owi-t-step h3 {
+  font-size: 20px;
+  font-weight: 400;
+  margin-bottom: 8px;
+}
+
+.owi-t-step p {
+  font-size: 14px;
+  line-height: 1.58;
+  color: var(--ink-2);
+}
+
+/* ---------- Project Story Chronicles ---------- */
+.owi-stories {
+  display: grid;
+}
+
+.owi-story-row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.36fr) minmax(0, 0.64fr);
+  gap: clamp(24px, 3.5vw, 56px);
+  padding: clamp(28px, 3.6vw, 44px) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.owi-story-meta h3 {
+  font-size: clamp(22px, 2.2vw, 30px);
+  font-weight: 300;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  margin-top: 10px;
+}
+
+.owi-story-cols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.owi-story-cols h4 {
+  font: 600 10.5px/1 var(--font-body);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.owi-story-cols p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+.owi-story-quote {
+  padding-top: 16px;
+}
+
+.owi-story-quote blockquote {
+  margin: 0 0 8px;
+  font: 300 clamp(17px, 1.5vw, 21px)/1.4 var(--font-head);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.owi-story-quote cite {
+  font: 500 12.5px/1.3 var(--font-body);
+  font-style: normal;
+  color: var(--muted);
+}
+
+/* ---------- Concept 06 Pastel Quote Band ---------- */
+.owi-pastel-band {
+  padding: clamp(48px, 5.5vw, 76px) 0;
+  background: linear-gradient(120deg, rgba(169, 167, 245, 0.22), rgba(134, 210, 251, 0.22));
+  border-bottom: 1px solid var(--line);
+}
+
+.owi-pastel-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.28fr) minmax(0, 0.72fr);
+  gap: clamp(20px, 3vw, 48px);
+  align-items: start;
+}
+
+.owi-pastel-inner blockquote {
+  margin: 0 0 12px;
+  font: 300 clamp(22px, 2.4vw, 34px)/1.28 var(--font-head);
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.owi-pastel-inner cite {
+  font: 500 13px/1.3 var(--font-body);
+  font-style: normal;
+  color: var(--ink-2);
+}
+
+/* ---------- Compact Pre-Footer Closing CTA Variants (BG 19, BG 03, BG 12) ---------- */
+.owi-close {
+  position: relative;
+  padding: clamp(32px, 3.8vw, 50px) 0;
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+}
+
+.owi-close--chalk-rule {
+  background: #F6F5F1;
+  border-top: 3px solid var(--orange);
+}
+
+.owi-close--chalk {
+  background: #F4F5F7;
+}
+
+.owi-close--dual-pastel {
+  background: linear-gradient(90deg, rgba(255, 194, 102, 0.22) 0%, rgba(134, 210, 251, 0.22) 100%);
+}
+
+.owi-close-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: clamp(20px, 3vw, 48px);
+  align-items: center;
+}
+
+.owi-close-grid .label { padding-top: 0; margin-bottom: 8px; display: block; }
+
+.owi-close-grid h2 {
+  font-size: clamp(26px, 2.65vw, 38px);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+
+.owi-close-right {
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+}
+
+.owi-close-right p {
+  font-size: 14.5px;
+  line-height: 1.58;
+  color: var(--ink-2);
+  max-width: 44ch;
+}
+
+.owi-close-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+}
+
+/* ---------- Responsive Breakpoints ---------- */
+@media (max-width: 1080px) {
+  .owi-head,
+  .owi-hero-split,
+  .owi-hero-dark-grid,
+  .owi-sticky-layout,
+  .owi-cs-grid-2,
+  .owi-story-row,
+  .owi-pastel-inner,
+  .owi-close-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .owi-head p { justify-self: start; }
+  .owi-sticky-rail { position: static; }
+
+  .owi-dark-grid,
+  .owi-timeline {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 0;
+  }
+
+  .owi-dark-cell:nth-child(odd) { padding-left: 0; border-left: 0; }
+  .owi-c5-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .owi-ba-grid { grid-template-columns: 1fr; }
+  .owi-ba-col + .owi-ba-col {
+    padding-left: 0;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    margin-top: 20px;
+  }
+}
+
+@media (max-width: 720px) {
+  .owi-hero-metrics,
+  .owi-cs-strip,
+  .owi-c5-grid,
+  .owi-cs-blocks,
+  .owi-story-cols,
+  .owi-dark-grid,
+  .owi-timeline {
+    grid-template-columns: 1fr;
+  }
+
+  .owi-dark-cell + .owi-dark-cell {
+    padding-left: 0;
+    border-left: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    padding-top: 20px;
+    margin-top: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .owi-hero-grid-bg,
+  .owi-hero-diag-plane,
+  .owi-hero-dark-bg {
+    transform: none !important;
+  }
+
+  .owi-t-rule i {
+    transform: scaleX(1) !important;
+    transition: none !important;
+  }
+}

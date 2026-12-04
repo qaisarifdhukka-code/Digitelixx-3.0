@@ -1,0 +1,211 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  ENGAGEMENT_MODELS,
+  SERVICE_DELIVERY_STEPS,
+  SERVICE_PRACTICES,
+  type ServiceAccent,
+} from '../../data/services';
+import '../../styles/services.css';
+
+const ACCENT_HEX: Record<ServiceAccent, string> = {
+  yellow: 'var(--c-yellow)',
+  sky: 'var(--c-sky)',
+  peri: 'var(--c-peri)',
+  mint: 'var(--c-mint)',
+  pink: 'var(--c-pink)',
+};
+---
+
+<BaseLayout
+  title="Services — Website, Software, App & API Development | Digitelixx"
+  description="Explore Digitelixx's six core engineering practices: websites, custom software, mobile applications, ecommerce, SaaS, and APIs."
+  canonicalPath="/services/"
+>
+  <!-- 01. Compact Amber/Periwinkle Radial Hero (#EEF0F4, Zero Grid) -->
+  <section class="svc-hero">
+    <div class="svc-hero-bg" aria-hidden="true" />
+    <div class="wrap svc-hero-in">
+      <nav class="svc-crumb rise" style="--i:0" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Services</span>
+      </nav>
+
+      <div class="svc-hero-split">
+        <div>
+          <span class="label rise" style="--i:0">SERVICES · ENGINEERING PRACTICES</span>
+          <h1 class="rise" style="--i:1">Full-stack software, web, and mobile engineering under one roof.</h1>
+        </div>
+
+        <div class="svc-hero-aside rise" style="--i:2">
+          <p>
+            One accountable Mumbai engineering team from initial architecture to production launch.
+          </p>
+          <a class="btn btn-dark" href="#practices">
+            Explore 6 Practices <span class="arr" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="svc-hero-strip rise" style="--i:3" aria-label="Services overview">
+        <div>
+          <span>PRACTICES</span>
+          <strong>06 Core Disciplines</strong>
+        </div>
+        <div>
+          <span>DELIVERY</span>
+          <strong>Web · Software · Apps · APIs</strong>
+        </div>
+        <div>
+          <span>OWNERSHIP</span>
+          <strong>100% Client Repositories</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02. 3x2 Core Engineering Practices (#FFFFFF) -->
+  <section class="svc-sec svc-sec--paper" id="practices">
+    <div class="wrap">
+      <div class="svc-head reveal">
+        <div>
+          <span class="label">01 · CORE PRACTICES</span>
+          <h2>Six disciplines, one codebase standard.</h2>
+        </div>
+        <p>
+          Inspect each practice to review deliverables, architecture choices, and scope options.
+        </p>
+      </div>
+
+      <div class="svc-grid">
+        {
+          SERVICE_PRACTICES.map((item, idx) => (
+            <article class="svc-cell reveal" style={`--dl:${idx * 0.05}s`}>
+              <div>
+                <span class="svc-swatch-pair">
+                  <span
+                    class="svc-swatch"
+                    style={`background:${ACCENT_HEX[item.accent]}`}
+                    aria-hidden="true"
+                  />
+                  <span class="svc-num">{item.num}</span>
+                </span>
+                <h3>{item.title}</h3>
+                <p>{item.summary}</p>
+                <ul class="svc-list">
+                  {item.deliverables.map((del) => (
+                    <li>{del}</li>
+                  ))}
+                </ul>
+              </div>
+
+              <a class="svc-link" href={item.href}>
+                Open Practice <span class="arr" aria-hidden="true">→</span>
+              </a>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 03. Engagement Models (#EEF0F4) -->
+  <section class="svc-sec svc-sec--canvas" id="engagement-models">
+    <div class="wrap">
+      <div class="svc-head reveal">
+        <div>
+          <span class="label">02 · ENGAGEMENT MODELS</span>
+          <h2>Three ways to work with us.</h2>
+        </div>
+        <p>
+          Structured around project clarity, team velocity, and long-term maintenance needs.
+        </p>
+      </div>
+
+      <div class="svc-eng-grid">
+        {
+          ENGAGEMENT_MODELS.map((model, idx) => (
+            <article class="svc-eng-col reveal" style={`--dl:${idx * 0.06}s`}>
+              <span class="svc-swatch-pair">
+                <span
+                  class="svc-swatch"
+                  style={`background:${ACCENT_HEX[model.accent]}`}
+                  aria-hidden="true"
+                />
+                <span class="svc-num">{model.num}</span>
+              </span>
+              <span class="svc-eng-fit">{model.fit}</span>
+              <h3>{model.title}</h3>
+              <p>{model.detail}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 04. Dark Graphite Delivery Workflow (#3B3E46) -->
+  <section class="svc-sec svc-sec--dark" id="how-we-deliver">
+    <div class="wrap">
+      <div class="svc-head reveal">
+        <div>
+          <span class="label">03 · HOW WE DELIVER</span>
+          <h2>Predictable weekly execution.</h2>
+        </div>
+        <p>
+          Clear scoping, early prototypes, and weekly staging builds through to repository handover.
+        </p>
+      </div>
+
+      <div class="svc-wf-grid">
+        {
+          SERVICE_DELIVERY_STEPS.map((step, idx) => (
+            <div class="svc-wf-step reveal" style={`--dl:${idx * 0.08}s`}>
+              <div class="svc-wf-head">
+                <span class="svc-wf-node" style={`background:${ACCENT_HEX[step.accent]}`}>
+                  {step.num}
+                </span>
+                <div class="svc-wf-rule" aria-hidden="true">
+                  <i style={`background:${ACCENT_HEX[step.accent]}`} />
+                </div>
+              </div>
+              <h3>{step.title}</h3>
+              <p>{step.detail}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 05. Compact Closing CTA -->
+  <section class="svc-close">
+    <div class="wrap">
+      <div class="svc-close-grid reveal">
+        <div>
+          <span class="label">NEXT STEPS</span>
+          <h2>Ready to scope your next build?</h2>
+        </div>
+        <div class="svc-close-right">
+          <p>
+            Share your requirements with our Mumbai engineers for a clear timeline and architecture plan.
+          </p>
+          <div class="svc-close-actions">
+            <a class="btn btn-dark" href="/company/contact-us/">
+              Start a Project <span class="arr" aria-hidden="true">→</span>
+            </a>
+            <a class="svc-link" href="/our-work/">
+              Explore Our Work <span class="arr" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { initCompanyScrollEffects } from '../../scripts/companyScroll';
+  initCompanyScrollEffects();
+</script>

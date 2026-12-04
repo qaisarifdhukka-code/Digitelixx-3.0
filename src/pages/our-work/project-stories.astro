@@ -1,0 +1,191 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  PROJECT_STORY_CHRONICLES,
+  STORIES_STUDIO_FACTS,
+  STORY_TIMELINE_STEPS,
+} from '../../data/ourWorkInnerPages';
+import '../../styles/our-work-inner.css';
+
+const ACCENT_HEX: Record<'yellow' | 'sky' | 'peri' | 'mint', string> = {
+  yellow: 'var(--c-yellow)',
+  sky: 'var(--c-sky)',
+  peri: 'var(--c-peri)',
+  mint: 'var(--c-mint)',
+};
+---
+
+<BaseLayout
+  title="Project Stories — From Kickoff to Launch | Digitelixx"
+  description="Behind-the-scenes delivery stories from Digitelixx documenting client collaboration, weekly staging iterations, and clean production launches."
+  canonicalPath="/our-work/project-stories/"
+  darkHero={true}
+>
+  <!-- 01. Compact Dark Graphite Hero (Inner Hero D + BG 10 Ruled Plane on #3B3E46) -->
+  <section class="owi-hero-dark">
+    <div class="owi-hero-dark-bg" aria-hidden="true" />
+
+    <div class="wrap owi-hero-in">
+      <nav class="owi-crumb owi-crumb--dark rise" style="--i:0" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/our-work/">Our Work</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Project Stories</span>
+      </nav>
+
+      <div class="owi-hero-dark-grid">
+        <div>
+          <span class="label rise" style="--i:0">PROJECT STORIES · DELIVERY NARRATIVES</span>
+          <h1 class="rise" style="--i:1">How real builds move from kickoff to launch.</h1>
+          <p class="owi-hero-dark-sub rise" style="--i:2">
+            An honest look at how our Mumbai team scopes requirements, runs weekly staging reviews, and ships without handoff friction.
+          </p>
+        </div>
+
+        <div class="owi-hero-facts rise" style="--i:3" aria-label="Collaboration principles">
+          {
+            STORIES_STUDIO_FACTS.map((fact) => (
+              <div class="owi-hero-fact">
+                <span>{fact.label}</span>
+                <strong>{fact.value}</strong>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02. Horizontal 4-Step Collaboration Timeline (Concept 07 on #FFFFFF) -->
+  <section class="owi-sec owi-sec--paper" id="collaboration-rhythm">
+    <div class="wrap">
+      <div class="owi-head reveal">
+        <div>
+          <span class="label">01 · COLLABORATION RHYTHM</span>
+          <h2>How every project story unfolds.</h2>
+        </div>
+        <p>
+          Transparent milestones, direct engineer communication, and weekly staging URLs keep every stakeholder aligned.
+        </p>
+      </div>
+
+      <div class="owi-timeline">
+        {
+          STORY_TIMELINE_STEPS.map((step, idx) => (
+            <div class="owi-t-step reveal" style={`--dl:${idx * 0.08}s`}>
+              <div class="owi-t-head">
+                <span class="owi-t-node" style={`background:${ACCENT_HEX[step.accent]}`}>
+                  {step.num}
+                </span>
+                <div class="owi-t-rule" aria-hidden="true">
+                  <i style={`background:${ACCENT_HEX[step.accent]}`} />
+                </div>
+              </div>
+              <h3>{step.title}</h3>
+              <p>{step.detail}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 03. Project Story Chronicles (#EEF0F4) -->
+  <section class="owi-sec owi-sec--canvas" id="chronicles">
+    <div class="wrap">
+      <div class="owi-head reveal">
+        <div>
+          <span class="label">02 · DELIVERY CHRONICLES</span>
+          <h2>Three launches, step by step.</h2>
+        </div>
+        <p>
+          How initial operational friction turned into structured, client-owned software.
+        </p>
+      </div>
+
+      <div class="owi-stories">
+        {
+          PROJECT_STORY_CHRONICLES.map((story, idx) => (
+            <article class="owi-story-row reveal" style={`--dl:${idx * 0.06}s`}>
+              <div class="owi-story-meta">
+                <span class="owi-cs-client">
+                  <span class="owi-dot" style={`background:${ACCENT_HEX[story.accent]}`} aria-hidden="true" />
+                  {story.num} · {story.client}
+                </span>
+                <h3>{story.title}</h3>
+              </div>
+
+              <div>
+                <div class="owi-story-cols">
+                  <div>
+                    <h4>01 · Kickoff Challenge</h4>
+                    <p>{story.kickoff}</p>
+                  </div>
+                  <div>
+                    <h4>02 · Weekly Iteration</h4>
+                    <p>{story.iteration}</p>
+                  </div>
+                  <div>
+                    <h4>03 · Launch &amp; Handover</h4>
+                    <p>{story.launch}</p>
+                  </div>
+                </div>
+
+                <div class="owi-story-quote">
+                  <blockquote>{story.quote}</blockquote>
+                  <cite>{story.attribution}</cite>
+                </div>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 04. Full-Bleed Pastel Editorial Quote Band (Concept 06) -->
+  <section class="owi-pastel-band">
+    <div class="wrap">
+      <div class="owi-pastel-inner reveal">
+        <span class="label" style="padding-top:6px;">CLIENT PERSPECTIVE</span>
+        <div>
+          <blockquote>
+            “Direct access to the engineers building our product meant decisions took minutes, not ticket queues—and the final codebase was clean enough for our own team to extend.”
+          </blockquote>
+          <cite>Engineering &amp; Operations Partners · Mumbai &amp; UAE</cite>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05. Compact Closing CTA (BG 12 Dual-Pastel Signal Strip) -->
+  <section class="owi-close owi-close--dual-pastel">
+    <div class="wrap">
+      <div class="owi-close-grid reveal">
+        <div>
+          <span class="label">NEXT STEPS</span>
+          <h2>Ready to write your build story?</h2>
+        </div>
+        <div class="owi-close-right">
+          <p>
+            Start with a focused discovery call or browse our shipped portfolio across web, software, and mobile.
+          </p>
+          <div class="owi-close-actions">
+            <a class="btn btn-dark" href="/company/contact-us/">
+              Start a Project <span class="arr" aria-hidden="true">→</span>
+            </a>
+            <a class="owi-link" href="/our-work/portfolio/">
+              View Portfolio <span class="arr" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { initCompanyScrollEffects } from '../../scripts/companyScroll';
+  initCompanyScrollEffects();
+</script>

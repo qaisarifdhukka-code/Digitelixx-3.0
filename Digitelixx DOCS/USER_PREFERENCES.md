@@ -37,7 +37,16 @@ Every task falls into one of two scenarios, and **both scenarios share the same 
 1. **Strict 0-Box Policy Across Every Page:**
    - Open canvas (`#EEF0F4`, `#FFFFFF`, `#3B3E46` dark graphite) divided **only by `1px` hairlines** — zero white/grey card rectangles, zero bordered boxes around forms/copy/stats/switchers, zero rounded pill tag clutter, zero 5-star ratings or circular avatars.
    - If a section looks like a boxed/framed card widget (e.g., an enclosed interactive panel with a left color border), remove or flatten it onto an open grid.
-2. **Same UI Kit Language & Clean Transitions:**
+2. **No Background Grids Anywhere on the Website (Locked 2026-12-04):**
+   - **Never** use repeating coordinate grids, square/line grids, dot-matrix grids, or horizontal/vertical ruled-line grids in any hero or section background (`background-image` + `background-size` grids).
+   - Use clean flat surfaces (`#EEF0F4`, `#FFFFFF`, `#3B3E46`), soft pastel radial washes, or clean geometric planes/glass panes instead; `1px` hairlines are strictly for structural content dividers, never decorative background grids.
+3. **Low-Copy, Anti-Clutter Rule (Locked 2026-12-04):**
+   - Keep every section crisp, airy, and scannable — avoid long multi-sentence paragraphs, dense bullet walls, or excessive text inside grid cells.
+   - Aim for **1 short sentence (8–16 words)** per card/cell summary, hero aside, and section intro; let whitespace, typography, and `1px` hairlines breathe.
+4. **Signature Minimal Components (Locked 2026-12-04):**
+   - Multi-column value/scope/principle strips should use Digitelixx's **skewed pastel swatch (`clip-path: polygon(0 18%, 100% 0, 100% 82%, 0 100%)`) + `01–04` index** above `Inter Tight` headings and `1px` vertical hairlines.
+   - Step-by-step timelines/processes should use **numbered pastel circle nodes (`01–06`) paired with a horizontal `1px` hairline rule** above crisp titles and 1-sentence copy.
+5. **Same UI Kit Language & Clean Transitions:**
    - Follow [`DESIGN_SYSTEM.md`](./DESIGN_SYSTEM.md) and match the approved `/ui-kit/` backgrounds/concepts cleanly instead of inventing generic AI-template visuals.
    - Always check font sizing on inner `h1` and `h2` against Tailwind CSS v4 Preflight (`global.css` `.sec h2` does not automatically apply to custom classes like `.ab-sec h2` or `.ab-close h2` unless explicitly styled).
 

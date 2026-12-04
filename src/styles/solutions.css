@@ -1,0 +1,482 @@
+/* Dedicated 0-Box, Grid-Free Styles for /solutions/ and /solutions/dms/ */
+
+/* ---------- 1. Solutions Hub Hero (#FFFFFF + Soft Sky/Yellow Wash) ---------- */
+.sol-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(92px, 10.5vh, 118px) 0 clamp(26px, 3.2vw, 38px);
+  background: var(--paper);
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+}
+
+.sol-hero-bg {
+  position: absolute;
+  inset: -40px 0;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(
+    ellipse 64% 72% at 84% 24%,
+    rgba(134, 210, 251, 0.28) 0%,
+    rgba(255, 194, 102, 0.2) 45%,
+    transparent 78%
+  );
+  transform: translate3d(0, var(--ab-hero-shift, 0px), 0);
+}
+
+/* ---------- 2. DMS Dark Graphite Hero (#3B3E46) ---------- */
+.sol-hero-dark {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(96px, 11vh, 124px) 0 clamp(28px, 3.4vw, 42px);
+  background: var(--surface-dark);
+  color: #FFFFFF;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.sol-hero-dark-bg {
+  position: absolute;
+  inset: -40px 0;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(
+    ellipse 60% 70% at 84% 20%,
+    rgba(255, 255, 255, 0.07) 0%,
+    transparent 70%
+  );
+  transform: translate3d(0, var(--ab-hero-shift, 0px), 0);
+}
+
+.sol-hero-in { position: relative; z-index: 1; }
+
+.sol-crumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: clamp(14px, 1.8vw, 22px);
+  font: 500 12px/1.2 var(--font-body);
+  color: var(--muted);
+}
+
+.sol-crumb a:hover { color: var(--ink); }
+.sol-crumb [aria-current="page"] { color: var(--ink); font-weight: 600; }
+
+.sol-hero-dark .sol-crumb { color: rgba(255, 255, 255, 0.62); }
+.sol-hero-dark .sol-crumb a:hover,
+.sol-hero-dark .sol-crumb [aria-current="page"] { color: #FFFFFF; }
+
+.sol-hero-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  gap: clamp(20px, 3vw, 48px);
+  align-items: end;
+  padding-bottom: clamp(24px, 2.8vw, 34px);
+}
+
+.sol-hero-split .label { padding-top: 0; margin-bottom: 10px; display: block; }
+.sol-hero-dark .sol-hero-split .label { color: rgba(255, 255, 255, 0.65); }
+
+.sol-hero-split h1 {
+  font-size: clamp(29px, 3.45vw, 50px);
+  line-height: 1.06;
+  letter-spacing: -0.04em;
+  max-width: 24ch;
+}
+
+.sol-hero-dark .sol-hero-split h1 { color: #FFFFFF; }
+
+.sol-hero-aside {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+}
+
+.sol-hero-aside p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink-2);
+  max-width: 38ch;
+}
+
+.sol-hero-dark .sol-hero-aside p { color: rgba(255, 255, 255, 0.76); }
+
+.sol-hero-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+  padding-top: clamp(16px, 2vw, 22px);
+  gap: 16px;
+}
+
+.sol-hero-dark .sol-hero-strip { border-top-color: rgba(255, 255, 255, 0.16); }
+
+.sol-hero-strip span {
+  display: block;
+  font: 500 10.5px/1 var(--font-body);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.sol-hero-dark .sol-hero-strip span { color: rgba(255, 255, 255, 0.6); }
+
+.sol-hero-strip strong {
+  font: 400 clamp(17px, 1.5vw, 22px)/1.2 var(--font-head);
+  color: var(--ink);
+}
+
+.sol-hero-dark .sol-hero-strip strong { color: #FFFFFF; }
+
+/* ---------- Sections ---------- */
+.sol-sec {
+  padding: clamp(64px, 7.2vw, 108px) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.sol-sec--paper { background: var(--paper); color: var(--ink); }
+.sol-sec--canvas { background: var(--bg); color: var(--ink); }
+
+.sol-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(20px, 3vw, 48px);
+  align-items: end;
+  padding-bottom: clamp(24px, 3vw, 38px);
+  border-bottom: 1px solid var(--line);
+}
+
+.sol-head .label { padding-top: 0; margin-bottom: 10px; display: block; }
+
+.sol-head h2 {
+  font-size: clamp(28px, 3.1vw, 44px);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  max-width: 19ch;
+}
+
+.sol-head p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--muted);
+  max-width: 42ch;
+  justify-self: end;
+}
+
+/* ---------- Signature Swatch + Index ---------- */
+.sol-swatch-pair {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sol-swatch {
+  display: inline-block;
+  width: 26px;
+  height: 20px;
+  clip-path: polygon(0 18%, 100% 0, 100% 82%, 0 100%);
+  transition: transform 0.45s var(--ease);
+}
+
+.sol-num {
+  font: 500 11.5px/1 var(--font-body);
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Solutions Directory Grid (Concept 05 Cards on #EEF0F4) ---------- */
+.sol-dir-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 36px clamp(20px, 3vw, 40px);
+  margin-top: clamp(26px, 3vw, 38px);
+}
+
+.sol-dir-card {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 22px;
+  transition: border-color 0.25s var(--ease);
+}
+
+.sol-dir-card:hover { border-bottom-color: var(--ink); }
+
+.sol-dir-link {
+  display: grid;
+  gap: 13px;
+  align-content: start;
+  color: inherit;
+}
+
+.sol-dir-stage {
+  height: 165px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  padding: 18px;
+}
+
+.sol-dir-shape {
+  position: absolute;
+  right: 10%;
+  top: 14%;
+  width: 42%;
+  height: 76%;
+  clip-path: polygon(0 18%, 100% 0, 100% 82%, 0 100%);
+  opacity: 0.55;
+  transition: transform 0.45s var(--ease);
+}
+
+.sol-dir-card:hover .sol-dir-shape { transform: translateY(-4px) rotate(-2deg); }
+
+.sol-dir-tag {
+  position: relative;
+  z-index: 1;
+  font: 600 10px/1 var(--font-body);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.sol-dir-meta {
+  font: 500 11px/1.2 var(--font-body);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.sol-dir-card h3 {
+  font: 500 17px/1.3 var(--font-body);
+  color: var(--ink);
+}
+
+.sol-dir-card h3 .arr {
+  display: inline-block;
+  transition: transform 0.28s var(--ease);
+}
+
+.sol-dir-card:hover h3 .arr { transform: translateX(3px); }
+
+.sol-dir-card p {
+  font-size: 13.5px;
+  line-height: 1.52;
+  color: var(--muted);
+}
+
+/* ---------- 3-Col Strips (Advantages / Roles) ---------- */
+.sol-3col {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.sol-3col-cell {
+  padding: clamp(24px, 2.8vw, 34px) clamp(18px, 2.2vw, 28px) 0 0;
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+
+.sol-3col-cell + .sol-3col-cell {
+  padding-left: clamp(18px, 2.2vw, 28px);
+  border-left: 1px solid var(--line);
+}
+
+.sol-3col-cell:hover .sol-swatch,
+.sol-2col-cell:hover .sol-swatch {
+  transform: translateY(-4px) rotate(-3deg);
+}
+
+.sol-3col-cell h3 {
+  font-size: clamp(20px, 1.8vw, 24px);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+}
+
+.sol-3col-cell p {
+  font-size: 14.5px;
+  line-height: 1.58;
+  color: var(--muted);
+}
+
+.sol-role-list {
+  list-style: none;
+  padding: 12px 0 0;
+  margin: 0;
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.sol-role-list li::before {
+  content: "— ";
+  color: var(--orange);
+}
+
+/* ---------- 2x2 Modules Grid (on /solutions/dms/) ---------- */
+.sol-2col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.sol-2col-cell {
+  padding: clamp(24px, 2.8vw, 36px) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.sol-2col-cell:nth-child(odd) {
+  padding-right: clamp(20px, 2.8vw, 40px);
+  border-right: 1px solid var(--line);
+}
+
+.sol-2col-cell:nth-child(even) {
+  padding-left: clamp(20px, 2.8vw, 40px);
+}
+
+.sol-2col-cell h3 {
+  font-size: clamp(20px, 1.8vw, 25px);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  margin: 14px 0 8px;
+}
+
+.sol-2col-cell p {
+  font-size: 14.5px;
+  line-height: 1.58;
+  color: var(--muted);
+}
+
+/* ---------- Numbered Pastel Node Workflow ---------- */
+.sol-wf-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: clamp(24px, 3vw, 36px);
+}
+
+.sol-wf-step { padding: 12px 20px 0 0; }
+
+.sol-wf-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.sol-wf-node {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font: 600 11.5px/1 var(--font-body);
+  color: var(--ink);
+  border: 1px solid rgba(23, 24, 28, 0.14);
+  transition: transform 0.35s var(--ease);
+}
+
+.sol-wf-step:hover .sol-wf-node { transform: scale(1.06); }
+
+.sol-wf-rule {
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.sol-wf-rule i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.8s var(--ease);
+}
+
+.sol-wf-step.in .sol-wf-rule i { transform: scaleX(1); }
+.sol-wf-step h3 { font-size: 19px; font-weight: 400; margin-bottom: 8px; }
+.sol-wf-step p { font-size: 14px; line-height: 1.58; color: var(--muted); }
+
+/* ---------- Compact Closing CTA ---------- */
+.sol-close {
+  padding: clamp(36px, 4.2vw, 56px) 0;
+  background: linear-gradient(105deg, rgba(134, 210, 251, 0.24) 0%, rgba(255, 194, 102, 0.16) 48%, #FFFFFF 100%);
+  border-bottom: 1px solid var(--line);
+}
+
+.sol-close-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: clamp(20px, 3vw, 48px);
+  align-items: center;
+}
+
+.sol-close-grid .label { padding-top: 0; margin-bottom: 8px; display: block; }
+.sol-close-grid h2 { font-size: clamp(26px, 2.65vw, 38px); line-height: 1.08; letter-spacing: -0.035em; }
+.sol-close-right { display: grid; gap: 14px; justify-items: start; }
+.sol-close-right p { font-size: 14.5px; line-height: 1.58; color: var(--ink-2); max-width: 44ch; }
+.sol-close-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
+
+.sol-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 600 13px/1.2 var(--font-body);
+  color: var(--ink);
+  transition: color 0.25s var(--ease);
+}
+.sol-link .arr { display: inline-block; transition: transform 0.3s var(--ease); }
+.sol-link:hover { color: var(--orange); }
+.sol-link:hover .arr { transform: translateX(4px); }
+
+@media (max-width: 1080px) {
+  .sol-hero-split,
+  .sol-head,
+  .sol-close-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sol-dir-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sol-head p { justify-self: start; }
+  .sol-3col { grid-template-columns: 1fr; }
+  .sol-3col-cell + .sol-3col-cell {
+    padding-left: 0;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    margin-top: 22px;
+  }
+
+  .sol-wf-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 0;
+  }
+}
+
+@media (max-width: 720px) {
+  .sol-hero-strip,
+  .sol-dir-grid,
+  .sol-2col,
+  .sol-wf-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sol-2col-cell:nth-child(odd),
+  .sol-2col-cell:nth-child(even) {
+    padding-left: 0;
+    padding-right: 0;
+    border-left: 0;
+    border-right: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sol-hero-bg,
+  .sol-hero-dark-bg { transform: none !important; }
+  .sol-wf-rule i { transform: scaleX(1) !important; transition: none !important; }
+}

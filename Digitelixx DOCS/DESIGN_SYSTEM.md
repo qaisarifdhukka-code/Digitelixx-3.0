@@ -44,6 +44,7 @@
 - **Angled Glass Panes (`.pane i`):** `clip-path: polygon(0 var(--a, 14%), 100% 0, 100% calc(100% - var(--a, 14%)), 0 100%)`, white translucent linear gradient (`rgba(255,255,255,.8)` -> `.2` -> tint), `backdrop-filter: blur(8px)`, slow vertical `drift` (`10s ease-in-out infinite`) + subtle pointer parallax on `(pointer: fine)`.
 - **Frosted Header (`.site-header.is-stuck`):** `rgba(238, 240, 244, 0.84)` with `backdrop-filter: blur(14px) saturate(1.4)` and `box-shadow: 0 1px 0 var(--line)`.
 - **Open-Canvas Contact Form (`.form`):** Transparent background directly over the softened pastel mesh & glass panes (`.contact .glass { opacity: 0.45 }`, zero outer box), using 2-column underline inputs (`input`, custom-chevron `select`, auto-expanding `textarea`).
+- **No Background Grids Rule (Locked 2026-12-04):** Never use repeating coordinate grids, square/line grids, dot-matrix grids, or ruled-line grids in hero or section backgrounds anywhere on the site. Keep backgrounds clean with solid `#EEF0F4` / `#FFFFFF` / `#3B3E46` surfaces, soft pastel radial washes, or clean geometric planes.
 
 ---
 

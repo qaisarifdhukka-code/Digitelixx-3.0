@@ -1,0 +1,178 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  SOLUTIONS_LIST,
+  SOLUTION_ADVANTAGES,
+  type SolutionAccent,
+} from '../../data/solutions';
+import '../../styles/solutions.css';
+
+const ACCENT_HEX: Record<Exclude<SolutionAccent, 'pink'>, string> = {
+  yellow: 'var(--c-yellow)',
+  sky: 'var(--c-sky)',
+  peri: 'var(--c-peri)',
+  mint: 'var(--c-mint)',
+};
+
+const STAGE_PALETTE: Record<
+  Exclude<SolutionAccent, 'pink'>,
+  { tint: string; shape: string }
+> = {
+  yellow: { tint: '#FFEBD0', shape: '#FFC266' },
+  sky: { tint: '#D8F0FE', shape: '#86D2FB' },
+  peri: { tint: '#E4E2FD', shape: '#A9A7F5' },
+  mint: { tint: '#D5F3E6', shape: '#9EE3C7' },
+};
+---
+
+<BaseLayout
+  title="Solutions — Business Software Systems | Digitelixx"
+  description="Purpose-built business software systems by Digitelixx, featuring our DMS for stock, order, distributor, and billing management."
+  canonicalPath="/solutions/"
+>
+  <!-- 01. Compact Editorial Hero (#FFFFFF + Soft Sky/Yellow Wash) -->
+  <section class="sol-hero">
+    <div class="sol-hero-bg" aria-hidden="true" />
+    <div class="wrap sol-hero-in">
+      <nav class="sol-crumb rise" style="--i:0" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Solutions</span>
+      </nav>
+
+      <div class="sol-hero-split">
+        <div>
+          <span class="label rise" style="--i:0">SOLUTIONS · BUSINESS SYSTEMS</span>
+          <h1 class="rise" style="--i:1">Purpose-built business systems shaped around real operations.</h1>
+        </div>
+
+        <div class="sol-hero-aside rise" style="--i:2">
+          <p>
+            Replace brittle spreadsheets with custom platforms owned outright by your company.
+          </p>
+          <a class="btn btn-dark" href="#solutions-directory">
+            Browse Solutions <span class="arr" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="sol-hero-strip rise" style="--i:3" aria-label="Solutions summary">
+        <div>
+          <span>LISTED SOLUTIONS</span>
+          <strong>{String(SOLUTIONS_LIST.length).padStart(2, '0')} Active System</strong>
+        </div>
+        <div>
+          <span>FOCUS</span>
+          <strong>Operations &amp; Distribution</strong>
+        </div>
+        <div>
+          <span>OWNERSHIP</span>
+          <strong>100% Client Owned</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02. Solutions Directory (#EEF0F4) -->
+  <section class="sol-sec sol-sec--canvas" id="solutions-directory">
+    <div class="wrap">
+      <div class="sol-head reveal">
+        <div>
+          <span class="label">01 · SOLUTIONS DIRECTORY</span>
+          <h2>Systems ready for deployment.</h2>
+        </div>
+        <p>
+          Select a solution below to inspect its modules, roles, and implementation flow.
+        </p>
+      </div>
+
+      <div class="sol-dir-grid">
+        {
+          SOLUTIONS_LIST.map((item, idx) => {
+            const palette = STAGE_PALETTE[item.accent];
+            return (
+              <article class="sol-dir-card reveal" style={`--dl:${idx * 0.06}s`}>
+                <a href={item.href} class="sol-dir-link">
+                  <div class="sol-dir-stage" style={`background:${palette.tint}`}>
+                    <span
+                      class="sol-dir-shape"
+                      style={`background:${palette.shape}`}
+                      aria-hidden="true"
+                    />
+                    <span class="sol-dir-tag">{item.num} · {item.tag}</span>
+                  </div>
+
+                  <span class="sol-dir-meta">{item.meta}</span>
+                  <h3>
+                    <span class="arr" aria-hidden="true">→</span> {item.title}
+                  </h3>
+                  <p>{item.summary}</p>
+                </a>
+              </article>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 03. Why Custom Systems (#FFFFFF) -->
+  <section class="sol-sec sol-sec--paper" id="why-custom">
+    <div class="wrap">
+      <div class="sol-head reveal">
+        <div>
+          <span class="label">02 · WHY CUSTOM SYSTEMS</span>
+          <h2>Built around your exact rules.</h2>
+        </div>
+        <p>
+          Own your operational software without per-user SaaS fees or rigid templates.
+        </p>
+      </div>
+
+      <div class="sol-3col">
+        {
+          SOLUTION_ADVANTAGES.map((adv, idx) => (
+            <article class="sol-3col-cell reveal" style={`--dl:${idx * 0.06}s`}>
+              <span class="sol-swatch-pair">
+                <span class="sol-swatch" style={`background:${ACCENT_HEX[adv.accent]}`} aria-hidden="true" />
+                <span class="sol-num">{adv.num}</span>
+              </span>
+              <h3>{adv.title}</h3>
+              <p>{adv.detail}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 04. Compact Closing CTA -->
+  <section class="sol-close">
+    <div class="wrap">
+      <div class="sol-close-grid reveal">
+        <div>
+          <span class="label">NEXT STEPS</span>
+          <h2>Need a custom operational system?</h2>
+        </div>
+        <div class="sol-close-right">
+          <p>
+            Walk through your stock, order, or distributor workflows with our Mumbai engineering team.
+          </p>
+          <div class="sol-close-actions">
+            <a class="btn btn-dark" href="/company/contact-us/">
+              Start a Project <span class="arr" aria-hidden="true">→</span>
+            </a>
+            <a class="sol-link" href="/solutions/dms/">
+              Inspect DMS Solution <span class="arr" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { initCompanyScrollEffects } from '../../scripts/companyScroll';
+  initCompanyScrollEffects();
+</script>

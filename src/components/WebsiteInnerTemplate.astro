@@ -1,0 +1,217 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { WEB_CAPABILITIES } from '../data/websiteDevelopment';
+import type { WebsiteInnerPageData, WebInnerAccent } from '../data/websiteInnerPages';
+import '../styles/website-inner.css';
+
+export interface Props {
+  data: WebsiteInnerPageData;
+}
+
+const { data } = Astro.props;
+
+const ACCENT_HEX: Record<WebInnerAccent, string> = {
+  yellow: 'var(--c-yellow)',
+  sky: 'var(--c-sky)',
+  peri: 'var(--c-peri)',
+  mint: 'var(--c-mint)',
+  pink: 'var(--c-pink)',
+};
+
+const siblings = WEB_CAPABILITIES.filter((c) => c.href !== `/${data.slug}/`);
+const darkHero = data.heroVariant === 'dark-sheen';
+---
+
+<BaseLayout
+  title={data.seoTitle}
+  description={data.description}
+  canonicalPath={`/${data.slug}/`}
+  darkHero={darkHero}
+>
+  <section class={`wdi-hero wdi-hero--${data.heroVariant}`}>
+    <div class="wdi-hero-bg" aria-hidden="true" />
+    <div class="wrap wdi-hero-in">
+      <nav class="wdi-crumb rise" style="--i:0" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/website-development/">Website Development</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{data.title}</span>
+      </nav>
+
+      <div class="wdi-hero-split">
+        <div>
+          <span class="label rise" style="--i:0">{data.eyebrow}</span>
+          <h1 class="rise" style="--i:1">{data.h1}</h1>
+        </div>
+
+        <div class="wdi-hero-aside rise" style="--i:2">
+          <p>{data.intro}</p>
+          <a
+            class={darkHero ? 'btn btn-light' : 'btn btn-dark'}
+            href="/company/contact-us/"
+          >
+            Scope a Build <span class="arr" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="wdi-hero-strip rise" style="--i:3">
+        {
+          data.stats.map((st) => (
+            <div>
+              <span>{st.label}</span>
+              <strong>{st.value}</strong>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="wdi-sec wdi-sec--paper">
+    <div class="wrap">
+      <div class="wdi-head reveal">
+        <div>
+          <span class="label">01 · WHAT IT SOLVES</span>
+          <h2>{data.challengesTitle}</h2>
+        </div>
+        <p>{data.challengesIntro}</p>
+      </div>
+
+      <div class="wdi-chal-grid">
+        {
+          data.challenges.map((item, idx) => (
+            <article class="wdi-chal-col reveal" style={`--dl:${idx * 0.06}s`}>
+              <span class="wdi-swatch-pair">
+                <span
+                  class="wdi-swatch"
+                  style={`background:${ACCENT_HEX[item.accent]}`}
+                  aria-hidden="true"
+                />
+                <span class="wdi-num">{item.num}</span>
+              </span>
+              <h3>{item.challenge}</h3>
+              <p class="wdi-chal-sol">{item.solution}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="wdi-sec wdi-sec--canvas">
+    <div class="wrap">
+      <div class="wdi-head reveal">
+        <div>
+          <span class="label">02 · CORE DELIVERABLES</span>
+          <h2>{data.deliverablesTitle}</h2>
+        </div>
+        <p>{data.deliverablesIntro}</p>
+      </div>
+
+      <div class="wdi-del-grid">
+        {
+          data.deliverables.map((del, idx) => (
+            <article class="wdi-del-cell reveal" style={`--dl:${idx * 0.05}s`}>
+              <span class="wdi-swatch-pair">
+                <span
+                  class="wdi-swatch"
+                  style={`background:${ACCENT_HEX[del.accent]}`}
+                  aria-hidden="true"
+                />
+                <span class="wdi-num">{del.num}</span>
+              </span>
+              <h3>{del.title}</h3>
+              <p>{del.detail}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="wdi-sec wdi-sec--paper">
+    <div class="wrap">
+      <div class="wdi-head reveal">
+        <div>
+          <span class="label">03 · DELIVERY WORKFLOW</span>
+          <h2>{data.workflowTitle}</h2>
+        </div>
+        <p>{data.workflowIntro}</p>
+      </div>
+
+      <div class="wdi-wf-grid">
+        {
+          data.workflow.map((step, idx) => (
+            <div class="wdi-wf-step reveal" style={`--dl:${idx * 0.08}s`}>
+              <div class="wdi-wf-head">
+                <span class="wdi-wf-node" style={`background:${ACCENT_HEX[step.accent]}`}>
+                  {step.num}
+                </span>
+                <div class="wdi-wf-rule" aria-hidden="true">
+                  <i style={`background:${ACCENT_HEX[step.accent]}`} />
+                </div>
+              </div>
+              <h3>{step.title}</h3>
+              <p>{step.detail}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="wdi-siblings">
+    <div class="wrap wdi-siblings-in">
+      <span class="label">WEBSITE SERVICES</span>
+      <nav class="wdi-siblings-links" aria-label="Other website development pages">
+        {
+          siblings.map((s) => (
+            <a href={s.href} class="wdi-sib-link">
+              {s.title}
+            </a>
+          ))
+        }
+        <a href="/website-development/" class="wdi-sib-link wdi-sib-link--all">
+          All 6 →
+        </a>
+      </nav>
+    </div>
+  </section>
+
+  <section class={`wdi-close wdi-close--${data.accent}`}>
+    <div class="wrap">
+      <div class="wdi-close-grid reveal">
+        <div>
+          <span class="label">NEXT STEPS</span>
+          <h2>{data.ctaTitle}</h2>
+        </div>
+        <div class="wdi-close-right">
+          <p>{data.ctaCopy}</p>
+          <div class="wdi-close-actions">
+            <a class="btn btn-dark" href="/company/contact-us/">
+              Start a Project <span class="arr" aria-hidden="true">→</span>
+            </a>
+            {
+              data.proofHref && data.proofLabel ? (
+                <a class="wdi-link" href={data.proofHref}>
+                  {data.proofLabel} <span class="arr" aria-hidden="true">→</span>
+                </a>
+              ) : (
+                <a class="wdi-link" href="/our-work/">
+                  Explore Our Work <span class="arr" aria-hidden="true">→</span>
+                </a>
+              )
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { initCompanyScrollEffects } from '../scripts/companyScroll';
+  initCompanyScrollEffects();
+</script>

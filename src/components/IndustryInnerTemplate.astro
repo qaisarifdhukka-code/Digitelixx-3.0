@@ -1,0 +1,217 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { INDUSTRY_SECTORS } from '../data/industries';
+import type { IndustryInnerPageData, InnerAccent } from '../data/industriesInnerPages';
+import '../styles/industries-inner.css';
+
+export interface Props {
+  data: IndustryInnerPageData;
+}
+
+const { data } = Astro.props;
+
+const ACCENT_HEX: Record<InnerAccent, string> = {
+  yellow: 'var(--c-yellow)',
+  sky: 'var(--c-sky)',
+  peri: 'var(--c-peri)',
+  mint: 'var(--c-mint)',
+  pink: 'var(--c-pink)',
+};
+
+const siblings = INDUSTRY_SECTORS.filter((s) => s.href !== `/${data.slug}/`);
+const darkHero = data.heroVariant === 'dark-sheen';
+---
+
+<BaseLayout
+  title={data.seoTitle}
+  description={data.description}
+  canonicalPath={`/${data.slug}/`}
+  darkHero={darkHero}
+>
+  <section class={`ini-hero ini-hero--${data.heroVariant}`}>
+    <div class="ini-hero-bg" aria-hidden="true" />
+    <div class="wrap ini-hero-in">
+      <nav class="ini-crumb rise" style="--i:0" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/industries/">Industries</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{data.title}</span>
+      </nav>
+
+      <div class="ini-hero-split">
+        <div>
+          <span class="label rise" style="--i:0">{data.eyebrow}</span>
+          <h1 class="rise" style="--i:1">{data.h1}</h1>
+        </div>
+
+        <div class="ini-hero-aside rise" style="--i:2">
+          <p>{data.intro}</p>
+          <a
+            class={darkHero ? 'btn btn-light' : 'btn btn-dark'}
+            href="/company/contact-us/"
+          >
+            Scope a {data.title} Build <span class="arr" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="ini-hero-strip rise" style="--i:3">
+        {
+          data.stats.map((st) => (
+            <div>
+              <span>{st.label}</span>
+              <strong>{st.value}</strong>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="ini-sec ini-sec--paper">
+    <div class="wrap">
+      <div class="ini-head reveal">
+        <div>
+          <span class="label">01 · CHALLENGES &amp; SOLUTIONS</span>
+          <h2>{data.challengesTitle}</h2>
+        </div>
+        <p>{data.challengesIntro}</p>
+      </div>
+
+      <div class="ini-chal-grid">
+        {
+          data.challenges.map((item, idx) => (
+            <article class="ini-chal-col reveal" style={`--dl:${idx * 0.06}s`}>
+              <span class="ini-swatch-pair">
+                <span
+                  class="ini-swatch"
+                  style={`background:${ACCENT_HEX[item.accent]}`}
+                  aria-hidden="true"
+                />
+                <span class="ini-num">{item.num}</span>
+              </span>
+              <h3>{item.challenge}</h3>
+              <p class="ini-chal-sol">{item.solution}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="ini-sec ini-sec--canvas">
+    <div class="wrap">
+      <div class="ini-head reveal">
+        <div>
+          <span class="label">02 · CORE CAPABILITIES</span>
+          <h2>{data.systemsTitle}</h2>
+        </div>
+        <p>{data.systemsIntro}</p>
+      </div>
+
+      <div class="ini-sys-grid">
+        {
+          data.systems.map((sys, idx) => (
+            <article class="ini-sys-cell reveal" style={`--dl:${idx * 0.05}s`}>
+              <span class="ini-swatch-pair">
+                <span
+                  class="ini-swatch"
+                  style={`background:${ACCENT_HEX[sys.accent]}`}
+                  aria-hidden="true"
+                />
+                <span class="ini-num">{sys.num}</span>
+              </span>
+              <h3>{sys.title}</h3>
+              <p>{sys.detail}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="ini-sec ini-sec--paper">
+    <div class="wrap">
+      <div class="ini-head reveal">
+        <div>
+          <span class="label">03 · DELIVERY WORKFLOW</span>
+          <h2>{data.workflowTitle}</h2>
+        </div>
+        <p>{data.workflowIntro}</p>
+      </div>
+
+      <div class="ini-wf-grid">
+        {
+          data.workflow.map((step, idx) => (
+            <div class="ini-wf-step reveal" style={`--dl:${idx * 0.08}s`}>
+              <div class="ini-wf-head">
+                <span class="ini-wf-node" style={`background:${ACCENT_HEX[step.accent]}`}>
+                  {step.num}
+                </span>
+                <div class="ini-wf-rule" aria-hidden="true">
+                  <i style={`background:${ACCENT_HEX[step.accent]}`} />
+                </div>
+              </div>
+              <h3>{step.title}</h3>
+              <p>{step.detail}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="ini-siblings">
+    <div class="wrap ini-siblings-in">
+      <span class="label">OTHER INDUSTRIES</span>
+      <nav class="ini-siblings-links" aria-label="Other industry pages">
+        {
+          siblings.map((s) => (
+            <a href={s.href} class="ini-sib-link">
+              {s.title}
+            </a>
+          ))
+        }
+        <a href="/industries/" class="ini-sib-link ini-sib-link--all">
+          All 6 →
+        </a>
+      </nav>
+    </div>
+  </section>
+
+  <section class={`ini-close ini-close--${data.accent}`}>
+    <div class="wrap">
+      <div class="ini-close-grid reveal">
+        <div>
+          <span class="label">NEXT STEPS</span>
+          <h2>{data.ctaTitle}</h2>
+        </div>
+        <div class="ini-close-right">
+          <p>{data.ctaCopy}</p>
+          <div class="ini-close-actions">
+            <a class="btn btn-dark" href="/company/contact-us/">
+              Start a Project <span class="arr" aria-hidden="true">→</span>
+            </a>
+            {
+              data.proofHref && data.proofLabel ? (
+                <a class="ini-link" href={data.proofHref}>
+                  {data.proofLabel} <span class="arr" aria-hidden="true">→</span>
+                </a>
+              ) : (
+                <a class="ini-link" href="/our-work/">
+                  Explore Our Work <span class="arr" aria-hidden="true">→</span>
+                </a>
+              )
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { initCompanyScrollEffects } from '../scripts/companyScroll';
+  initCompanyScrollEffects();
+</script>

@@ -1,0 +1,184 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import IndustrySwitcher from '../../components/IndustrySwitcher';
+import { INDUSTRY_SECTORS, INDUSTRY_STANDARDS, type SectorAccent } from '../../data/industries';
+import '../../styles/industries.css';
+
+const ACCENT_HEX: Record<SectorAccent, string> = {
+  yellow: 'var(--c-yellow)',
+  sky: 'var(--c-sky)',
+  peri: 'var(--c-peri)',
+  mint: 'var(--c-mint)',
+  pink: 'var(--c-pink)',
+};
+---
+
+<BaseLayout
+  title="Industries We Serve — Sector Software & App Engineering | Digitelixx"
+  description="Workflow-first websites, custom software, and mobile apps engineered for real estate, retail, healthcare, education, manufacturing, and logistics."
+  canonicalPath="/industries/"
+>
+  <!-- 01. Compact Mint/Sky Editorial Hero (#EEF0F4, Zero Grid) -->
+  <section class="ind-hero">
+    <div class="ind-hero-bg" aria-hidden="true" />
+    <div class="wrap ind-hero-in">
+      <nav class="ind-crumb rise" style="--i:0" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Industries</span>
+      </nav>
+
+      <div class="ind-hero-split">
+        <div>
+          <span class="label rise" style="--i:0">INDUSTRIES · SECTOR ENGINEERING</span>
+          <h1 class="rise" style="--i:1">Software built around how your industry actually operates.</h1>
+        </div>
+
+        <div class="ind-hero-aside rise" style="--i:2">
+          <p>
+            Domain-aware websites, internal portals, and mobile apps tailored to daily sector workflows.
+          </p>
+          <a class="btn btn-dark" href="#sectors">
+            Explore 6 Sectors <span class="arr" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="ind-hero-strip rise" style="--i:3" aria-label="Industries summary">
+        <div>
+          <span>COVERAGE</span>
+          <strong>06 Core Sectors</strong>
+        </div>
+        <div>
+          <span>DELIVERY TRACKS</span>
+          <strong>Web · Software · Apps</strong>
+        </div>
+        <div>
+          <span>ARCHITECTURE</span>
+          <strong>Workflow-First Builds</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02. 3x2 Core Industries Directory (#FFFFFF) -->
+  <section class="ind-sec ind-sec--paper" id="sectors">
+    <div class="wrap">
+      <div class="ind-head reveal">
+        <div>
+          <span class="label">01 · CORE VERTICALS</span>
+          <h2>Six industries we engineer for.</h2>
+        </div>
+        <p>
+          Each vertical pairs custom software architecture with real operational requirements.
+        </p>
+      </div>
+
+      <div class="ind-grid">
+        {
+          INDUSTRY_SECTORS.map((sector, idx) => (
+            <article class="ind-cell reveal" style={`--dl:${idx * 0.05}s`}>
+              <div>
+                <span class="ind-swatch-pair">
+                  <span
+                    class="ind-swatch"
+                    style={`background:${ACCENT_HEX[sector.accent]}`}
+                    aria-hidden="true"
+                  />
+                  <span class="ind-num">{sector.num}</span>
+                </span>
+                <h3>{sector.title}</h3>
+                <p>{sector.summary}</p>
+              </div>
+
+              <a class="ind-link" href={sector.href}>
+                Explore Sector <span class="arr" aria-hidden="true">→</span>
+              </a>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 03. Interactive Sector Fit Switcher (#EEF0F4) -->
+  <section class="ind-sec ind-sec--canvas" id="sector-fit">
+    <div class="wrap">
+      <div class="ind-head reveal">
+        <div>
+          <span class="label">02 · SECTOR ARCHITECTURE</span>
+          <h2>Inspect workflows by vertical.</h2>
+        </div>
+        <p>
+          Select an industry to see the operational bottleneck, engineered systems, and shipped proof.
+        </p>
+      </div>
+
+      <IndustrySwitcher client:idle />
+    </div>
+  </section>
+
+  <!-- 04. Cross-Sector Engineering Standards (#3B3E46) -->
+  <section class="ind-sec ind-sec--dark" id="standards">
+    <div class="wrap">
+      <div class="ind-head reveal">
+        <div>
+          <span class="label">03 · CROSS-SECTOR STANDARDS</span>
+          <h2>Consistent engineering across every vertical.</h2>
+        </div>
+        <p>
+          Every industry build shares strict access control, clean integrations, and full handover.
+        </p>
+      </div>
+
+      <div class="ind-dark-grid">
+        {
+          INDUSTRY_STANDARDS.map((std, idx) => (
+            <div class="ind-dark-cell reveal" style={`--dl:${idx * 0.06}s`}>
+              <span class="ind-swatch-pair">
+                <span
+                  class="ind-swatch"
+                  style={`background:${ACCENT_HEX[std.accent]}`}
+                  aria-hidden="true"
+                />
+                <span class="ind-num">{std.num}</span>
+              </span>
+              <h3>{std.title}</h3>
+              <p>{std.detail}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 05. Compact Closing CTA -->
+  <section class="ind-close">
+    <div class="wrap">
+      <div class="ind-close-grid reveal">
+        <div>
+          <span class="label">NEXT STEPS</span>
+          <h2>Building for a specialized workflow?</h2>
+        </div>
+        <div class="ind-close-right">
+          <p>
+            Share your operational requirements with our Mumbai engineers to map a clean build plan.
+          </p>
+          <div class="ind-close-actions">
+            <a class="btn btn-dark" href="/company/contact-us/">
+              Start a Project <span class="arr" aria-hidden="true">→</span>
+            </a>
+            <a class="ind-link" href="/our-work/">
+              Explore Our Work <span class="arr" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { initCompanyScrollEffects } from '../../scripts/companyScroll';
+  initCompanyScrollEffects();
+</script>

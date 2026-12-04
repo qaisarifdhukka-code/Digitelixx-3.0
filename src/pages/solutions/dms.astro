@@ -1,0 +1,197 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  DMS_IMPLEMENTATION_STEPS,
+  DMS_MODULES,
+  DMS_ROLES,
+  type SolutionAccent,
+} from '../../data/solutions';
+import '../../styles/solutions.css';
+
+const ACCENT_HEX: Record<Exclude<SolutionAccent, 'pink'>, string> = {
+  yellow: 'var(--c-yellow)',
+  sky: 'var(--c-sky)',
+  peri: 'var(--c-peri)',
+  mint: 'var(--c-mint)',
+};
+---
+
+<BaseLayout
+  title="DMS — Stock, Order, Distributor & Billing Management | Digitelixx"
+  description="Custom Distributor Management System (DMS) for live stock control, dealer order pipelines, territory pricing, and GST-ready billing."
+  canonicalPath="/solutions/dms/"
+  darkHero={true}
+>
+  <!-- 01. Compact Dark Graphite Hero (#3B3E46) -->
+  <section class="sol-hero-dark">
+    <div class="sol-hero-dark-bg" aria-hidden="true" />
+    <div class="wrap sol-hero-in">
+      <nav class="sol-crumb rise" style="--i:0" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/solutions/">Solutions</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">DMS</span>
+      </nav>
+
+      <div class="sol-hero-split">
+        <div>
+          <span class="label rise" style="--i:0">SOLUTIONS · DISTRIBUTOR MANAGEMENT SYSTEM</span>
+          <h1 class="rise" style="--i:1">DMS for stock, orders, distributors, and billing.</h1>
+        </div>
+
+        <div class="sol-hero-aside rise" style="--i:2">
+          <p>
+            One role-scoped portal uniting warehouse inventory, dealer orders, and dispatch billing.
+          </p>
+          <a class="btn btn-light" href="/company/contact-us/">
+            Book a DMS Walkthrough <span class="arr" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="sol-hero-strip rise" style="--i:3" aria-label="DMS summary">
+        <div>
+          <span>BUILT FOR</span>
+          <strong>Manufacturers &amp; Dealers</strong>
+        </div>
+        <div>
+          <span>CORE ENGINES</span>
+          <strong>04 Integrated Modules</strong>
+        </div>
+        <div>
+          <span>SHIPPED PROOF</span>
+          <strong>Anand Enterprise DMS</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02. Four Core DMS Modules (#FFFFFF) -->
+  <section class="sol-sec sol-sec--paper" id="modules">
+    <div class="wrap">
+      <div class="sol-head reveal">
+        <div>
+          <span class="label">01 · CORE MODULES</span>
+          <h2>Four engines working as one ledger.</h2>
+        </div>
+        <p>
+          Every order updates stock availability, dealer credit, and dispatch billing in real time.
+        </p>
+      </div>
+
+      <div class="sol-2col">
+        {
+          DMS_MODULES.map((mod, idx) => (
+            <article class="sol-2col-cell reveal" style={`--dl:${idx * 0.05}s`}>
+              <span class="sol-swatch-pair">
+                <span class="sol-swatch" style={`background:${ACCENT_HEX[mod.accent]}`} aria-hidden="true" />
+                <span class="sol-num">{mod.num}</span>
+              </span>
+              <h3>{mod.title}</h3>
+              <p>{mod.detail}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 03. Role-Based Access Matrix (#EEF0F4) -->
+  <section class="sol-sec sol-sec--canvas" id="roles">
+    <div class="wrap">
+      <div class="sol-head reveal">
+        <div>
+          <span class="label">02 · ROLE-BASED ACCESS</span>
+          <h2>Scoped views for every team.</h2>
+        </div>
+        <p>
+          Admins, regional managers, and distributors only see the pricing and orders relevant to them.
+        </p>
+      </div>
+
+      <div class="sol-3col">
+        {
+          DMS_ROLES.map((item, idx) => (
+            <article class="sol-3col-cell reveal" style={`--dl:${idx * 0.06}s`}>
+              <span class="sol-swatch-pair">
+                <span class="sol-swatch" style={`background:${ACCENT_HEX[item.accent]}`} aria-hidden="true" />
+                <span class="sol-num">{item.num}</span>
+              </span>
+              <h3>{item.role}</h3>
+              <ul class="sol-role-list">
+                {item.capabilities.map((cap) => (
+                  <li>{cap}</li>
+                ))}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 04. Implementation Flow (#FFFFFF) -->
+  <section class="sol-sec sol-sec--paper" id="implementation">
+    <div class="wrap">
+      <div class="sol-head reveal">
+        <div>
+          <span class="label">03 · IMPLEMENTATION FLOW</span>
+          <h2>From spreadsheets to live portal.</h2>
+        </div>
+        <p>
+          Staged rollout so regional dealers adopt ordering without disrupting daily dispatch.
+        </p>
+      </div>
+
+      <div class="sol-wf-grid">
+        {
+          DMS_IMPLEMENTATION_STEPS.map((step, idx) => (
+            <div class="sol-wf-step reveal" style={`--dl:${idx * 0.08}s`}>
+              <div class="sol-wf-head">
+                <span class="sol-wf-node" style={`background:${ACCENT_HEX[step.accent]}`}>
+                  {step.num}
+                </span>
+                <div class="sol-wf-rule" aria-hidden="true">
+                  <i style={`background:${ACCENT_HEX[step.accent]}`} />
+                </div>
+              </div>
+              <h3>{step.title}</h3>
+              <p>{step.detail}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 05. Compact Closing CTA -->
+  <section class="sol-close">
+    <div class="wrap">
+      <div class="sol-close-grid reveal">
+        <div>
+          <span class="label">NEXT STEPS</span>
+          <h2>Ready to replace distributor spreadsheets?</h2>
+        </div>
+        <div class="sol-close-right">
+          <p>
+            Book a discovery call to walk through your SKU catalog, dealer tiers, and billing workflow.
+          </p>
+          <div class="sol-close-actions">
+            <a class="btn btn-dark" href="/company/contact-us/">
+              Book a DMS Demo <span class="arr" aria-hidden="true">→</span>
+            </a>
+            <a class="sol-link" href="/our-work/case-studies/#anand-enterprise">
+              Anand Enterprise Case Study <span class="arr" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { initCompanyScrollEffects } from '../../scripts/companyScroll';
+  initCompanyScrollEffects();
+</script>

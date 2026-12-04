@@ -1,0 +1,187 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import WebsiteMatrix from '../../components/WebsiteMatrix';
+import {
+  WEB_CAPABILITIES,
+  WEB_STANDARDS,
+  type WebAccent,
+} from '../../data/websiteDevelopment';
+import '../../styles/website-development.css';
+
+const ACCENT_HEX: Record<WebAccent, string> = {
+  yellow: 'var(--c-yellow)',
+  sky: 'var(--c-sky)',
+  peri: 'var(--c-peri)',
+  mint: 'var(--c-mint)',
+  pink: 'var(--c-pink)',
+};
+---
+
+<BaseLayout
+  title="Website Development Company in Mumbai | Digitelixx"
+  description="Custom business websites, corporate flagships, web applications, and website redesigns engineered for Core Web Vitals by Digitelixx."
+  canonicalPath="/website-development/"
+>
+  <!-- 01. Compact Split Hero + Performance Spec Rail (#FFFFFF, Zero Grid) -->
+  <section class="wd-hero">
+    <div class="wd-hero-bg" aria-hidden="true" />
+    <div class="wrap wd-hero-in">
+      <nav class="wd-crumb rise" style="--i:0" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/services/">Services</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Website Development</span>
+      </nav>
+
+      <div class="wd-hero-grid">
+        <div class="wd-hero-left">
+          <span class="label rise" style="--i:0">SERVICES · WEBSITE DEVELOPMENT</span>
+          <h1 class="rise" style="--i:1">Fast, custom websites engineered for clarity and speed.</h1>
+          <p class="wd-hero-sub rise" style="--i:2">
+            Hand-authored company websites, booking portals, and web applications without template bloat.
+          </p>
+          <a class="btn btn-dark rise" style="--i:2" href="/company/contact-us/">
+            Scope a Website <span class="arr" aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <div class="wd-hero-rail rise" style="--i:3" aria-label="Website benchmarks">
+          <div class="wd-rail-row">
+            <span>CORE WEB VITALS</span>
+            <strong>95+ Speed Target</strong>
+          </div>
+          <div class="wd-rail-row">
+            <span>TYPICAL LAUNCH</span>
+            <strong>3–5 Weeks</strong>
+          </div>
+          <div class="wd-rail-row">
+            <span>OWNERSHIP</span>
+            <strong>100% Client Codebase</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02. 3x2 Capabilities Directory (#EEF0F4) -->
+  <section class="wd-sec wd-sec--canvas" id="capabilities">
+    <div class="wrap">
+      <div class="wd-head reveal">
+        <div>
+          <span class="label">01 · WEBSITE CAPABILITIES</span>
+          <h2>Six focused web engineering tracks.</h2>
+        </div>
+        <p>
+          From bespoke brand flagships to complex web applications and speed-focused redesigns.
+        </p>
+      </div>
+
+      <div class="wd-grid">
+        {
+          WEB_CAPABILITIES.map((cap, idx) => (
+            <article class="wd-cell reveal" style={`--dl:${idx * 0.05}s`}>
+              <div>
+                <span class="wd-swatch-pair">
+                  <span
+                    class="wd-swatch"
+                    style={`background:${ACCENT_HEX[cap.accent]}`}
+                    aria-hidden="true"
+                  />
+                  <span class="wd-num">{cap.num}</span>
+                </span>
+                <h3>{cap.title}</h3>
+                <p>{cap.summary}</p>
+              </div>
+
+              <a class="wd-link" href={cap.href}>
+                Explore <span class="arr" aria-hidden="true">→</span>
+              </a>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 03. Interactive Website Architecture Matrix (#FFFFFF) -->
+  <section class="wd-sec wd-sec--paper" id="architecture-matrix">
+    <div class="wrap">
+      <div class="wd-head reveal">
+        <div>
+          <span class="label">02 · ARCHITECTURE COMPARISON</span>
+          <h2>Right stack for your website goal.</h2>
+        </div>
+        <p>
+          Compare static-first corporate builds, interactive web apps, and zero-downtime migrations.
+        </p>
+      </div>
+
+      <WebsiteMatrix client:idle />
+    </div>
+  </section>
+
+  <!-- 04. Dark Graphite Engineering Standards (#3B3E46) -->
+  <section class="wd-sec wd-sec--dark" id="standards">
+    <div class="wrap">
+      <div class="wd-head reveal">
+        <div>
+          <span class="label">03 · WEB STANDARDS</span>
+          <h2>Built clean from markup to deploy.</h2>
+        </div>
+        <p>
+          Every website ships with semantic HTML, accessible controls, and clean Git history.
+        </p>
+      </div>
+
+      <div class="wd-dark-grid">
+        {
+          WEB_STANDARDS.map((std, idx) => (
+            <div class="wd-dark-cell reveal" style={`--dl:${idx * 0.06}s`}>
+              <span class="wd-swatch-pair">
+                <span
+                  class="wd-swatch"
+                  style={`background:${ACCENT_HEX[std.accent]}`}
+                  aria-hidden="true"
+                />
+                <span class="wd-num">{std.num}</span>
+              </span>
+              <h3>{std.title}</h3>
+              <p>{std.detail}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 05. Compact Closing CTA -->
+  <section class="wd-close">
+    <div class="wrap">
+      <div class="wd-close-grid reveal">
+        <div>
+          <span class="label">NEXT STEPS</span>
+          <h2>Planning a new website or redesign?</h2>
+        </div>
+        <div class="wd-close-right">
+          <p>
+            Share your page goals and timeline with our Mumbai team for a clear scope plan.
+          </p>
+          <div class="wd-close-actions">
+            <a class="btn btn-dark" href="/company/contact-us/">
+              Start a Project <span class="arr" aria-hidden="true">→</span>
+            </a>
+            <a class="wd-link" href="/our-work/case-studies/#al-kabeer">
+              Al-Kabeer Case Study <span class="arr" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { initCompanyScrollEffects } from '../../scripts/companyScroll';
+  initCompanyScrollEffects();
+</script>

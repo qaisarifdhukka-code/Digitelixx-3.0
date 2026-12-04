@@ -1,0 +1,199 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  OUR_WORK_DIRECTORY,
+  DEVELOPMENT_CAPABILITIES,
+  ENGINEERING_STANDARDS,
+} from '../../data/ourWork';
+import '../../styles/our-work.css';
+---
+
+<BaseLayout
+  title="Our Work — Proof Through Purpose-Built Products | DIGITELIXX"
+  description="Explore DIGITELIXX portfolio, technical case studies, and project stories across websites, custom software, mobile applications, and e-commerce."
+  canonicalPath="/our-work/"
+>
+  <!-- 01. Compact Editorial Hero (Paper #FFFFFF + Soft Layered Pastel Horizon Wash) -->
+  <section class="ow-hero">
+    <div class="ow-hero-bg" aria-hidden="true">
+      <div class="ow-hero-glow"></div>
+      <div class="ow-hero-accent"></div>
+    </div>
+
+    <div class="wrap ow-hero-in">
+      <nav class="ow-crumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Our Work</span>
+      </nav>
+
+      <div class="ow-hero-top">
+        <span class="label">OUR WORK · ENGINEERING SHOWCASE</span>
+        <h1>Proof through purpose-built products.</h1>
+        <p class="ow-hero-sub">
+          Explore how DIGITELIXX designs, architects, and ships fast websites, custom business
+          software, and mobile applications from our Mumbai engineering studio.
+        </p>
+        <div class="ow-hero-actions">
+          <a href="#explore-work" class="btn btn-dark">
+            Explore Our Work <span class="arr" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="ow-hero-stats">
+        <div class="ow-hero-stat">
+          <span>Discipline 01</span>
+          <strong>Web</strong>
+        </div>
+        <div class="ow-hero-stat">
+          <span>Discipline 02</span>
+          <strong>Software</strong>
+        </div>
+        <div class="ow-hero-stat">
+          <span>Discipline 03</span>
+          <strong>Applications</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02. Explore Our Work (Canvas #EEF0F4) -->
+  <section id="explore-work" class="ow-sec ow-sec--canvas">
+    <div class="wrap">
+      <div class="ow-head reveal">
+        <div>
+          <span class="label">01 · EXPLORE OUR WORK</span>
+          <h2>Three ways to review what we build and how we ship.</h2>
+        </div>
+        <p>
+          Browse our full shipped portfolio, inspect technical case studies, or read collaborative
+          project stories from kickoff to launch.
+        </p>
+      </div>
+
+      <div class="ow-dir-grid">
+        {
+          OUR_WORK_DIRECTORY.map((item) => (
+            <a href={item.href} class="ow-dir-cell reveal">
+              <div>
+                <div class="ow-dir-top">
+                  <span class="ow-dir-kicker">
+                    <span class={`dot dot--${item.accent}`} aria-hidden="true" />
+                    {item.kicker}
+                  </span>
+                  <span class="ow-dir-num">{item.num}</span>
+                </div>
+                <h3>{item.title}</h3>
+                <p>{item.copy}</p>
+              </div>
+
+              <span class="ow-dir-go">
+                Open {item.title} <span class="arr" aria-hidden="true">→</span>
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 03. Explore by Development Capability (Paper #FFFFFF) -->
+  <section class="ow-sec ow-sec--paper">
+    <div class="wrap">
+      <div class="ow-head reveal">
+        <div>
+          <span class="label">02 · EXPLORE BY DEVELOPMENT CAPABILITY</span>
+          <h2>Documented deliverables across four core engineering tracks.</h2>
+        </div>
+        <p>
+          Every engagement aligns around clear technical scope, documented deliverables, and
+          production reliability.
+        </p>
+      </div>
+
+      <div class="ow-cap-grid">
+        {
+          DEVELOPMENT_CAPABILITIES.map((cap) => (
+            <article class="ow-cap-cell reveal">
+              <div>
+                <div class="ow-cap-meta">
+                  <span class="ow-cap-kicker">{cap.kicker}</span>
+                  <span class="ow-dir-num">{cap.num}</span>
+                </div>
+                <h3>{cap.title}</h3>
+                <p>{cap.summary}</p>
+                <ul class="ow-cap-list">
+                  {cap.deliverables.map((d) => <li>{d}</li>)}
+                </ul>
+              </div>
+
+              <a href={cap.href} class="ow-cap-link">
+                {cap.linkLabel} <span class="arr" aria-hidden="true">→</span>
+              </a>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 04. Our Engineering Standards (Dark Surface #3B3E46) -->
+  <section class="ow-sec ow-sec--dark">
+    <div class="wrap">
+      <div class="ow-head reveal">
+        <div>
+          <span class="label">03 · OUR ENGINEERING STANDARDS</span>
+          <h2>The quality bar behind every release we hand over.</h2>
+        </div>
+        <p>
+          Consistent performance, clean architecture, structured QA, and full repository handover
+          on every engagement.
+        </p>
+      </div>
+
+      <div class="ow-std-grid reveal">
+        {
+          ENGINEERING_STANDARDS.map((std) => (
+            <div class="ow-std-cell">
+              <span class="ow-std-num">{std.num}</span>
+              <h3>{std.title}</h3>
+              <p>{std.detail}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 05. Closing CTA (BG 07 Pastel Horizon Gradient) -->
+  <section class="ow-close">
+    <div class="wrap">
+      <div class="ow-close-grid">
+        <div>
+          <span class="label">NEXT STEPS</span>
+          <h2>Have a project in mind?</h2>
+        </div>
+        <div class="ow-close-right">
+          <p>
+            Share your product goals or technical requirements with our Mumbai team to map a clear
+            scope and milestone plan.
+          </p>
+          <div class="ow-close-actions">
+            <a href="/company/contact-us/" class="btn btn-dark">
+              Start a Project <span class="arr" aria-hidden="true">→</span>
+            </a>
+            <a href="/services/" class="ow-close-link">
+              Explore Services <span class="arr" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { initCompanyScrollEffects } from '../../scripts/companyScroll';
+  initCompanyScrollEffects();
+</script>

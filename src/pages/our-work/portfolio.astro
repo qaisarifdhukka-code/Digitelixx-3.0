@@ -1,0 +1,193 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PortfolioDirectory from '../../components/PortfolioDirectory';
+import {
+  PORTFOLIO_PROJECTS,
+  PORTFOLIO_SCOPE_ITEMS,
+  PORTFOLIO_TRANSFORMATIONS,
+} from '../../data/ourWorkInnerPages';
+import '../../styles/our-work-inner.css';
+
+const ACCENT_HEX: Record<'yellow' | 'sky' | 'peri' | 'mint', string> = {
+  yellow: 'var(--c-yellow)',
+  sky: 'var(--c-sky)',
+  peri: 'var(--c-peri)',
+  mint: 'var(--c-mint)',
+};
+
+const SCOPE_ACCENTS: Array<'yellow' | 'sky' | 'peri' | 'mint'> = ['yellow', 'sky', 'peri', 'mint'];
+---
+
+<BaseLayout
+  title="Portfolio — Shipped Websites, Software & Apps | Digitelixx"
+  description="Browse shipped websites, custom dealer portals, multi-vendor marketplaces, and mobile applications engineered by Digitelixx in Mumbai."
+  canonicalPath="/our-work/portfolio/"
+>
+  <!-- 01. Compact Coordinate Grid Hero (BG 05 on #EEF0F4) -->
+  <section class="owi-hero-grid">
+    <div class="owi-hero-grid-bg" aria-hidden="true" />
+    <div class="wrap owi-hero-in">
+      <nav class="owi-crumb rise" style="--i:0" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/our-work/">Our Work</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Portfolio</span>
+      </nav>
+
+      <div class="owi-hero-split">
+        <div>
+          <span class="label rise" style="--i:0">PORTFOLIO · SHIPPED SYSTEMS</span>
+          <h1 class="rise" style="--i:1">Engineered products shipped across web, software &amp; mobile.</h1>
+        </div>
+        <div class="owi-hero-aside rise" style="--i:2">
+          <p>
+            Filter our production work by engineering discipline or industry to inspect deliverables and underlying stacks.
+          </p>
+          <a class="btn btn-dark" href="/company/contact-us/">
+            Scope a Similar Build <span class="arr" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="owi-hero-metrics rise" style="--i:3" aria-label="Portfolio summary">
+        <div class="owi-hero-metric">
+          <span>FEATURED SYSTEMS</span>
+          <strong>{String(PORTFOLIO_PROJECTS.length).padStart(2, '0')} Production Builds</strong>
+        </div>
+        <div class="owi-hero-metric">
+          <span>CORE TRACKS</span>
+          <strong>Web · Software · Apps</strong>
+        </div>
+        <div class="owi-hero-metric">
+          <span>CODE OWNERSHIP</span>
+          <strong>100% Client Repositories</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02. Filterable 0-Box Portfolio Directory (Concept 05 on #FFFFFF) -->
+  <section class="owi-sec owi-sec--paper" id="directory">
+    <div class="wrap">
+      <div class="owi-head reveal">
+        <div>
+          <span class="label">01 · SHIPPED DIRECTORY</span>
+          <h2>Filter by discipline or sector.</h2>
+        </div>
+        <p>
+          Every system below was designed, engineered, and handed over with clean Git repositories and production documentation.
+        </p>
+      </div>
+
+      <PortfolioDirectory client:load />
+    </div>
+  </section>
+
+  <!-- 03. Before -> After Transformation Strip (Concept 14 on #EEF0F4) -->
+  <section class="owi-sec owi-sec--canvas" id="transformations">
+    <div class="wrap">
+      <div class="owi-head reveal">
+        <div>
+          <span class="label">02 · OPERATIONAL IMPACT</span>
+          <h2>Before &amp; after system delivery.</h2>
+        </div>
+        <p>
+          How replacing fragmented spreadsheets and static brochures changes day-to-day execution.
+        </p>
+      </div>
+
+      <div class="owi-ba-grid">
+        {
+          PORTFOLIO_TRANSFORMATIONS.map((row, idx) => (
+            <article class="owi-ba-col reveal" style={`--dl:${idx * 0.07}s`}>
+              <div class="owi-ba-top">
+                <span class="owi-swatch-pair">
+                  <span
+                    class="owi-swatch"
+                    style={`background:${ACCENT_HEX[row.accent]}`}
+                    aria-hidden="true"
+                  />
+                  <span class="owi-num">{row.num}</span>
+                </span>
+              </div>
+              <h3 class="owi-ba-domain">{row.domain}</h3>
+              <div class="owi-ba-block">
+                <span class="owi-ba-tag">Before</span>
+                <p>{row.before}</p>
+              </div>
+              <div class="owi-ba-block owi-ba-block--after">
+                <span class="owi-ba-tag">After Digitelixx</span>
+                <p>{row.after}</p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 04. Dark Delivery Scope Ledger (#3B3E46) -->
+  <section class="owi-sec owi-sec--dark" id="scope-ledger">
+    <div class="wrap">
+      <div class="owi-head reveal">
+        <div>
+          <span class="label">03 · DELIVERY SCOPE</span>
+          <h2>What ships with every build.</h2>
+        </div>
+        <p>
+          Consistent engineering standards from initial repository setup to final production cutover.
+        </p>
+      </div>
+
+      <div class="owi-dark-grid">
+        {
+          PORTFOLIO_SCOPE_ITEMS.map((item, idx) => (
+            <div class="owi-dark-cell reveal" style={`--dl:${idx * 0.06}s`}>
+              <span class="owi-swatch-pair">
+                <span
+                  class="owi-swatch"
+                  style={`background:${ACCENT_HEX[SCOPE_ACCENTS[idx % SCOPE_ACCENTS.length]]}`}
+                  aria-hidden="true"
+                />
+                <span class="owi-dark-num">{item.num}</span>
+              </span>
+              <h3>{item.title}</h3>
+              <p>{item.detail}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 05. Compact Closing CTA (BG 19 Chalk + Orange Rule) -->
+  <section class="owi-close owi-close--chalk-rule">
+    <div class="wrap">
+      <div class="owi-close-grid reveal">
+        <div>
+          <span class="label">NEXT STEPS</span>
+          <h2>Planning a new build?</h2>
+        </div>
+        <div class="owi-close-right">
+          <p>
+            Share your requirements with our Mumbai engineering team or inspect our deep-dive technical case studies.
+          </p>
+          <div class="owi-close-actions">
+            <a class="btn btn-dark" href="/company/contact-us/">
+              Start a Project <span class="arr" aria-hidden="true">→</span>
+            </a>
+            <a class="owi-link" href="/our-work/case-studies/">
+              Read Case Studies <span class="arr" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { initCompanyScrollEffects } from '../../scripts/companyScroll';
+  initCompanyScrollEffects();
+</script>

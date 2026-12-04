@@ -1,0 +1,463 @@
+/* Shared 0-Box, Grid-Free Styles for /industries/* Inner Pages */
+
+.ini-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(92px, 10.5vh, 118px) 0 clamp(26px, 3.2vw, 38px);
+  border-bottom: 1px solid var(--line);
+}
+
+.ini-hero--paper-plane { background: var(--paper); color: var(--ink); }
+.ini-hero--canvas-wash { background: var(--bg); color: var(--ink); }
+.ini-hero--dark-sheen {
+  background: var(--surface-dark);
+  color: #FFFFFF;
+  border-bottom-color: rgba(255, 255, 255, 0.12);
+}
+
+.ini-hero-bg {
+  position: absolute;
+  inset: -40px 0;
+  pointer-events: none;
+  z-index: 0;
+  transform: translate3d(0, var(--ab-hero-shift, 0px), 0);
+}
+
+.ini-hero--paper-plane .ini-hero-bg {
+  left: auto;
+  width: 46%;
+  clip-path: polygon(18% 0, 100% 0, 100% 100%, 0 100%);
+  background: linear-gradient(145deg, rgba(158, 227, 199, 0.28), rgba(134, 210, 251, 0.18));
+}
+
+.ini-hero--canvas-wash .ini-hero-bg {
+  background: radial-gradient(
+    ellipse 64% 72% at 84% 24%,
+    rgba(255, 194, 102, 0.28) 0%,
+    rgba(134, 210, 251, 0.2) 45%,
+    transparent 78%
+  );
+}
+
+.ini-hero--dark-sheen .ini-hero-bg {
+  background: radial-gradient(
+    ellipse 60% 70% at 84% 20%,
+    rgba(255, 255, 255, 0.07) 0%,
+    transparent 70%
+  );
+}
+
+.ini-hero-in { position: relative; z-index: 1; }
+
+.ini-crumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: clamp(14px, 1.8vw, 22px);
+  font: 500 12px/1.2 var(--font-body);
+  color: var(--muted);
+}
+
+.ini-crumb a:hover { color: var(--ink); }
+.ini-crumb [aria-current="page"] { color: var(--ink); font-weight: 600; }
+
+.ini-hero--dark-sheen .ini-crumb { color: rgba(255, 255, 255, 0.62); }
+.ini-hero--dark-sheen .ini-crumb a:hover,
+.ini-hero--dark-sheen .ini-crumb [aria-current="page"] { color: #FFFFFF; }
+
+.ini-hero-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  gap: clamp(20px, 3vw, 48px);
+  align-items: end;
+  padding-bottom: clamp(24px, 2.8vw, 34px);
+}
+
+.ini-hero-split .label { padding-top: 0; margin-bottom: 10px; display: block; }
+.ini-hero--dark-sheen .ini-hero-split .label { color: rgba(255, 255, 255, 0.65); }
+
+.ini-hero-split h1 {
+  font-size: clamp(29px, 3.45vw, 50px);
+  line-height: 1.06;
+  letter-spacing: -0.04em;
+  max-width: 24ch;
+}
+
+.ini-hero--dark-sheen .ini-hero-split h1 { color: #FFFFFF; }
+
+.ini-hero-aside {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+}
+
+.ini-hero-aside p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink-2);
+  max-width: 38ch;
+}
+
+.ini-hero--dark-sheen .ini-hero-aside p { color: rgba(255, 255, 255, 0.76); }
+
+.ini-hero-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+  padding-top: clamp(16px, 2vw, 22px);
+  gap: 16px;
+}
+
+.ini-hero--dark-sheen .ini-hero-strip { border-top-color: rgba(255, 255, 255, 0.16); }
+
+.ini-hero-strip span {
+  display: block;
+  font: 500 10.5px/1 var(--font-body);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.ini-hero--dark-sheen .ini-hero-strip span { color: rgba(255, 255, 255, 0.6); }
+
+.ini-hero-strip strong {
+  font: 400 clamp(17px, 1.5vw, 22px)/1.2 var(--font-head);
+  color: var(--ink);
+}
+
+.ini-hero--dark-sheen .ini-hero-strip strong { color: #FFFFFF; }
+
+/* ---------- Sections ---------- */
+.ini-sec {
+  padding: clamp(64px, 7.2vw, 108px) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.ini-sec--paper { background: var(--paper); color: var(--ink); }
+.ini-sec--canvas { background: var(--bg); color: var(--ink); }
+
+.ini-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(20px, 3vw, 48px);
+  align-items: end;
+  padding-bottom: clamp(24px, 3vw, 38px);
+  border-bottom: 1px solid var(--line);
+}
+
+.ini-head .label { padding-top: 0; margin-bottom: 10px; display: block; }
+
+.ini-head h2 {
+  font-size: clamp(28px, 3.1vw, 44px);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  max-width: 19ch;
+}
+
+.ini-head p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--muted);
+  max-width: 42ch;
+  justify-self: end;
+}
+
+/* ---------- Signature Swatch + Index ---------- */
+.ini-swatch-pair {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ini-swatch {
+  display: inline-block;
+  width: 26px;
+  height: 20px;
+  clip-path: polygon(0 18%, 100% 0, 100% 82%, 0 100%);
+  transition: transform 0.45s var(--ease);
+}
+
+.ini-num {
+  font: 500 11.5px/1 var(--font-body);
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 01. Challenges -> Solutions 3-Col Strip ---------- */
+.ini-chal-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.ini-chal-col {
+  padding: clamp(24px, 2.8vw, 34px) clamp(18px, 2.2vw, 28px) 0 0;
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+
+.ini-chal-col + .ini-chal-col {
+  padding-left: clamp(18px, 2.2vw, 28px);
+  border-left: 1px solid var(--line);
+}
+
+.ini-chal-col:hover .ini-swatch { transform: translateY(-4px) rotate(-3deg); }
+
+.ini-chal-col h3 {
+  font-size: clamp(19px, 1.7vw, 23px);
+  font-weight: 400;
+  line-height: 1.24;
+  letter-spacing: -0.02em;
+}
+
+.ini-chal-sol {
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  line-height: 1.58;
+  color: var(--ink-2);
+}
+
+/* ---------- 02. Core Systems 2x2 Grid ---------- */
+.ini-sys-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.ini-sys-cell {
+  padding: clamp(24px, 2.8vw, 36px) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.ini-sys-cell:nth-child(odd) {
+  padding-right: clamp(20px, 2.8vw, 40px);
+  border-right: 1px solid var(--line);
+}
+
+.ini-sys-cell:nth-child(even) {
+  padding-left: clamp(20px, 2.8vw, 40px);
+}
+
+.ini-sys-cell:hover .ini-swatch { transform: translateY(-4px) rotate(-3deg); }
+
+.ini-sys-cell h3 {
+  font-size: clamp(20px, 1.8vw, 25px);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  margin: 14px 0 8px;
+}
+
+.ini-sys-cell p {
+  font-size: 14.5px;
+  line-height: 1.58;
+  color: var(--muted);
+}
+
+/* ---------- 03. Numbered Pastel Node Workflow ---------- */
+.ini-wf-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: clamp(24px, 3vw, 36px);
+}
+
+.ini-wf-step {
+  padding: 12px 20px 0 0;
+}
+
+.ini-wf-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.ini-wf-node {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font: 600 11.5px/1 var(--font-body);
+  color: var(--ink);
+  border: 1px solid rgba(23, 24, 28, 0.14);
+  transition: transform 0.35s var(--ease);
+}
+
+.ini-wf-step:hover .ini-wf-node { transform: scale(1.06); }
+
+.ini-wf-rule {
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.ini-wf-rule i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.8s var(--ease);
+}
+
+.ini-wf-step.in .ini-wf-rule i { transform: scaleX(1); }
+
+.ini-wf-step h3 {
+  font-size: 19px;
+  font-weight: 400;
+  margin-bottom: 8px;
+}
+
+.ini-wf-step p {
+  font-size: 14px;
+  line-height: 1.58;
+  color: var(--muted);
+}
+
+/* ---------- Sibling Links Strip (Ultra-Thin Solid Pastel Single Row) ---------- */
+.ini-siblings {
+  padding: 14px 0;
+  background: var(--c-sky);
+  color: var(--ink);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.ini-siblings-in {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+
+.ini-siblings-in .label {
+  padding-top: 0;
+  color: var(--ink-2);
+}
+
+.ini-siblings-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 22px;
+}
+
+.ini-sib-link {
+  font: 500 13px/1.2 var(--font-body);
+  color: var(--ink);
+  padding: 2px 0;
+  border-bottom: 1px solid transparent;
+  transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+
+.ini-sib-link:hover {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+
+.ini-sib-link--all {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* ---------- Compact Closing CTA (Soft Sector-Matched Pastel Wash) ---------- */
+.ini-close {
+  padding: clamp(36px, 4.2vw, 56px) 0;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+
+.ini-close--mint {
+  background: linear-gradient(105deg, rgba(158, 227, 199, 0.26) 0%, rgba(134, 210, 251, 0.14) 48%, #FFFFFF 100%);
+}
+
+.ini-close--yellow {
+  background: linear-gradient(105deg, rgba(255, 194, 102, 0.28) 0%, rgba(255, 226, 181, 0.16) 48%, #FFFFFF 100%);
+}
+
+.ini-close--sky {
+  background: linear-gradient(105deg, rgba(134, 210, 251, 0.26) 0%, rgba(169, 167, 245, 0.14) 48%, #FFFFFF 100%);
+}
+
+.ini-close--peri {
+  background: linear-gradient(105deg, rgba(169, 167, 245, 0.24) 0%, rgba(134, 210, 251, 0.14) 48%, #FFFFFF 100%);
+}
+
+.ini-close--pink {
+  background: linear-gradient(105deg, rgba(233, 177, 246, 0.26) 0%, rgba(255, 194, 102, 0.14) 48%, #FFFFFF 100%);
+}
+
+.ini-close-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: clamp(20px, 3vw, 48px);
+  align-items: center;
+}
+
+.ini-close-grid .label { padding-top: 0; margin-bottom: 8px; display: block; }
+.ini-close-grid h2 { font-size: clamp(26px, 2.65vw, 38px); line-height: 1.08; letter-spacing: -0.035em; }
+.ini-close-right { display: grid; gap: 14px; justify-items: start; }
+.ini-close-right p { font-size: 14.5px; line-height: 1.58; color: var(--ink-2); max-width: 44ch; }
+.ini-close-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
+
+.ini-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 600 13px/1.2 var(--font-body);
+  color: var(--ink);
+  transition: color 0.25s var(--ease);
+}
+.ini-link .arr { display: inline-block; transition: transform 0.3s var(--ease); }
+.ini-link:hover { color: var(--orange); }
+.ini-link:hover .arr { transform: translateX(4px); }
+
+@media (max-width: 1080px) {
+  .ini-hero-split,
+  .ini-head,
+  .ini-close-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ini-head p { justify-self: start; }
+  .ini-chal-grid { grid-template-columns: 1fr; }
+  .ini-chal-col + .ini-chal-col {
+    padding-left: 0;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    margin-top: 22px;
+  }
+
+  .ini-wf-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 0;
+  }
+}
+
+@media (max-width: 720px) {
+  .ini-hero-strip,
+  .ini-sys-grid,
+  .ini-wf-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ini-sys-cell:nth-child(odd),
+  .ini-sys-cell:nth-child(even) {
+    padding-left: 0;
+    padding-right: 0;
+    border-right: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ini-hero-bg { transform: none !important; }
+  .ini-wf-rule i { transform: scaleX(1) !important; transition: none !important; }
+}
