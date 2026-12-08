@@ -325,5 +325,47 @@ export default function TechLogoSvg({ id, className }: TechLogoSvgProps) {
           <path d="M10.5 7h3l1.3 13H9.2L10.5 7ZM9 7h6l-3-3.8L9 7ZM6.5 20h11M4.5 9.5l3-.8M19.5 9.5l-3-.8" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       );
+
+    case 'openai':
+      return (
+        <svg className={cls} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+          <circle cx="12" cy="12" r="3.2" />
+          <path d="M12 3.2v4.2M12 16.6v4.2M4.4 7.6l3.6 2.1M16 14.3l3.6 2.1M19.6 7.6 16 9.7M8 14.3l-3.6 2.1" strokeLinecap="round" />
+        </svg>
+      );
+
+    case 'claude':
+      return (
+        <svg className={cls} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" aria-hidden="true">
+          <path d="M12 3.5v17M3.5 12h17M6 6l12 12M18 6 6 12" strokeLinecap="round" />
+        </svg>
+      );
+
+    case 'gemini':
+      return (
+        <svg className={cls} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" aria-hidden="true">
+          <path d="M12 3c1.2 4.8 4.2 7.8 9 9-4.8 1.2-7.8 4.2-9 9-1.2-4.8-4.2-7.8-9-9 4.8-1.2 7.8-4.2 9-9Z" strokeLinejoin="round" />
+        </svg>
+      );
+
+    case 'cuda':
+    case 'nemo':
+      return (
+        <svg className={cls} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" aria-hidden="true">
+          <rect x="6" y="6" width="12" height="12" rx="1.8" />
+          <path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3" strokeLinecap="round" />
+        </svg>
+      );
+
+    case 'n8n':
+      return (
+        <svg className={cls} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" aria-hidden="true">
+          <circle cx="5.5" cy="12" r="2.3" />
+          <circle cx="12" cy="6.5" r="2.3" />
+          <circle cx="18.5" cy="12" r="2.3" />
+          <circle cx="12" cy="17.5" r="2.3" />
+          <path d="m7.5 10.7 2.7-2.6M13.8 8.1l2.7 2.6M7.5 13.3l2.7 2.6M13.8 15.9l2.7-2.6" strokeLinecap="round" />
+        </svg>
+      );
   }
 }

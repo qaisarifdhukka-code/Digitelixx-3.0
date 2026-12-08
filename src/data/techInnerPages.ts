@@ -21,6 +21,7 @@ export interface TechSupportItem {
 }
 
 export const TECH_SIBLING_LINKS: TechSubNavLink[] = [
+  { label: 'AI & Automation', href: '/technologies/ai-automation/' },
   { label: 'Frontend', href: '/technologies/frontend-technologies/' },
   { label: 'Backend', href: '/technologies/backend-technologies/' },
   { label: 'Mobile', href: '/technologies/mobile-technologies/' },
@@ -337,5 +338,81 @@ export const INTEGRATIONS_DATA = {
     { num: '01', accent: 'var(--c-yellow)', title: 'Webhook Signature Verification', copy: 'Every incoming payment or partner event is cryptographically verified before processing.' },
     { num: '02', accent: 'var(--c-sky)', title: 'Idempotent Retries', copy: 'Duplicate webhook deliveries never create double invoices or duplicate orders.' },
     { num: '03', accent: 'var(--c-mint)', title: 'Graceful Fallbacks', copy: 'Clear error logging and fallback paths ensure temporary third-party outages never break UI flows.' },
+  ],
+};
+
+export const AI_AUTOMATION_DATA = {
+  modelApis: [
+    {
+      id: 'openai' as TechIconId,
+      name: 'OpenAI APIs',
+      role: 'AI MODEL APIS',
+      copy: 'Configured through business and API-level services whose terms exclude customer data from model training.',
+      bg: '#E6E1FF',
+    },
+    {
+      id: 'claude' as TechIconId,
+      name: 'Claude APIs',
+      role: 'AI MODEL APIS',
+      copy: 'Applied to structured reasoning, document processing, and workflow assistance with clear business outcomes.',
+      bg: '#FFE2B5',
+    },
+    {
+      id: 'gemini' as TechIconId,
+      name: 'Google Gemini APIs',
+      role: 'AI MODEL APIS',
+      copy: 'Integrated where multimodal understanding, speed, and flexible provider architecture fit your workflow.',
+      bg: '#D4EEFD',
+    },
+  ],
+  frameworksAndAutomation: [
+    { id: 'cuda' as TechIconId, name: 'NVIDIA CUDA', note: 'AI Frameworks and Compute', bg: '#D8F5E9' },
+    { id: 'nemo' as TechIconId, name: 'NVIDIA NeMo', note: 'AI Frameworks and Compute', bg: '#F8DFFC' },
+    { id: 'n8n' as TechIconId, name: 'n8n Workflow Automation', note: 'Workflow Automation', bg: '#FFEBCB' },
+  ],
+  principles: [
+    {
+      num: '01',
+      accent: 'var(--c-yellow)',
+      title: 'PRACTICAL · AI Where It Adds Value',
+      copy: 'We apply AI to specific workflows with clear outcomes, not as a gimmick.',
+    },
+    {
+      num: '02',
+      accent: 'var(--c-sky)',
+      title: 'FLEXIBLE · Built with Provider Flexibility',
+      copy: "Where practical, we design solutions so AI providers can be changed as needs and technology evolve, subject to each provider's terms.",
+    },
+    {
+      num: '03',
+      accent: 'var(--c-mint)',
+      title: 'RESPONSIBLE · Privacy and Security First',
+      copy: 'We do not use client data to train third-party AI models, and we configure integrations to use business or API-level services whose terms exclude customer data from training. Data handling is agreed with each client in project agreements.',
+    },
+  ],
+  whatWeBuild: [
+    'AI assistants and chatbots for customer support, sales, and internal help desks',
+    'Document processing to extract, classify, and summarize information from business documents',
+    'Workflow automation that connects your CRM, ERP, email, WhatsApp, and other tools',
+    'Predictive analytics and dashboards that turn your data into decisions',
+    'Recommendation and personalization features for e-commerce and consumer platforms',
+  ],
+  verificationSteps: [
+    {
+      step: '01 · Start with the Problem',
+      detail: 'We define the business outcome first, then choose the simplest AI approach that achieves it.',
+    },
+    {
+      step: '02 · Right-Sized Models',
+      detail: 'We match the model and platform to your accuracy, speed, cost, and privacy needs rather than defaulting to the biggest option.',
+    },
+    {
+      step: '03 · Human Oversight Where It Matters',
+      detail: 'For high-stakes decisions, we design review steps so people stay in control.',
+    },
+    {
+      step: '04 · Tested Before Launch',
+      detail: 'We test AI features against real scenarios and review results with you before release.',
+    },
   ],
 };

@@ -88,9 +88,9 @@ export interface MegaMenuTab {
 export const SITE = {
   name: 'Digitelixx',
   tagline: 'Crafting Stories that Click',
-  title: 'Digitelixx | Website, Software & Application Development in Mumbai',
+  title: 'Digitelixx IT Solutions | Software, AI & Digital Solutions in Mumbai',
   description:
-    'Digitelixx is a Mumbai technology development company building websites, custom business software, mobile applications, ecommerce platforms, SaaS, and APIs.',
+    'Digitelixx IT Solutions builds intelligent software, AI-powered automation, and scalable digital solutions for startups, growing businesses, and enterprises.',
   url: import.meta.env.PUBLIC_SITE_URL || 'https://digitelixx.com',
   email: 'hello@digitelixx.com',
   bookingEndpoint: import.meta.env.PUBLIC_BOOKING_ENDPOINT || '/api/book-call',
@@ -103,8 +103,9 @@ export const SITE = {
     country: 'India',
     countryCode: 'IN',
   },
-  heroMetaSubtitle: 'Website, software & app engineering',
-  footerSummary: 'Full-service technology development company — India & global delivery.',
+  heroMetaSubtitle: 'Software, AI & digital solutions',
+  footerSummary:
+    'Intelligent software, AI-powered automation, and scalable digital solutions across India, USA, UK, Malaysia, and Singapore.',
 } as const;
 
 export const PRIMARY_NAV_BEFORE_SERVICES: NavLink[] = [
@@ -556,13 +557,13 @@ export const NAV_DROPDOWN_SECTIONS: NavDropdownSection[] = [
     href: '/company/',
     eyebrow: 'DIGITELIXX STUDIO · MUMBAI & GLOBAL',
     accent: 'peri',
-    introHeadline: 'Built for long-term product partnerships.',
-    introBody: 'Mumbai-based senior engineers, direct communication, and 100% source code ownership.',
+    introHeadline: 'Technology that moves your business forward.',
+    introBody: 'Founded in 2024 in Mumbai — 20+ clients served and 8+ major projects delivered across 5 countries.',
     introCtaLabel: 'About Digitelixx',
     items: [
       {
         title: 'About Us',
-        description: 'Our philosophy, studio culture, and Mumbai roots.',
+        description: 'Founded in 2024 in Mumbai — leadership, mission, values, and capabilities.',
         href: '/company/about-us/',
       },
       {
@@ -588,7 +589,7 @@ export const NAV_DROPDOWN_SECTIONS: NavDropdownSection[] = [
       },
       {
         title: 'Technologies',
-        description: 'Frontend, backend, mobile, cloud & integration stack.',
+        description: 'AI & automation, frontend, backend, mobile, cloud & integration stack.',
         href: '/technologies/',
       },
       {
@@ -659,12 +660,12 @@ export const NAV_DROPDOWN_SECTIONS: NavDropdownSection[] = [
       href: '/company/',
     },
     spotlight: {
-      headline: 'Built in Mumbai for ambitious domestic & global teams.',
+      headline: 'Serving India, USA, UK, Malaysia & Singapore from Mumbai.',
       linkLabel: 'Explore offshore delivery',
       href: '/global-development/',
-      tag: 'ENGINEERING STUDIO',
-      metric: '100% Ownership',
-      caption: 'Clean source code, transparent milestones, direct collaboration.',
+      tag: 'DIGITELIXX AT A GLANCE',
+      metric: '20+ Clients · 8+ Projects',
+      caption: 'Intelligent software, AI-powered automation & scalable digital solutions.',
     },
   },
 ];

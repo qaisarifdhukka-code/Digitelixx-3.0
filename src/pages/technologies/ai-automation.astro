@@ -1,0 +1,209 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TechLogoSvg from '../../components/TechLogoSvg';
+import { AI_AUTOMATION_DATA, TECH_SIBLING_LINKS } from '../../data/techInnerPages';
+import '../../styles/global-inner.css';
+import '../../styles/tech-inner.css';
+
+const currentHref = '/technologies/ai-automation/';
+---
+
+<BaseLayout
+  title="AI & Automation — Intelligence that fits your workflow | Digitelixx"
+  description="We build AI features and automation into real business processes, from customer support to document handling to internal operations, using proven models, frameworks, and workflow tools."
+  canonicalPath={currentHref}
+>
+  <!-- 01. Compact Hero (Paper + BG 12 Dual-Pastel Corner Wedges) -->
+  <section class="gi-hero gi-hero--paper">
+    <div class="gi-hero-bg" aria-hidden="true">
+      <span class="gi-wedge-a" />
+      <span class="gi-wedge-b" />
+    </div>
+
+    <div class="wrap gi-hero-in">
+      <nav class="gi-crumb rise" style="--i:0" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/technologies/">Technologies</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">AI &amp; Automation</span>
+      </nav>
+
+      <div class="gi-hero-top">
+        <span class="label rise" style="--i:0">AI &amp; AUTOMATION</span>
+        <h1 class="rise" style="--i:1">Intelligence that fits your workflow, not the other way around.</h1>
+        <p class="gi-hero-sub rise" style="--i:2">
+          We build AI features and automation into real business processes, from customer support to document handling to internal operations, using proven models, frameworks, and workflow tools. The goal is measurable efficiency, not novelty.
+        </p>
+        <div class="gi-hero-actions rise" style="--i:2">
+          <a class="btn btn-dark" href="/company/contact-us/">
+            Discuss Your AI Project <span class="arr" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="gi-hero-stats rise" style="--i:3">
+        <div class="gi-hero-stat">
+          <span>01 · PRACTICAL</span>
+          <strong>AI Where It Adds Value</strong>
+        </div>
+        <div class="gi-hero-stat">
+          <span>02 · FLEXIBLE</span>
+          <strong>Built with Provider Flexibility</strong>
+        </div>
+        <div class="gi-hero-stat">
+          <span>03 · RESPONSIBLE</span>
+          <strong>Privacy and Security First</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02. Tools and Platforms (Canvas) -->
+  <section class="gi-sec gi-sec--canvas">
+    <div class="wrap">
+      <div class="gi-head reveal">
+        <div>
+          <span class="label">TOOLS AND PLATFORMS</span>
+          <h2>Tools and Platforms</h2>
+        </div>
+        <p>AI Model APIs, AI Frameworks and Compute, and Workflow Automation.</p>
+      </div>
+
+      <div class="ti-core-grid">
+        {AI_AUTOMATION_DATA.modelApis.map((item, idx) => (
+          <article class="ti-core-col reveal" style={`--dl:${(idx * 0.08).toFixed(2)}s`}>
+            <div class="ti-core-top">
+              <span class="ti-logo-tile" style={`background:${item.bg}`} aria-hidden="true">
+                <TechLogoSvg id={item.id} />
+              </span>
+              <span class="ti-core-role">{item.role}</span>
+            </div>
+            <div>
+              <h3>{item.name}</h3>
+              <p>{item.copy}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="ti-support-block reveal">
+        <span class="label">AI FRAMEWORKS, COMPUTE &amp; WORKFLOW AUTOMATION</span>
+        <div class="ti-support-grid">
+          {AI_AUTOMATION_DATA.frameworksAndAutomation.map((tool) => (
+            <div class="ti-support-item">
+              <span class="ti-logo-tile" style={`background:${tool.bg}`} aria-hidden="true">
+                <TechLogoSvg id={tool.id} />
+              </span>
+              <div class="ti-support-copy">
+                <strong>{tool.name}</strong>
+                <span>{tool.note}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03. Our AI Principles (Graphite #3B3E46) -->
+  <section class="gi-sec gi-sec--dark">
+    <div class="wrap">
+      <div class="gi-head reveal">
+        <div>
+          <span class="label">OUR AI PRINCIPLES</span>
+          <h2>Our AI Principles</h2>
+        </div>
+      </div>
+
+      <div class="gi-3col">
+        {AI_AUTOMATION_DATA.principles.map((st, idx) => (
+          <article class="gi-3col-item reveal" style={`--dl:${(idx * 0.08).toFixed(2)}s`}>
+            <span class="gi-3col-num" style={`color:${st.accent}`}>{st.num}</span>
+            <h3>{st.title}</h3>
+            <p>{st.copy}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 04. What We Build with AI & How We Choose and Verify AI Solutions (Paper) -->
+  <section class="gi-sec gi-sec--paper">
+    <div class="wrap">
+      <div class="gi-head reveal">
+        <div>
+          <span class="label">WHAT WE BUILD WITH AI</span>
+          <h2>What We Build with AI &amp; How We Choose and Verify AI Solutions</h2>
+        </div>
+        <p>Practical AI capabilities paired with structured verification before release.</p>
+      </div>
+
+      <div class="gi-table-scroll reveal">
+        <table class="gi-table">
+          <thead>
+            <tr>
+              <th>What We Build with AI</th>
+              <th class="is-accent">How We Choose and Verify AI Solutions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {AI_AUTOMATION_DATA.whatWeBuild.map((capability, idx) => {
+              const verification = AI_AUTOMATION_DATA.verificationSteps[idx];
+              return (
+                <tr>
+                  <td><strong>{capability}</strong></td>
+                  <td class="is-strong">
+                    {verification ? `→ ${verification.step}: ${verification.detail}` : '→ Agreed in project scoping and verified before release.'}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <nav class="gi-siblings gi-siblings--canvas" aria-label="Technology layers">
+    <div class="wrap gi-siblings-row">
+      <span class="label">TECH LAYERS</span>
+      <div class="gi-siblings-links">
+        {TECH_SIBLING_LINKS.map((link) => (
+          <a href={link.href} class={link.href === currentHref ? 'is-current' : undefined}>
+            {link.label}
+          </a>
+        ))}
+      </div>
+    </div>
+  </nav>
+
+  <section class="gi-close gi-close--paper">
+    <div class="wrap">
+      <div class="gi-close-grid reveal">
+        <div>
+          <span class="label">NEXT STEPS</span>
+          <h2>Not Sure Where AI Fits in Your Business?</h2>
+        </div>
+        <div class="gi-close-right">
+          <p>
+            Share your process or challenge, and our team will suggest where AI and automation can help, and where it can&apos;t.
+          </p>
+          <div class="gi-close-actions">
+            <a class="btn btn-dark" href="/company/contact-us/">
+              Book an AI Consultation <span class="arr" aria-hidden="true">→</span>
+            </a>
+            <a class="gi-close-link" href="/services/">
+              Explore Services <span class="arr" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { initCompanyScrollEffects } from '../../scripts/companyScroll';
+  initCompanyScrollEffects();
+</script>

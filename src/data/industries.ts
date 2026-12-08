@@ -99,25 +99,25 @@ export const INDUSTRY_STANDARDS: IndustryStandard[] = [
   {
     num: '01',
     accent: 'mint',
-    title: 'Role-Based Access',
-    detail: 'Scoped permissions for admins, field teams, dealers, and end customers.',
+    title: 'Secure by Design',
+    detail: 'Role-based access and data protection built into the architecture from day one.',
   },
   {
     num: '02',
     accent: 'yellow',
-    title: 'ERP & Payment Sync',
-    detail: 'Clean REST webhooks connecting billing, inventory, and gateways.',
+    title: 'Seamless Integrations',
+    detail: 'Smooth connections with ERP, CRM, payment, and third-party tools.',
   },
   {
     num: '03',
     accent: 'sky',
-    title: 'Mobile-First Speed',
-    detail: 'Fast, responsive interfaces tested on real low-bandwidth mobile devices.',
+    title: 'AI-Powered Automation',
+    detail: 'We do not use client data to train third-party AI models, and keep provider flexibility in mind.',
   },
   {
     num: '04',
     accent: 'peri',
-    title: '100% Code Ownership',
-    detail: 'Clean Git repositories and documentation delivered into your accounts.',
+    title: 'You Stay in Control',
+    detail: 'Your code, databases, and cloud accounts are set up under your company’s control.',
   },
 ];

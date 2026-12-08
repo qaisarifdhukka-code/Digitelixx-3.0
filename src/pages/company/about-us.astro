@@ -1,143 +1,179 @@
 ---
-import { AppWindow, Globe, Layers, ShoppingBag } from '@lucide/astro';
+import { Cpu, Globe, Layers, ShoppingBag } from '@lucide/astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import '../../styles/about-us.css';
 
 const capabilities = [
   {
     num: '01',
-    title: 'Website Development',
-    desc: 'Digital experiences that communicate clearly, represent your business, and convert visitors meaningfully.',
-    href: '/website-development/',
-  },
-  {
-    num: '02',
-    title: 'Software Development',
-    desc: 'Custom software and business systems tailored cleanly around your internal operations and workflows.',
+    title: 'Custom software for enterprise platforms',
+    desc: 'Built around how your business actually operates.',
     href: '/software-development/',
   },
   {
-    num: '03',
-    title: 'Application Development',
-    desc: 'Web and mobile applications connecting teams, customers, and services through dependable interfaces.',
-    href: '/application-development/',
+    num: '02',
+    title: 'AI-powered features and intelligent automation',
+    desc: 'Practical AI and workflow automation built using leading models and tools for measurable efficiency.',
+    href: '/technologies/ai-automation/',
   },
   {
-    num: '04',
-    title: 'Ecommerce Development',
-    desc: 'Online commerce platforms built to support product discovery, checkout speed, and order management.',
+    num: '03',
+    title: 'E-commerce solutions',
+    desc: 'Static, dynamic, and enterprise-grade stores built for speed, security, and growth.',
     href: '/ecommerce-development/',
   },
   {
+    num: '04',
+    title: 'Custom dashboards and workflows',
+    desc: 'The right information in front of the right people.',
+    href: '/application-development/',
+  },
+  {
     num: '05',
-    title: 'SaaS Development',
-    desc: 'Scalable software products architected around recurring revenue, tenant roles, and connected workflows.',
-    href: '/saas-development/',
+    title: 'Seamless integrations',
+    desc: 'Smooth connections with ERP, CRM, payment, and third-party tools.',
+    href: '/api-development/',
   },
   {
     num: '06',
-    title: 'API Development',
-    desc: 'Reliable integrations and interfaces that help disconnected software tools exchange data cleanly.',
-    href: '/api-development/',
+    title: 'Responsible AI and Data Privacy',
+    desc: 'We never use client data to train third-party AI models, configuring API-level services that exclude customer data.',
+    href: '/technologies/ai-automation/',
   },
 ];
 
-const philosophy = [
+const leadership = [
   {
     num: '01',
+    initials: 'JD',
     color: '#FFC266',
-    title: 'Understand Before Building',
-    copy: 'We begin by understanding the business, its users, requirements, and operational bottlenecks before choosing how the system should work.',
+    name: 'Javid D',
+    role: 'Chief Executive Officer',
+    copy: 'Specializes in strategic project management and enterprise delivery, translating complex requirements into scalable, high-ROI IT solutions.',
   },
   {
     num: '02',
+    initials: 'MP',
     color: '#86D2FB',
-    title: 'Engineer With Purpose',
-    copy: 'Every feature, database model, and technical decision serves a real objective — prioritizing clear architecture and maintainable code.',
+    name: 'Mayur P',
+    role: 'Chief Technology Officer',
+    copy: '20+ years of leadership across APAC, ASEAN, Middle East, and the US; certified in AWS, Azure, PRINCE2, and ITIL.',
   },
   {
     num: '03',
+    initials: 'QD',
     color: '#A9A7F5',
-    title: 'Build For The Long Term',
-    copy: 'A product should be ready to evolve. We plan maintainability, clean documentation, and full client ownership right from the start.',
+    name: 'Qais D',
+    role: 'Senior Developer & Design Head',
+    copy: 'Combines full-stack engineering and user-centric design leadership to turn complex ideas into intuitive, scalable digital products.',
   },
 ];
 
-const processSteps = [
-  { num: '01', bg: '#FFC266', title: 'Discover', copy: 'We understand your business model, users, constraints, and technical goals.' },
-  { num: '02', bg: '#86D2FB', title: 'Define', copy: 'We lock product scope, core architecture, priorities, and clear milestone direction.' },
-  { num: '03', bg: '#A9A7F5', title: 'Design', copy: 'We shape the interface, user flows, and system structure around clarity and speed.' },
-  { num: '04', bg: '#9EE3C7', title: 'Develop', copy: 'We build iteratively with clean code, weekly staging previews, and transparent progress.' },
-  { num: '05', bg: '#E9B1F6', title: 'Test & Refine', copy: 'We validate real workflows across desktop & mobile, fix edge cases, and polish performance.' },
-  { num: '06', bg: '#FFEBCB', title: 'Launch & Support', copy: 'We execute production cutover smoothly and stay available for agreed post-launch growth.' },
+const whyChooseUs = [
+  {
+    num: '01',
+    bg: '#FFC266',
+    title: 'Creative, out-of-the-box thinking',
+    copy: 'We look for smarter ways to solve problems, not just faster ways to build.',
+  },
+  {
+    num: '02',
+    bg: '#86D2FB',
+    title: 'Exceptional user experience',
+    copy: 'Clean, intuitive interfaces that people enjoy using.',
+  },
+  {
+    num: '03',
+    bg: '#A9A7F5',
+    title: 'Secure by design',
+    copy: 'Role-based access and data protection built into the architecture from day one.',
+  },
+  {
+    num: '04',
+    bg: '#9EE3C7',
+    title: 'Built for the long term',
+    copy: 'Optimized for speed, reliability, and scalability.',
+  },
+  {
+    num: '05',
+    bg: '#E9B1F6',
+    title: 'Proven technology, chosen for longevity',
+    copy: 'We recommend the stack your product needs, not whatever is trending.',
+  },
+  {
+    num: '06',
+    bg: '#FFEBCB',
+    title: 'You stay in control',
+    copy: "Code, databases, and cloud accounts sit under your company's control, with zero proprietary lock-in and flexible AI providers.",
+  },
 ];
 
-const buildAreas = [
+const industriesServed = [
+  {
+    icon: Cpu,
+    bg: '#FFC266',
+    title: 'IT ecosystem',
+    copy: 'Platforms, tools, and integrations for technology businesses.',
+    href: '/services/',
+    linkLabel: 'Explore our services',
+  },
   {
     icon: ShoppingBag,
-    bg: '#FFC266',
-    title: 'Ecommerce & Marketplaces',
-    copy: 'Platforms connecting customers, multi-tier product catalogs, sellers, and automated order operations.',
-    href: '/solutions/ecommerce-platforms/',
-    linkLabel: 'Explore commerce solutions',
+    bg: '#86D2FB',
+    title: 'E-commerce',
+    copy: 'High-performing stores and the systems behind them.',
+    href: '/industries/retail-ecommerce/',
+    linkLabel: 'Explore retail & e-commerce',
   },
   {
     icon: Layers,
-    bg: '#86D2FB',
-    title: 'Business Management Systems',
-    copy: 'Unified operational software consolidating leads, inventory, approvals, and reporting in one environment.',
-    href: '/solutions/business-management-systems/',
-    linkLabel: 'Explore internal systems',
+    bg: '#9EE3C7',
+    title: 'Real estate',
+    copy: 'Digital platforms that simplify listings, leads, and operations.',
+    href: '/industries/real-estate/',
+    linkLabel: 'Explore real estate',
   },
   {
     icon: Globe,
-    bg: '#9EE3C7',
-    title: 'Corporate & Digital Platforms',
-    copy: 'High-speed brand websites and multi-page digital experiences presenting capabilities with authority.',
-    href: '/website-development/corporate-website-development/',
-    linkLabel: 'Explore corporate builds',
-  },
-  {
-    icon: AppWindow,
     bg: '#A9A7F5',
-    title: 'Custom Applications',
-    copy: 'Purpose-built web and mobile applications designed cleanly around specific operational & user needs.',
-    href: '/application-development/custom-application-development/',
-    linkLabel: 'Explore custom apps',
+    title: 'Hospitality, food, and consumer services',
+    copy: 'Customer-facing and operational solutions that improve service and efficiency.',
+    href: '/industries/',
+    linkLabel: 'Explore all industries',
   },
 ];
 
-const principles = [
+const missionPillars = [
   {
     num: '01',
     dot: 'yellow',
-    title: 'Clarity in Communication',
-    copy: 'Direct engineering conversations, honest timelines, transparent expectations, and zero hidden handoffs.',
+    title: 'Measurable outcomes, lasting value',
+    copy: 'We reduce complexity, improve efficiency, and build digital solutions that keep delivering long after launch.',
   },
   {
     num: '02',
     dot: 'sky',
-    title: 'Ownership in Engineering',
-    copy: 'Built cleanly with client autonomy in mind — including full repository ownership and readable documentation.',
+    title: 'A true partnership',
+    copy: 'We turn ambitious ideas into reliable, intelligent solutions, and we aim to be a partner our clients trust for the long term.',
   },
   {
     num: '03',
     dot: 'mint',
-    title: 'Quality in Execution',
-    copy: 'Sharp attention to speed, accessibility, mobile ergonomics, and reliability under real daily traffic.',
+    title: 'AI-driven innovation',
+    copy: 'We harness AI and modern engineering to build software that makes businesses faster, simpler, and more resilient.',
   },
   {
     num: '04',
     dot: 'peri',
-    title: 'A Long-Term Perspective',
-    copy: 'We think beyond launch day — structuring systems so teams can maintain, scale, and extend them easily.',
+    title: 'Global reach',
+    copy: "We're growing from a Mumbai-based company into a globally recognized technology brand, one successful client partnership at a time.",
   },
 ];
 ---
 
 <BaseLayout
-  title="About DIGITELIXX — Technology Development Company in Mumbai"
-  description="Meet Digitelixx, a Mumbai technology development company planning, designing, and engineering websites, custom software, mobile apps, ecommerce, SaaS, and APIs."
+  title="About Digitelixx IT Solutions — Technology that moves your business forward"
+  description="At Digitelixx IT Solutions, we build intelligent software, AI-powered automation, and scalable digital solutions that turn complexity into clarity."
   canonicalPath="/company/about-us/"
 >
   <!-- 01. Compact Editorial Hero (BG 11 45° Drafting Hatch + Orange Bar · Minimal Copy & Stats) -->
@@ -157,33 +193,33 @@ const principles = [
       </nav>
 
       <div class="ab-hero-top">
-        <span class="label rise" style="--i:0">ABOUT DIGITELIXX · MUMBAI, INDIA</span>
-        <h1 class="rise" style="--i:1">We turn complex ideas into digital products built for what comes next.</h1>
+        <span class="label rise" style="--i:0">ABOUT DIGITELIXX IT SOLUTIONS</span>
+        <h1 class="rise" style="--i:1">Technology that moves your business forward</h1>
         <p class="ab-hero-sub rise" style="--i:2">
-          A Mumbai technology development studio planning, designing, and engineering websites, custom software, and applications ready for real operations.
+          We build intelligent software, AI-powered automation, and scalable digital solutions that turn complexity into clarity.
         </p>
         <div class="ab-hero-actions rise" style="--i:2">
           <a class="btn btn-dark" href="/company/contact-us/">
-            Let&apos;s Build Something <span class="arr" aria-hidden="true">→</span>
+            Let&apos;s Talk <span class="arr" aria-hidden="true">→</span>
           </a>
         </div>
       </div>
 
-      <div class="ab-hero-stats rise" style="--i:3" aria-label="Key studio metrics">
+      <div class="ab-hero-stats rise" style="--i:3" aria-label="Digitelixx at a Glance">
         <div class="ab-stat">
-          <span class="ab-stat-kicker">01 · ENGINEERING BASE</span>
-          <strong>Mumbai, India</strong>
-          <p>Serving Indian businesses &amp; international teams directly.</p>
+          <span class="ab-stat-kicker">01 · DIGITELIXX AT A GLANCE</span>
+          <strong>8+</strong>
+          <p>8+ major projects delivered</p>
         </div>
         <div class="ab-stat">
-          <span class="ab-stat-kicker">02 · CORE CAPABILITIES</span>
-          <strong>6 Practices</strong>
-          <p>Websites, software, mobile apps, ecommerce, SaaS &amp; APIs.</p>
+          <span class="ab-stat-kicker">02 · CLIENT TRUST</span>
+          <strong>20+</strong>
+          <p>20+ clients served</p>
         </div>
         <div class="ab-stat">
-          <span class="ab-stat-kicker">03 · OWNERSHIP STANDARD</span>
-          <strong>100% Client</strong>
-          <p>Clean source code handover, documentation &amp; zero lock-in.</p>
+          <span class="ab-stat-kicker">03 · GLOBAL REACH</span>
+          <strong>5 countries</strong>
+          <p>India, USA, UK, Malaysia, Singapore</p>
         </div>
       </div>
     </div>
@@ -195,21 +231,21 @@ const principles = [
       <div class="ab-intro-grid">
         <div class="ab-intro-left reveal">
           <span class="label">WHO WE ARE</span>
-          <h2>Technology should move businesses forward.</h2>
+          <h2>Who We Are</h2>
           <p class="ab-intro-lead">
-            Every business has a different workflow, a different set of challenges, and a different vision for growth. We build technology around those realities.
+            Digitelixx was founded in 2024 by a leadership team with decades of experience in technology delivery, cloud architecture, design, and business strategy. We&apos;re a young company with seasoned leaders, and that combination lets us bring fresh ideas backed by proven expertise.
           </p>
         </div>
 
         <div class="ab-intro-prose reveal" style="--dl:0.12s">
           <p>
-            At DIGITELIXX, strategy, design, and software engineering come together cleanly to build digital experiences and business systems that serve a clear purpose.
+            Our approach is simple: understand your business first, then build technology that delivers results you can measure.
           </p>
           <p>
-            From corporate websites and ecommerce platforms to custom software, mobile applications, and connected APIs, we focus on systems that work reliably today and evolve over time.
+            From our base in Mumbai, we work with startups, growing businesses, and large enterprises across India and around the world.
           </p>
           <p class="is-closing">
-            We don&apos;t approach development as simply writing code — we approach it as understanding a problem and engineering the right solution.
+            Our Mission and Vision: To be the technology partner ambitious businesses trust to turn complexity into measurable growth, through creative, secure, and AI-powered solutions that keep creating value long after launch.
           </p>
         </div>
       </div>
@@ -221,11 +257,11 @@ const principles = [
     <div class="wrap">
       <div class="sec-head ab-head reveal">
         <div>
-          <span class="label">OUR CAPABILITIES</span>
-          <h2>From digital presence to business-critical systems.</h2>
+          <span class="label">WHAT WE DO</span>
+          <h2>What We Do</h2>
         </div>
         <p class="ab-head-sub">
-          Full-lifecycle engineering turning business requirements into fast, dependable digital products.
+          We choose technology for longevity, not hype. Every stack is matched to your real product needs, with strict typing, clean code, and a focus on keeping you in control.
         </p>
       </div>
 
@@ -250,8 +286,8 @@ const principles = [
     </div>
   </section>
 
-  <!-- 04. Our Philosophy (Concept 02 3-Column Strip + BG 05 Facets) -->
-  <section class="ab-sec ab-phil-sec" id="our-philosophy" data-parallax-facets>
+  <!-- 04. Meet Our Leadership (Concept 02 3-Column Strip + BG 05 Facets) -->
+  <section class="ab-sec ab-phil-sec" id="meet-our-leadership" data-parallax-facets>
     <div class="ab-facets" aria-hidden="true">
       <span class="ab-facet ab-facet-1" />
       <span class="ab-facet ab-facet-2" />
@@ -260,23 +296,25 @@ const principles = [
     <div class="wrap ab-phil-in">
       <div class="sec-head ab-head reveal">
         <div>
-          <span class="label">HOW WE THINK</span>
-          <h2>Good technology starts with understanding.</h2>
+          <span class="label">MEET OUR LEADERSHIP</span>
+          <h2>Meet Our Leadership</h2>
         </div>
         <p class="ab-head-sub">
-          Products succeed not by how many frameworks they stack, but by how cleanly they solve the real business bottleneck.
+          Founded in 2024 by a leadership team with decades of experience in technology delivery, cloud architecture, design, and business strategy.
         </p>
       </div>
 
       <div class="ab-phil-grid">
-        {philosophy.map((item, idx) => (
+        {leadership.map((item, idx) => (
           <article class="ab-phil-col reveal" style={`--dl:${(idx * 0.1).toFixed(2)}s`}>
-            <div class="ab-phil-swatch">
-              <span class="ab-phil-shape" style={`background:${item.color}`} aria-hidden="true" />
-              <span>{item.num}</span>
+            <div class="ab-leader-stage">
+              <span class="ab-leader-backdrop" style={`background:${item.color}`} aria-hidden="true" />
+              <span class="ab-leader-num">{item.num}</span>
+              <span class="ab-leader-monogram" aria-hidden="true">{item.initials}</span>
             </div>
             <div>
-              <h3>{item.title}</h3>
+              <h3>{item.name}</h3>
+              <span class="ab-leader-role">{item.role}</span>
               <p>{item.copy}</p>
             </div>
           </article>
@@ -285,21 +323,21 @@ const principles = [
     </div>
   </section>
 
-  <!-- 05. How We Work (Paper White Alternating Band) -->
-  <section class="ab-sec ab-sec--paper" id="how-we-work">
+  <!-- 05. Why Clients Choose Us (Paper White Alternating Band) -->
+  <section class="ab-sec ab-sec--paper" id="why-clients-choose-us">
     <div class="wrap">
       <div class="sec-head ab-head reveal">
         <div>
-          <span class="label">OUR APPROACH</span>
-          <h2>A clear process. A shared direction. A better product.</h2>
+          <span class="label">WHY CLIENTS CHOOSE US</span>
+          <h2>Why Clients Choose Us</h2>
         </div>
         <p class="ab-head-sub">
-          Successful software delivery comes from scoping clarity, open collaboration, and consistent weekly execution.
+          Our approach is simple: understand your business first, then build technology that delivers results you can measure.
         </p>
       </div>
 
       <div class="ab-proc-grid">
-        {processSteps.map((step, idx) => (
+        {whyChooseUs.map((step, idx) => (
           <div
             class="ab-proc-step reveal"
             style={`--dl:${((idx % 3) * 0.09 + Math.floor(idx / 3) * 0.08).toFixed(2)}s`}
@@ -316,8 +354,8 @@ const principles = [
     </div>
   </section>
 
-  <!-- 06. What We Build (Concept 03 Dark Sticky Capabilities + BG 06 Ruled Facets) -->
-  <section class="ab-sec ab-sec--dark ab-build-sec" id="what-we-build" data-sticky-section>
+  <!-- 06. Industries We Serve (Concept 03 Dark Sticky Capabilities + BG 06 Ruled Facets) -->
+  <section class="ab-sec ab-sec--dark ab-build-sec" id="industries-we-serve" data-sticky-section>
     <div class="ab-build-bg" aria-hidden="true">
       <span class="ab-build-rule ab-build-rule-1" />
       <span class="ab-build-rule ab-build-rule-2" />
@@ -327,18 +365,18 @@ const principles = [
     <div class="wrap">
       <div class="ab-build-grid">
         <div class="ab-build-sticky reveal">
-          <span class="label">OUR WORK IN PRACTICE</span>
-          <h2>Different businesses. Purpose-built technology.</h2>
+          <span class="label">INDUSTRIES WE SERVE</span>
+          <h2>We bring deep, hands-on experience to:</h2>
           <p>
-            Every build begins with a concrete business problem and takes shape around the teams, workflows, and customers it serves.
+            We also support organizations in telecom, fintech, retail, manufacturing, supply chain and logistics, education, and more.
           </p>
-          <a class="ab-pastel-btn" href="/our-work/">
-            Explore Our Work <span class="arr" aria-hidden="true">→</span>
+          <a class="ab-pastel-btn" href="/industries/">
+            Explore Industries <span class="arr" aria-hidden="true">→</span>
           </a>
         </div>
 
         <div class="ab-build-list">
-          {buildAreas.map((area, idx) => {
+          {industriesServed.map((area, idx) => {
             const Icon = area.icon;
             return (
               <div
@@ -364,27 +402,27 @@ const principles = [
     </div>
   </section>
 
-  <!-- 07. Working Principles (2x2 Ledger + BG 08 Ticks) -->
-  <section class="ab-sec ab-prin-sec" id="working-principles">
+  <!-- 07. Our Mission and Vision Pillars (2x2 Ledger + BG 08 Ticks) -->
+  <section class="ab-sec ab-prin-sec" id="our-mission-and-vision">
     <div class="ab-prin-dots" aria-hidden="true" />
 
     <div class="wrap ab-prin-in">
       <div class="sec-head ab-head reveal">
         <div>
-          <span class="label">WHAT GUIDES US</span>
-          <h2>The way we build matters as much as what we build.</h2>
+          <span class="label">OUR MISSION AND VISION</span>
+          <h2>What supports it:</h2>
         </div>
       </div>
 
       <div class="ab-prin-grid">
-        {principles.map((p, idx) => (
+        {missionPillars.map((p, idx) => (
           <div
             class="ab-prin-cell reveal"
             style={`--dl:${((idx % 2) * 0.09 + Math.floor(idx / 2) * 0.05).toFixed(2)}s`}
           >
             <div class="ab-prin-kicker">
               <span class={`mega-dot mega-accent-${p.dot}`} aria-hidden="true" />
-              <span>PRINCIPLE {p.num}</span>
+              <span>PILLAR {p.num}</span>
             </div>
             <h3>{p.title}</h3>
             <p>{p.copy}</p>
@@ -399,21 +437,22 @@ const principles = [
     <div class="wrap">
       <div class="ab-close-grid reveal">
         <div>
-          <span class="label" style="display:block;margin-bottom:8px;">NEXT STEPS</span>
-          <h2>Have an idea worth building?</h2>
+          <span class="label" style="display:block;margin-bottom:8px;">
+            KNOW YOUR IMPACT · DELIVER THE EXTRAORDINARY · LEAD WITH INTEGRITY
+          </span>
+          <h2>Let&apos;s Build What&apos;s Next</h2>
         </div>
 
         <div class="ab-close-right">
           <p>
-            Whether you&apos;re launching a new product, replacing disconnected spreadsheets, or upgrading your web platform,
-            let&apos;s align the right engineering team around your goals.
+            Have a challenge or an idea? We&apos;d love to hear about it. Let&apos;s talk about how Digitelixx can help you simplify, automate, and grow.
           </p>
           <div class="ab-close-actions">
             <a class="btn btn-dark" href="/company/contact-us/">
-              Start a Conversation <span class="arr" aria-hidden="true">→</span>
+              Let&apos;s Talk <span class="arr" aria-hidden="true">→</span>
             </a>
-            <a class="ab-close-sec-link" href="/services/">
-              Explore Our Services <span class="arr" aria-hidden="true">→</span>
+            <a class="ab-close-sec-link" href="/company/contact-us/">
+              Book Technical Scoping <span class="arr" aria-hidden="true">→</span>
             </a>
           </div>
         </div>

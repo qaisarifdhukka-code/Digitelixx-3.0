@@ -102,12 +102,12 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     number: '02',
-    title: 'Software development',
+    title: 'Software & AI automation',
     description:
-      'Custom web software, operations dashboards, ERP workflows and internal tools that replace scattered spreadsheets with dependable systems.',
+      'Custom enterprise platforms, dashboards, and AI-powered automation using OpenAI, Claude, Gemini, NVIDIA NeMo, and n8n to turn complexity into measurable growth.',
     accentColor: 'var(--c-sky)',
     selectValue: 'Custom software',
-    ariaLabel: 'Enquire about software development',
+    ariaLabel: 'Enquire about software and AI automation development',
   },
   {
     number: '03',
@@ -177,9 +177,14 @@ export const FAQS: FaqItem[] = [
       'Focused company websites and portals typically launch in 3 to 5 weeks. Custom business software, multi-role dashboards, and mobile applications usually take 6 to 12 weeks with weekly demo milestones.',
   },
   {
+    question: 'How do you handle AI and client data privacy?',
+    answer:
+      'We treat your data with care. We do not use client data to train third-party AI models, and we configure our AI integrations to use business or API-level services whose terms exclude customer data from model training. Details of data handling are agreed with each client in our project agreements.',
+  },
+  {
     question: 'Do we get full ownership of source code and designs?',
     answer:
-      'Yes. Every deliverable — Git repositories, Figma design files, cloud setup scripts, and technical documentation — belongs 100% to your company upon completion.',
+      'Yes. We avoid proprietary wrappers, and your code, databases, and cloud accounts are set up under your company’s control. Where a solution relies on third-party AI services, we design it with flexibility in mind so that providers can be changed where practical.',
   },
   {
     question: 'Can you integrate with our existing ERP or payment gateway?',

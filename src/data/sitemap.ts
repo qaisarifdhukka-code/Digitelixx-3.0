@@ -310,6 +310,7 @@ export const SITEMAP_PAGES: SitemapPage[] = [
     intentNote: 'Technology capabilities index organized by engineering discipline rather than bloated keyword lists.',
   }),
   ...[
+    ['ai-automation', 'AI & Automation'],
     ['frontend-technologies', 'Frontend Technologies'],
     ['backend-technologies', 'Backend Technologies'],
     ['mobile-technologies', 'Mobile Technologies'],

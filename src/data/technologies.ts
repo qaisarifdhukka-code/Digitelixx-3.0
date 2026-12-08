@@ -1,4 +1,5 @@
 export type TechCategoryId =
+  | 'ai'
   | 'frontend'
   | 'backend'
   | 'mobile'
@@ -45,7 +46,13 @@ export type TechIconId =
   | 'whatsapp'
   | 'git'
   | 'playwright'
-  | 'lighthouse';
+  | 'lighthouse'
+  | 'openai'
+  | 'claude'
+  | 'gemini'
+  | 'cuda'
+  | 'nemo'
+  | 'n8n';
 
 export interface TechItem {
   id: TechIconId;
@@ -78,6 +85,21 @@ export interface QaToolItem {
 }
 
 export const TECH_CATEGORIES: TechCategory[] = [
+  {
+    id: 'ai',
+    label: 'AI & Automation',
+    heading: 'AI & Automation',
+    href: '/technologies/ai-automation/',
+    accent: 'peri',
+    items: [
+      { id: 'openai', name: 'OpenAI APIs', bg: '#E6E1FF' },
+      { id: 'claude', name: 'Claude APIs', bg: '#FFE2B5' },
+      { id: 'gemini', name: 'Google Gemini APIs', bg: '#D4EEFD' },
+      { id: 'cuda', name: 'NVIDIA CUDA', bg: '#D8F5E9' },
+      { id: 'nemo', name: 'NVIDIA NeMo', bg: '#F8DFFC' },
+      { id: 'n8n', name: 'n8n Workflow Automation', bg: '#FFEBCB' },
+    ],
+  },
   {
     id: 'frontend',
     label: 'Frontend',
