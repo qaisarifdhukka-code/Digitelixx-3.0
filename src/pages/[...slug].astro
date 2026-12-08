@@ -50,6 +50,9 @@ export const getStaticPaths: GetStaticPaths = () => {
     'website-development/business-website-development',
     'website-development/corporate-website-development',
     'website-development/web-application-development',
+    'website-development/website-redesign',
+    'website-development/website-development-cost',
+    'software-development',
   ]);
   return SITEMAP_PAGES.filter((page) => !dedicatedPages.has(page.slug)).map((page) => ({
     params: { slug: page.slug },

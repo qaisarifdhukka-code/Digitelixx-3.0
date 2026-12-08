@@ -1,0 +1,190 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SoftwareSwitcher from '../../components/SoftwareSwitcher';
+import {
+  SOFTWARE_CAPABILITIES,
+  SOFTWARE_WORKFLOW_STEPS,
+  type SoftwareAccent,
+} from '../../data/softwareDevelopment';
+import '../../styles/software-development.css';
+
+const ACCENT_HEX: Record<SoftwareAccent, string> = {
+  yellow: 'var(--c-yellow)',
+  sky: 'var(--c-sky)',
+  peri: 'var(--c-peri)',
+  mint: 'var(--c-mint)',
+  pink: 'var(--c-pink)',
+};
+---
+
+<BaseLayout
+  title="Custom Software Development Company | Digitelixx"
+  description="Custom enterprise software, CRM/ERP platforms, business portals, and API integrations engineered by Digitelixx in Mumbai."
+  canonicalPath="/software-development/"
+>
+  <!-- 01. Compact Sky/Periwinkle Radial Hero (#EEF0F4, Zero Grid) -->
+  <section class="swd-hero">
+    <div class="swd-hero-bg" aria-hidden="true" />
+    <div class="wrap swd-hero-in">
+      <nav class="swd-crumb rise" style="--i:0" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/services/">Services</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Software Development</span>
+      </nav>
+
+      <div class="swd-hero-split">
+        <div>
+          <span class="label rise" style="--i:0">SERVICES · SOFTWARE DEVELOPMENT</span>
+          <h1 class="rise" style="--i:1">Custom business software built around your exact operations.</h1>
+        </div>
+
+        <div class="swd-hero-aside rise" style="--i:2">
+          <p>
+            Replace scattered spreadsheets with role-based portals, CRMs, and ERP tools owned outright.
+          </p>
+          <a class="btn btn-dark" href="/company/contact-us/">
+            Scope Custom Software <span class="arr" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="swd-hero-strip rise" style="--i:3" aria-label="Software engineering summary">
+        <div>
+          <span>CAPABILITIES</span>
+          <strong>07 Core Tracks</strong>
+        </div>
+        <div>
+          <span>PRIMARY STACK</span>
+          <strong>React · Node · PostgreSQL</strong>
+        </div>
+        <div>
+          <span>OWNERSHIP</span>
+          <strong>100% Client Codebase</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02. Software Capabilities Directory (#FFFFFF) -->
+  <section class="swd-sec swd-sec--paper" id="capabilities">
+    <div class="wrap">
+      <div class="swd-head reveal">
+        <div>
+          <span class="label">01 · SOFTWARE CAPABILITIES</span>
+          <h2>Seven focused software engineering tracks.</h2>
+        </div>
+        <p>
+          From custom internal dashboards to full CRM, ERP, and legacy system integrations.
+        </p>
+      </div>
+
+      <div class="swd-grid">
+        {
+          SOFTWARE_CAPABILITIES.map((cap, idx) => (
+            <article class="swd-cell reveal" style={`--dl:${idx * 0.05}s`}>
+              <div>
+                <span class="swd-swatch-pair">
+                  <span
+                    class="swd-swatch"
+                    style={`background:${ACCENT_HEX[cap.accent]}`}
+                    aria-hidden="true"
+                  />
+                  <span class="swd-num">{cap.num}</span>
+                </span>
+                <h3>{cap.title}</h3>
+                <p>{cap.summary}</p>
+              </div>
+
+              <a class="swd-link" href={cap.href}>
+                Explore <span class="arr" aria-hidden="true">→</span>
+              </a>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 03. Interactive Software Architecture Switcher (#EEF0F4) -->
+  <section class="swd-sec swd-sec--canvas" id="system-types">
+    <div class="wrap">
+      <div class="swd-head reveal">
+        <div>
+          <span class="label">02 · SYSTEM ARCHITECTURES</span>
+          <h2>Inspect common builds by operational fit.</h2>
+        </div>
+        <p>
+          Select a software category to review the problem solved, core modules, and handover state.
+        </p>
+      </div>
+
+      <SoftwareSwitcher client:idle />
+    </div>
+  </section>
+
+  <!-- 04. Dark Graphite Delivery Workflow (#3B3E46) -->
+  <section class="swd-sec swd-sec--dark" id="delivery-workflow">
+    <div class="wrap">
+      <div class="swd-head reveal">
+        <div>
+          <span class="label">03 · DELIVERY WORKFLOW</span>
+          <h2>How custom software ships cleanly.</h2>
+        </div>
+        <p>
+          Structured discovery, locked database schemas, weekly staging builds, and full handover.
+        </p>
+      </div>
+
+      <div class="swd-wf-grid">
+        {
+          SOFTWARE_WORKFLOW_STEPS.map((step, idx) => (
+            <div class="swd-wf-step reveal" style={`--dl:${idx * 0.08}s`}>
+              <div class="swd-wf-head">
+                <span class="swd-wf-node" style={`background:${ACCENT_HEX[step.accent]}`}>
+                  {step.num}
+                </span>
+                <div class="swd-wf-rule" aria-hidden="true">
+                  <i style={`background:${ACCENT_HEX[step.accent]}`} />
+                </div>
+              </div>
+              <h3>{step.title}</h3>
+              <p>{step.detail}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 05. Compact Closing CTA -->
+  <section class="swd-close">
+    <div class="wrap">
+      <div class="swd-close-grid reveal">
+        <div>
+          <span class="label">NEXT STEPS</span>
+          <h2>Replacing spreadsheets or legacy tools?</h2>
+        </div>
+        <div class="swd-close-right">
+          <p>
+            Share your operational workflows with our Mumbai team for a clear scope and milestone plan.
+          </p>
+          <div class="swd-close-actions">
+            <a class="btn btn-dark" href="/company/contact-us/">
+              Start a Project <span class="arr" aria-hidden="true">→</span>
+            </a>
+            <a class="swd-link" href="/our-work/case-studies/#anand-enterprise">
+              Anand Enterprise DMS <span class="arr" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { initCompanyScrollEffects } from '../../scripts/companyScroll';
+  initCompanyScrollEffects();
+</script>
