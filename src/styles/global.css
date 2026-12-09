@@ -1116,15 +1116,15 @@ h1 {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 22px;
+  gap: clamp(24px, 2.4vw, 34px);
   overflow: hidden;
-  padding: 24px;
+  padding: clamp(28px, 3.2vw, 44px);
 }
 .case + .case { border-top: 1px solid var(--line); }
 .case-stage { position: relative; overflow: hidden; width: 100%; }
-.case--s .case-stage { height: clamp(230px, 21vw, 290px); }
-.case--l .case-stage { height: clamp(320px, 34vw, 450px); }
-.case-cap { position: relative; z-index: 3; display: grid; gap: 8px; max-width: 38ch; }
+.case--s .case-stage { height: clamp(240px, 22vw, 310px); }
+.case--l .case-stage { height: clamp(320px, 32vw, 430px); }
+.case-cap { position: relative; z-index: 3; display: grid; gap: 10px; max-width: 44ch; }
 .case-title {
   display: inline-flex;
   align-items: baseline;
@@ -1189,6 +1189,16 @@ h1 {
 .item b { width: 38px; height: 38px; border-radius: 10px; background: var(--c); }
 .item span { display: grid; gap: 6px; }
 .sh-b { left: -4%; right: -4%; top: 14%; bottom: 0; --sh: #F3EDB6; clip-path: polygon(0 14%, 100% 0, 100% 86%, 0 100%); }
+.cm-graphic {
+  width: 100%;
+  height: 100%;
+  padding: clamp(10px, 1.2vw, 18px);
+  box-sizing: border-box;
+  object-fit: contain;
+  display: block;
+  transition: transform .6s var(--ease);
+}
+.case:hover .cm-graphic { transform: scale(1.03); }
 
 .dash { left: 7%; right: 7%; top: 8%; bottom: 8%; display: grid; grid-template-columns: 52px 1fr; overflow: hidden; --t2: ; }
 .dash aside { background: #17181C; padding: 14px 10px; display: grid; gap: 10px; align-content: start; }
